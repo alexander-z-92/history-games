@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Путь через империю — Возникновение христианства (7 класс)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f6fa;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e6ef;
+      --border: #d5dbe7;
+      --foreground: #171a22;
+      --muted-foreground: #5c6475;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2fb;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --background: #111319;
+        --content: #181b23;
+        --card: #1b1f29;
+        --card-border: #2a3040;
+        --border: #2f3647;
+        --foreground: #f1f4f9;
+        --muted-foreground: #9ca5b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #232837;
+        --secondary-foreground: #e5eaf3;
+        --accent: #1e3a5f;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    :root.dark {
+      --background: #111319;
+      --content: #181b23;
+      --card: #1b1f29;
+      --card-border: #2a3040;
+      --border: #2f3647;
+      --foreground: #f1f4f9;
+      --muted-foreground: #9ca5b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #232837;
+      --secondary-foreground: #e5eaf3;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+
+    * { box-sizing: border-box; }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .card-pop { animation: cardPop 0.22s ease-out; }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .shake { animation: shakeAnim 0.32s ease-in-out; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card)) !important;
+    }
+    canvas { touch-action: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-4">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <!-- Early Christian Fish Symbol (Ichthys) SVG -->
+          <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18c5-7.5 14-9 23-2.5l4-3.5M5 18c5 7.5 14 9 23 2.5l4 3.5"/>
+            <circle cx="11.5" cy="17.5" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Путь через империю</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">7 класс · Возникновение христианства</span>
+          </div>
+          <p id="rank-label" class="text-xs text-[var(--muted-foreground)] truncate">Звание: Путник из Назарета</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold tabular-nums" title="Собранные звёзды">
+          <span class="text-[var(--warning)]" aria-hidden="true">★</span>
+          <span id="total-stars">0</span>
+          <span class="text-[var(--muted-foreground)]">/ 15</span>
+        </div>
+        <a href="./index.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition no-underline text-[var(--foreground)]">← Игры</a>
+        <button id="theme-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer" title="Переключить светлую/тёмную тему">🌓</button>
+        <button id="sound-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5" title="Включить или выключить звук">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hidden sm:inline" id="sound-text">Звук</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1" aria-label="Разделы игры">
+      <button data-tab="hub" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🏛️</span><span>Главная</span>
+      </button>
+      <button data-tab="roads" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🗺️</span><span>Дорогами империи</span>
+      </button>
+      <button data-tab="reasons" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>💡</span><span>Пять причин</span>
+      </button>
+      <button data-tab="eras" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🕯️</span><span>Гонения и признание</span>
+      </button>
+      <button data-tab="timeline" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>📜</span><span>Лента времени</span>
+      </button>
+      <button data-tab="blitz" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>⚡</span><span>Блиц и термины</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB: HUB ==================== -->
+    <section id="tab-hub" class="tab-panel space-y-4 card-pop">
+      <!-- Problem Question Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Главный вопрос урока</div>
+            <h2 class="text-base sm:text-xl font-bold leading-snug">
+              Почему вера, последователей которой римляне бросали на растерзание львам, через 300 лет стала главной религией Римской империи?
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Пройди пять испытаний от далёкой Иудеи до самого Рима, собери 15 звёзд и разберись, как гонимая вера бедняков победила.
+            </p>
+          </div>
+          <button id="toggle-answer-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+            💡 Подсказка к ответу
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">Общий прогресс путешествия</span>
+            <span id="hub-progress-text" class="font-semibold tabular-nums">0% · 0 из 5 испытаний</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div id="hub-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Synthesis Answer -->
+        <div id="problem-answer-box" class="hidden pt-3 border-t border-[var(--card-border)] space-y-2">
+          <div class="text-xs font-semibold text-[var(--success)]">Пять главных причин (проверь себя!):</div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">1. Равенство и надежда:</strong> учение обещало утешение и равенство перед Богом — и рабу, и господину.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">2. Помощь в общинах:</strong> христиане поддерживали бедных, вдов и сирот — люди видели заботу на деле.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">3. Единая империя:</strong> римские дороги и общий греческий язык позволяли проповедовать от Палестины до Рима.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">4. Мужество мучеников:</strong> стойкость людей, не отрекшихся даже под страхом смерти, привлекала новых сторонников.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] sm:col-span-2 lg:col-span-2">
+              <strong class="text-[var(--foreground)]">5. Поддержка императора:</strong> в 313 г. Константин издал Миланский эдикт (свобода веры), а в 380 г. Феодосий сделал христианство государственной религией.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5 Mission Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Mission 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🗺️</span>
+              <span id="stars-roads" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">1. Дорогами империи</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Интерактивная экспедиция: проведи вестника от Иудеи через Грецию и катакомбы Рима до Милана, собирай свитки и избегай стражи!
+            </p>
+          </div>
+          <button data-goto="roads" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+            Отправиться в путь!
+          </button>
+        </div>
+
+        <!-- Mission 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">💡</span>
+              <span id="stars-reasons" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">2. Задание «Пять причин»</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Найди 5 настоящих причин распространения христианства среди 10 вариантов. Внутри — таймер и голосование для работы в парах на уроке!
+            </p>
+          </div>
+          <button data-goto="reasons" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Найти 5 причин
+          </button>
+        </div>
+
+        <!-- Mission 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🕯️</span>
+              <span id="stars-eras" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">3. Гонения или признание?</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Распредели 10 фактов между эпохой тайных катакомб (I–III вв.) и эпохой признания в империи (IV в.), расшифруй знак рыбы!
+            </p>
+          </div>
+          <button data-goto="eras" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Сравнить эпохи
+          </button>
+        </div>
+
+        <!-- Mission 4 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📜</span>
+              <span id="stars-timeline" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">4. Лента времени</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Расставь 6 главных дат урока (63 до н. э., ок. 30, 64, 313, 325, 380) в верном порядке — поможет и с домашним заданием!
+            </p>
+          </div>
+          <button data-goto="timeline" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Собрать даты
+          </button>
+        </div>
+
+        <!-- Mission 5 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">⚡</span>
+              <span id="stars-blitz" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">5. Блиц и словарь</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Игра «Верю — не верю» по событиям урока + сопоставление всех 6 ключевых понятий в тетрадь.
+            </p>
+          </div>
+          <button data-goto="blitz" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Пройти блиц
+          </button>
+        </div>
+
+        <!-- Study Notes Card -->
+        <div class="bg-[var(--card)] border border-dashed border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📖</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Памятка</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">Краткий конспект урока</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Все 6 дат, 6 понятий и расшифровка тайного знака первых христиан — удобно повторить перед проверкой.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="open-notes-btn" type="button" class="flex-1 py-2 px-3 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition cursor-pointer">
+              Открыть памятку
+            </button>
+            <button id="reset-progress-btn" type="button" class="py-2 px-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--error)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] transition cursor-pointer" title="Сбросить весь прогресс">
+              ↺
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Study Notes -->
+      <div id="study-notes-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 card-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">📖 Памятка: Возникновение христианства</h3>
+          <button id="close-notes-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Скрыть</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые даты</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">63 г. до н. э.</strong> — Иудея под властью Рима</li>
+              <li><strong class="text-[var(--foreground)]">ок. 30 г. н. э.</strong> — распятие Иисуса Христа (при Понтии Пилате)</li>
+              <li><strong class="text-[var(--foreground)]">64 г.</strong> — гонения на христиан при императоре Нероне</li>
+              <li><strong class="text-[var(--foreground)]">313 г.</strong> — Миланский эдикт императора Константина</li>
+              <li><strong class="text-[var(--foreground)]">325 г.</strong> — Никейский собор (утверждение главных положений веры)</li>
+              <li><strong class="text-[var(--foreground)]">380 г.</strong> — император Феодосий объявил христианство государственной религией</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые понятия</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Мессия (Христос)</strong> — спаситель, посланный Богом; «Христос» — греческий перевод.</li>
+              <li><strong class="text-[var(--foreground)]">Апостолы</strong> — ученики Иисуса, проповедники его учения.</li>
+              <li><strong class="text-[var(--foreground)]">Евангелие</strong> — «благая весть», рассказ о жизни и учении Иисуса.</li>
+              <li><strong class="text-[var(--foreground)]">Библия</strong> — священная книга христиан: Ветхий и Новый Завет.</li>
+              <li><strong class="text-[var(--foreground)]">Мученик</strong> — человек, принявший смерть за веру.</li>
+              <li><strong class="text-[var(--foreground)]">Эдикт</strong> — указ императора.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">🐟 Тайный знак первых христиан:</strong> в катакомбах рисовали рыбу — греческое слово «рыба» (<em>Ихтис</em>) складывалось из первых букв слов <em>«Иисус Христос, Божий Сын, Спаситель»</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: ROADS OF EMPIRE (CANVAS GAME) ==================== -->
+    <section id="tab-roads" class="tab-panel hidden space-y-3 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <!-- Top HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">🗺️ Дорогами империи (I–IV вв.)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Нажимай/удерживай точку на карте (или клавиши WASD / стрелки), собирай 3 свитка и дойди до города!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Этап: <span id="rd-stage" class="text-[var(--primary)]">1</span> / 5
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Свитки: <span id="rd-scrolls" class="text-[var(--warning)]">0</span> / 3
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Стойкость: <span id="rd-hearts" class="text-[var(--error)]">♥♥♥</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="rd-canvas" class="block w-full h-[340px] sm:h-[420px] cursor-pointer"></canvas>
+
+          <!-- Overlay -->
+          <div id="rd-overlay" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-[2px]">
+            <div id="rd-overlay-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 max-w-md w-full space-y-3 shadow-xl">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <button id="rd-restart-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">
+              ↺ Начать путь заново
+            </button>
+            <span id="rd-route-name" class="font-semibold text-[var(--primary)]">Иудея → Малая Азия</span>
+          </div>
+          <span class="text-[var(--muted-foreground)]">Управление: клик/палец по карте или стрелки</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: FIVE REASONS WORKSHOP ==================== -->
+    <section id="tab-reasons" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Главное задание урока</div>
+            <h2 class="text-base sm:text-lg font-bold">💡 Найди «Пять причин»</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Почему христианство быстро распространилось по Римской империи? Выбери ровно <strong>5 настоящих причин</strong> из 10 карточек.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] tabular-nums">
+              Выбрано: <span id="rs-count" class="text-[var(--primary)]">0</span> / 5
+            </span>
+            <button id="rs-check-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">
+              Проверить
+            </button>
+            <button id="rs-reset-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" title="Сбросить выбор">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <div id="rs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="rs-feedback" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm space-y-2"></div>
+
+        <!-- Mini Personal Vote after solving -->
+        <div id="rs-main-pick" class="hidden p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5 card-pop">
+          <div class="text-xs sm:text-sm font-bold">А какая из 5 причин кажется тебе самой главной? Нажми, чтобы отдать голос:</div>
+          <div id="rs-main-opts" class="flex flex-wrap gap-2"></div>
+          <div id="rs-main-note" class="hidden text-xs text-[var(--muted-foreground)] pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Classroom Pair Work & Voting Panel -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">🎓 Режим для урока: работа в парах «Пять причин» (11 мин)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">6 мин — пары выписывают 5 причин по записям; 5 мин — сбор причин на доске и голосование класса за главную.</p>
+          </div>
+          <button id="toggle-class-mode" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+            Развернуть панель класса
+          </button>
+        </div>
+
+        <div id="class-mode-body" class="hidden pt-3 border-t border-[var(--card-border)] grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Timer -->
+          <div class="lg:col-span-5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Таймер этапа</span>
+              <span id="class-timer-stage" class="text-xs font-semibold text-[var(--primary)]">Работа в парах (6 мин)</span>
+            </div>
+            <div id="class-timer-display" class="text-3xl font-bold font-mono tabular-nums text-center py-1">06:00</div>
+            <div class="flex flex-wrap gap-1.5 justify-center">
+              <button data-preset="360" data-label="Работа в парах (6 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">6 мин · В парах</button>
+              <button data-preset="300" data-label="Обсуждение (5 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">5 мин · Обсуждение</button>
+            </div>
+            <div class="flex gap-2">
+              <button id="class-timer-start" type="button" class="flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Старт / Пауза</button>
+              <button id="class-timer-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">Сброс</button>
+            </div>
+          </div>
+
+          <!-- Class Vote on the 5 Reasons -->
+          <div class="lg:col-span-7 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Голосование класса: какая причина главная?</span>
+              <button id="cv-reset" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Обнулить</button>
+            </div>
+            <div id="cv-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: PERSECUTION VS RECOGNITION ==================== -->
+    <section id="tab-eras" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🕯️ Гонения (I–III вв.) или Признание (IV в.)?</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Определи, к какой эпохе относится каждое событие. Можно нажимать клавиши ← и →.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Карточка <span id="eras-index">1</span> / 10
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Верно: <span id="eras-score" class="text-[var(--success)]">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Серия: <span id="eras-streak" class="text-[var(--warning)]">0</span>🔥
+            </span>
+          </div>
+        </div>
+
+        <div id="eras-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: TIMELINE ==================== -->
+    <section id="tab-timeline" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📜 Лента времени (63 г. до н. э. — 380 г. н. э.)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Перетащи события в нужные годы — или нажми на карточку события, а затем на дату.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="tl-check-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+              Проверить
+            </button>
+            <button id="tl-reset-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+              ↺ Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки событий (выбери или перетащи):</div>
+          <div id="tl-bank" class="flex flex-wrap gap-2 min-h-[48px] p-2.5 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="tl-slots" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="tl-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: BLITZ & TERMS ==================== -->
+    <section id="tab-blitz" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">⚡ Блиц и ключевые понятия</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Пройди оба режима, чтобы собрать максимум звёзд!</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+            <button id="sub-tf-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Верю — не верю
+            </button>
+            <button id="sub-terms-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Словарь (6 терминов)
+            </button>
+          </div>
+        </div>
+
+        <div id="blitz-tf-panel" class="space-y-4"></div>
+        <div id="blitz-terms-panel" class="hidden space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. AUDIO SYNTH
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.08, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        ok: () => { playTone(523.25, 0.1, 'triangle', 0.08, 0); playTone(659.25, 0.15, 'triangle', 0.08, 0.08); },
+        bad: () => { playTone(220, 0.14, 'sawtooth', 0.05, 0); playTone(185, 0.18, 'sawtooth', 0.05, 0.1); },
+        pickup: () => { playTone(660, 0.08, 'sine', 0.07, 0); playTone(880, 0.12, 'sine', 0.07, 0.06); },
+        win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.08, i * 0.09)); },
+        click: () => playTone(420, 0.05, 'sine', 0.04, 0)
+      };
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // ============================================================
+      // 2. PROGRESS & RANKS
+      // ============================================================
+      const STORAGE_KEY = 'christianity_7th_grade_v1';
+      let progress = {
+        roads: 0,
+        reasons: 0,
+        eras: 0,
+        timeline: 0,
+        blitzTF: 0,
+        blitzTerms: 0
+      };
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) Object.assign(progress, JSON.parse(raw));
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+        renderProgressUI();
+      }
+
+      function getBlitzStars() {
+        return Math.min(3, (progress.blitzTF || 0) + (progress.blitzTerms || 0));
+      }
+
+      function starsString(n) {
+        return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+      }
+
+      function getRank(total) {
+        if (total >= 13) return 'Летописец Римской империи';
+        if (total >= 10) return 'Спутник апостола Павла';
+        if (total >= 7) return 'Хранитель катакомб';
+        if (total >= 4) return 'Житель Иудеи';
+        return 'Путник из Назарета';
+      }
+
+      function renderProgressUI() {
+        const bStars = getBlitzStars();
+        const total = progress.roads + progress.reasons + progress.eras + progress.timeline + bStars;
+        const completed = [progress.roads, progress.reasons, progress.eras, progress.timeline, bStars].filter(x => x > 0).length;
+
+        document.getElementById('total-stars').textContent = total;
+        document.getElementById('rank-label').textContent = 'Звание: ' + getRank(total);
+
+        const pct = Math.round((total / 15) * 100);
+        document.getElementById('hub-progress-bar').style.width = pct + '%';
+        document.getElementById('hub-progress-text').textContent = `${pct}% · ${completed} из 5 испытаний`;
+
+        const map = {
+          'stars-roads': progress.roads,
+          'stars-reasons': progress.reasons,
+          'stars-eras': progress.eras,
+          'stars-timeline': progress.timeline,
+          'stars-blitz': bStars
+        };
+        for (const [id, val] of Object.entries(map)) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = starsString(val);
+            el.style.color = val > 0 ? 'var(--warning)' : 'var(--muted-foreground)';
+          }
+        }
+      }
+
+      // ============================================================
+      // 3. TAB NAVIGATION
+      // ============================================================
+      let activeTab = 'hub';
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        sfx.click();
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isAct = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-[var(--primary)]', isAct);
+          btn.classList.toggle('text-[var(--primary-foreground)]', isAct);
+          btn.classList.toggle('border-[var(--primary)]', isAct);
+          btn.classList.toggle('bg-[var(--card)]', !isAct);
+          btn.classList.toggle('text-[var(--foreground)]', !isAct);
+          btn.classList.toggle('border-[var(--border)]', !isAct);
+        });
+
+        if (tabName === 'roads') {
+          resizeRdCanvas();
+          drawRd();
+        } else {
+          rdPause();
+        }
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? 'Звук' : 'Без звука';
+        if (soundEnabled) sfx.click();
+      });
+
+      document.getElementById('toggle-answer-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('problem-answer-box').classList.toggle('hidden');
+      });
+      document.getElementById('open-notes-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('study-notes-panel').classList.toggle('hidden');
+      });
+      document.getElementById('close-notes-btn').addEventListener('click', () => {
+        document.getElementById('study-notes-panel').classList.add('hidden');
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        if (!confirm('Сбросить все звёзды и пройти испытания заново?')) return;
+        progress = { roads: 0, reasons: 0, eras: 0, timeline: 0, blitzTF: 0, blitzTerms: 0 };
+        saveProgress();
+        rdInitScreen();
+        resetReasons();
+        resetEras();
+        resetTimeline();
+        resetBlitzTF();
+        resetBlitzTerms();
+      });
+
+      // ============================================================
+      // 4. GAME 1: ROADS OF THE EMPIRE (CANVAS EXPEDITION)
+      // ============================================================
+      const rdCanvas = document.getElementById('rd-canvas');
+      const rdCtx = rdCanvas.getContext('2d');
+      const rdOverlay = document.getElementById('rd-overlay');
+      const rdOverlayCard = document.getElementById('rd-overlay-card');
+
+      const WORLD_W = 700;
+      const WORLD_H = 400;
+
+      const RD_STAGES = [
+        {
+          name: 'Этап 1: Иудея → Малая Азия (I в.)',
+          goalLabel: 'МАЛАЯ АЗИЯ',
+          start: { x: 85, y: 200 },
+          goal: { x: 610, y: 195 },
+          scrolls: [
+            { x: 240, y: 110 },
+            { x: 360, y: 280 },
+            { x: 485, y: 120 }
+          ],
+          patrols: [
+            { x: 350, y: 195, vx: 0, vy: 80, r: 22, peaceful: false }
+          ],
+          walls: [],
+          subtitle: 'По римским дорогам апостолы несут Благую весть из Палестины в Малую Азию.'
+        },
+        {
+          name: 'Этап 2: Малая Азия → Греция',
+          goalLabel: 'ГРЕЦИЯ',
+          start: { x: 80, y: 310 },
+          goal: { x: 610, y: 95 },
+          scrolls: [
+            { x: 220, y: 120 },
+            { x: 370, y: 205 },
+            { x: 510, y: 300 }
+          ],
+          patrols: [
+            { x: 270, y: 200, vx: 0, vy: 95, r: 22, peaceful: false },
+            { x: 455, y: 200, vx: 0, vy: -95, r: 22, peaceful: false }
+          ],
+          walls: [
+            { x: 335, y: 60, w: 22, h: 105 },
+            { x: 335, y: 255, w: 22, h: 105 }
+          ],
+          subtitle: 'Апостол Павел проповедует в Греции на понятном всем на Востоке греческом языке.'
+        },
+        {
+          name: 'Этап 3: Путь в Рим (64 г., гонения Нерона)',
+          goalLabel: 'РИМ',
+          start: { x: 75, y: 200 },
+          goal: { x: 615, y: 200 },
+          scrolls: [
+            { x: 205, y: 85 },
+            { x: 360, y: 315 },
+            { x: 500, y: 90 }
+          ],
+          patrols: [
+            { x: 230, y: 200, vx: 0, vy: 110, r: 24, peaceful: false },
+            { x: 360, y: 120, vx: 0, vy: 115, r: 24, peaceful: false },
+            { x: 495, y: 280, vx: 0, vy: -110, r: 24, peaceful: false }
+          ],
+          walls: [],
+          subtitle: 'Осторожно! При императоре Нероне начались гонения — обходи дозоры римской стражи.'
+        },
+        {
+          name: 'Этап 4: Тайные катакомбы Рима',
+          goalLabel: 'ОБЩИНА',
+          start: { x: 75, y: 90 },
+          goal: { x: 615, y: 310 },
+          scrolls: [
+            { x: 205, y: 315 },
+            { x: 365, y: 85 },
+            { x: 525, y: 120 }
+          ],
+          patrols: [
+            { x: 265, y: 200, vx: 0, vy: 100, r: 22, peaceful: false },
+            { x: 455, y: 200, vx: 0, vy: -105, r: 22, peaceful: false },
+            { x: 355, y: 205, vx: 95, vy: 0, r: 20, peaceful: false }
+          ],
+          walls: [
+            { x: 160, y: 150, w: 20, h: 110 },
+            { x: 520, y: 170, w: 20, h: 110 }
+          ],
+          subtitle: 'Верующие тайно собираются в подземных катакомбах под знаком рыбы.'
+        },
+        {
+          name: 'Этап 5: Миланский эдикт (313 г.) → Империя (380 г.)',
+          goalLabel: 'МИЛАН · 313',
+          start: { x: 80, y: 200 },
+          goal: { x: 610, y: 200 },
+          scrolls: [
+            { x: 235, y: 110 },
+            { x: 360, y: 290 },
+            { x: 485, y: 115 }
+          ],
+          patrols: [
+            { x: 260, y: 180, vx: 0, vy: 65, r: 22, peaceful: true },
+            { x: 450, y: 220, vx: 0, vy: -65, r: 22, peaceful: true }
+          ],
+          walls: [],
+          subtitle: 'Константин издал Миланский эдикт! Стража больше не преследует христиан — путь открыт!'
+        }
+      ];
+
+      const RD_QUESTIONS = [
+        {
+          q: 'Как по-гречески звучит слово «Мессия» (помазанник, спаситель), которого ждали иудеи?',
+          options: ['Эдикт', 'Христос', 'Апостол'],
+          correct: 1,
+          explain: '«Христос» — греческий перевод слова «Мессия», от него и произошло название «христианство».'
+        },
+        {
+          q: 'Что помогало учению апостола Павла быстро распространяться по Востоку империи?',
+          options: [
+            'Римские дороги и общий греческий язык, понятный по всему Востоку',
+            'Указ императора Нерона об обязательном изучении Евангелий',
+            'Запрет на любую торговлю в Средиземном море'
+          ],
+          correct: 0,
+          explain: 'Единая империя, удобные дороги и общий греческий язык позволили проповедникам дойти до Рима.'
+        },
+        {
+          q: 'Какой тайный знак использовали первые христиане в катакомбах?',
+          options: ['Римского орла', 'Рыбу', 'Золотую чашу'],
+          correct: 1,
+          explain: 'Греческое слово «рыба» складывалось из первых букв фразы «Иисус Христос, Божий Сын, Спаситель».'
+        },
+        {
+          q: 'Что изменил Миланский эдикт императора Константина в 313 году?',
+          options: [
+            'Начал новые гонения на христиан',
+            'Разрешил христианам свободно исповедовать свою веру',
+            'Подчинил Иудею Римской республике'
+          ],
+          correct: 1,
+          explain: 'Миланский эдикт 313 г. прекратил гонения и даровал христианам свободу вероисповедания!'
+        }
+      ];
+
+      const rd = {
+        running: false,
+        stageIdx: 0,
+        hearts: 3,
+        player: { x: 80, y: 200, r: 14, invuln: 0, speed: 185 },
+        target: null,
+        keys: {},
+        scrolls: [],
+        patrols: [],
+        walls: [],
+        goal: { x: 610, y: 200, r: 28 },
+        particles: [],
+        lastTime: 0,
+        rafId: null,
+        scaleX: 1,
+        scaleY: 1,
+        viewW: 700,
+        viewH: 400
+      };
+
+      function getThemeColors() {
+        const cs = getComputedStyle(document.documentElement);
+        const pick = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
+        const isLight = document.documentElement.classList.contains('light');
+        return {
+          bg: pick('--background', isLight ? '#f4f5f7' : '#121318'),
+          card: pick('--card', isLight ? '#ffffff' : '#1d1f27'),
+          border: pick('--border', isLight ? '#d4d7de' : '#2f3340'),
+          fg: pick('--foreground', isLight ? '#181a20' : '#f1f3f8'),
+          muted: pick('--muted-foreground', isLight ? '#616775' : '#9ca3af'),
+          primary: pick('--primary', '#3b82f6'),
+          success: pick('--success', '#16a34a'),
+          warning: pick('--warning', '#d97706'),
+          error: pick('--error', '#dc2626'),
+          isLight
+        };
+      }
+
+      function resizeRdCanvas() {
+        const rect = rdCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        rdCanvas.width = Math.round(rect.width * dpr);
+        rdCanvas.height = Math.round(rect.height * dpr);
+        rdCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        rd.viewW = rect.width;
+        rd.viewH = rect.height;
+        rd.scaleX = rect.width / WORLD_W;
+        rd.scaleY = rect.height / WORLD_H;
+      }
+
+      function updateRdHud() {
+        const st = RD_STAGES[rd.stageIdx] || RD_STAGES[0];
+        document.getElementById('rd-stage').textContent = rd.stageIdx + 1;
+        const collected = rd.scrolls.filter(s => s.done).length;
+        document.getElementById('rd-scrolls').textContent = collected;
+        document.getElementById('rd-hearts').textContent = '♥'.repeat(Math.max(0, rd.hearts)) + '♡'.repeat(Math.max(0, 3 - rd.hearts));
+        document.getElementById('rd-route-name').textContent = st.name;
+      }
+
+      function loadRdStage(idx) {
+        const st = RD_STAGES[idx];
+        rd.stageIdx = idx;
+        rd.player.x = st.start.x;
+        rd.player.y = st.start.y;
+        rd.player.invuln = 0.8;
+        rd.target = null;
+        rd.scrolls = st.scrolls.map(s => ({ x: s.x, y: s.y, done: false }));
+        rd.patrols = st.patrols.map(p => ({ ...p }));
+        rd.walls = st.walls.map(w => ({ ...w }));
+        rd.goal = { x: st.goal.x, y: st.goal.y, r: 28, label: st.goalLabel };
+        rd.particles = [];
+        updateRdHud();
+      }
+
+      function rdInitScreen() {
+        rdPause();
+        rd.hearts = 3;
+        rd.player.speed = 185;
+        loadRdStage(0);
+        drawRd();
+        rdOverlay.classList.remove('hidden');
+        rdOverlayCard.innerHTML = `
+          <div class="text-center space-y-2.5">
+            <div class="text-3xl">🗺️</div>
+            <h3 class="text-base sm:text-lg font-bold">Экспедиция: Дорогами империи</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Пройди <strong>5 исторических этапов</strong> — от Иудеи I века до Миланского эдикта 313 года!
+            </p>
+            <div class="text-xs text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div>• <strong>Нажимай на карту</strong> (или используй стрелки / WASD), чтобы вести путника.</div>
+              <div>• Собери <strong>3 золотых свитка</strong> на каждом этапе и дойди до ворот города.</div>
+              <div>• Обходи <strong>красные дозоры стражи</strong> (а на 5-м этапе после Миланского эдикта они станут мирными!).</div>
+            </div>
+            <button id="rd-start-btn" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 cursor-pointer">
+              Начать 1-й этап (Иудея → Малая Азия)
+            </button>
+          </div>
+        `;
+        document.getElementById('rd-start-btn').addEventListener('click', () => {
+          sfx.click();
+          startRdLoop();
+        });
+      }
+
+      function startRdLoop() {
+        rdOverlay.classList.add('hidden');
+        rd.running = true;
+        rd.lastTime = performance.now();
+        if (rd.rafId) cancelAnimationFrame(rd.rafId);
+        rd.rafId = requestAnimationFrame(rdLoop);
+      }
+
+      function rdPause() {
+        rd.running = false;
+        if (rd.rafId) {
+          cancelAnimationFrame(rd.rafId);
+          rd.rafId = null;
+        }
+      }
+
+      function rdBurst(x, y, color, count = 10) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 40 + Math.random() * 80;
+          rd.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45, color, size: 3 });
+        }
+      }
+
+      function rectCircleHit(rx, ry, rw, rh, cx, cy, cr) {
+        const nearX = Math.max(rx, Math.min(cx, rx + rw));
+        const nearY = Math.max(ry, Math.min(cy, ry + rh));
+        return Math.hypot(cx - nearX, cy - nearY) < cr;
+      }
+
+      function showRdQuestion(stageDoneIdx) {
+        rdPause();
+        const qObj = RD_QUESTIONS[stageDoneIdx];
+        const nextSt = RD_STAGES[stageDoneIdx + 1];
+        rdOverlay.classList.remove('hidden');
+        rdOverlayCard.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[var(--success)]">✓ Этап ${stageDoneIdx + 1} пройден!</span>
+              <span class="text-[var(--muted-foreground)]">Встреча в пути</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold leading-snug">${qObj.q}</h3>
+            <div class="space-y-2">
+              ${qObj.options.map((o, i) => `
+                <button data-i="${i}" type="button" class="rd-opt w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                  ${o}
+                </button>
+              `).join('')}
+            </div>
+            <div id="rd-q-fb" class="hidden text-xs p-2.5 rounded-lg border"></div>
+            <button id="rd-next-stage" type="button" class="hidden w-full py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+              Далее: ${nextSt.name} →
+            </button>
+          </div>
+        `;
+
+        rdOverlayCard.querySelectorAll('.rd-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pick = Number(btn.dataset.i);
+            const ok = pick === qObj.correct;
+            rdOverlayCard.querySelectorAll('.rd-opt').forEach((b, i) => {
+              b.disabled = true;
+              if (i === qObj.correct) {
+                b.style.borderColor = 'var(--success)';
+                b.style.backgroundColor = 'color-mix(in srgb, var(--success) 15%, var(--card))';
+              } else if (i === pick && !ok) {
+                b.style.borderColor = 'var(--error)';
+                b.style.backgroundColor = 'color-mix(in srgb, var(--error) 15%, var(--card))';
+              }
+            });
+            const fb = document.getElementById('rd-q-fb');
+            fb.classList.remove('hidden');
+            if (ok) {
+              sfx.ok();
+              rd.hearts = Math.min(3, rd.hearts + 1);
+              rd.player.speed = Math.min(230, rd.player.speed + 10);
+              fb.style.borderColor = 'var(--success)';
+              fb.innerHTML = `<strong class="text-[var(--success)]">Верно! (+1 стойкость и ускорение шага)</strong><br>${qObj.explain}`;
+            } else {
+              sfx.bad();
+              fb.style.borderColor = 'var(--warning)';
+              fb.innerHTML = `<strong class="text-[var(--warning)]">Запомни на будущее!</strong><br>${qObj.explain}`;
+            }
+            updateRdHud();
+            document.getElementById('rd-next-stage').classList.remove('hidden');
+          });
+        });
+
+        document.getElementById('rd-next-stage').addEventListener('click', () => {
+          sfx.click();
+          loadRdStage(stageDoneIdx + 1);
+          startRdLoop();
+        });
+      }
+
+      function showRdEnd(won) {
+        rdPause();
+        rdOverlay.classList.remove('hidden');
+        if (won) {
+          sfx.win();
+          const stars = rd.hearts === 3 ? 3 : rd.hearts === 2 ? 2 : 1;
+          if (stars > progress.roads) {
+            progress.roads = stars;
+            saveProgress();
+          }
+          rdOverlayCard.innerHTML = `
+            <div class="text-center space-y-2.5">
+              <div class="text-3xl">🏛️</div>
+              <h3 class="text-base sm:text-lg font-bold">Путь через империю пройден!</h3>
+              <div class="text-xl text-[var(--warning)]">${starsString(stars)}</div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                За 350 лет христианство прошло путь от небольшой общины в Иудее через катакомбы и гонения до Миланского эдикта (313 г.) и статуса государственной религии (380 г.)!
+              </p>
+              <div class="flex gap-2 pt-1">
+                <button id="rd-replay" type="button" class="flex-1 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Пройти снова</button>
+                <button id="rd-go-reasons" type="button" class="flex-1 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">К «Пяти причинам» →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('rd-replay').addEventListener('click', rdInitScreen);
+          document.getElementById('rd-go-reasons').addEventListener('click', () => switchTab('reasons'));
+        } else {
+          sfx.bad();
+          rdOverlayCard.innerHTML = `
+            <div class="text-center space-y-2.5">
+              <div class="text-3xl">🕯️</div>
+              <h3 class="text-base sm:text-lg font-bold">Стража перехватила вестника!</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Вы добрались до <strong>этапа ${rd.stageIdx + 1}</strong>. Попробуй снова — обходи красные круги римских дозоров!
+              </p>
+              <button id="rd-retry" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">
+                Попробовать снова
+              </button>
+            </div>
+          `;
+          document.getElementById('rd-retry').addEventListener('click', rdInitScreen);
+        }
+      }
+
+      function rdLoop(now) {
+        if (!rd.running) return;
+        const dt = Math.min(0.05, (now - rd.lastTime) / 1000);
+        rd.lastTime = now;
+
+        rd.player.invuln = Math.max(0, rd.player.invuln - dt);
+
+        // Movement input: keyboard or pointer target
+        let mx = 0, my = 0;
+        if (rd.keys['ArrowLeft'] || rd.keys['KeyA']) mx -= 1;
+        if (rd.keys['ArrowRight'] || rd.keys['KeyD']) mx += 1;
+        if (rd.keys['ArrowUp'] || rd.keys['KeyW']) my -= 1;
+        if (rd.keys['ArrowDown'] || rd.keys['KeyS']) my += 1;
+
+        if (mx !== 0 || my !== 0) {
+          rd.target = null;
+          const len = Math.hypot(mx, my);
+          mx /= len; my /= len;
+        } else if (rd.target) {
+          const dx = rd.target.x - rd.player.x;
+          const dy = rd.target.y - rd.player.y;
+          const d = Math.hypot(dx, dy);
+          if (d > 6) {
+            mx = dx / d;
+            my = dy / d;
+          } else {
+            rd.target = null;
+          }
+        }
+
+        const nx = Math.max(24, Math.min(WORLD_W - 24, rd.player.x + mx * rd.player.speed * dt));
+        const ny = Math.max(24, Math.min(WORLD_H - 24, rd.player.y + my * rd.player.speed * dt));
+
+        // Wall collisions (separate axis for smooth sliding)
+        const hitX = rd.walls.some(w => rectCircleHit(w.x, w.y, w.w, w.h, nx, rd.player.y, rd.player.r));
+        if (!hitX) rd.player.x = nx;
+        const hitY = rd.walls.some(w => rectCircleHit(w.x, w.y, w.w, w.h, rd.player.x, ny, rd.player.r));
+        if (!hitY) rd.player.y = ny;
+
+        // Collect scrolls
+        for (const s of rd.scrolls) {
+          if (!s.done && Math.hypot(rd.player.x - s.x, rd.player.y - s.y) < rd.player.r + 15) {
+            s.done = true;
+            sfx.pickup();
+            rdBurst(s.x, s.y, '#f59e0b', 12);
+            updateRdHud();
+          }
+        }
+
+        // Move patrols
+        for (const p of rd.patrols) {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.x < 140 || p.x > WORLD_W - 140) p.vx *= -1;
+          if (p.y < 52 || p.y > WORLD_H - 52) p.vy *= -1;
+
+          if (!p.peaceful && rd.player.invuln <= 0) {
+            if (Math.hypot(rd.player.x - p.x, rd.player.y - p.y) < rd.player.r + p.r - 4) {
+              rd.hearts--;
+              rd.player.invuln = 1.3;
+              sfx.bad();
+              rdBurst(rd.player.x, rd.player.y, '#dc2626', 14);
+              // Push away
+              const ang = Math.atan2(rd.player.y - p.y, rd.player.x - p.x);
+              rd.player.x = Math.max(28, Math.min(WORLD_W - 28, rd.player.x + Math.cos(ang) * 32));
+              rd.player.y = Math.max(28, Math.min(WORLD_H - 28, rd.player.y + Math.sin(ang) * 32));
+              rd.target = null;
+              updateRdHud();
+              if (rd.hearts <= 0) {
+                drawRd();
+                showRdEnd(false);
+                return;
+              }
+            }
+          }
+        }
+
+        // Particles
+        rd.particles.forEach(pt => { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; });
+        rd.particles = rd.particles.filter(pt => pt.life > 0);
+
+        // Goal check
+        const allCollected = rd.scrolls.every(s => s.done);
+        if (allCollected && Math.hypot(rd.player.x - rd.goal.x, rd.player.y - rd.goal.y) < rd.player.r + rd.goal.r) {
+          drawRd();
+          if (rd.stageIdx < RD_STAGES.length - 1) {
+            showRdQuestion(rd.stageIdx);
+          } else {
+            showRdEnd(true);
+          }
+          return;
+        }
+
+        drawRd();
+        rd.rafId = requestAnimationFrame(rdLoop);
+      }
+
+      function drawRd() {
+        const c = getThemeColors();
+        const sx = rd.scaleX;
+        const sy = rd.scaleY;
+        const st = RD_STAGES[rd.stageIdx] || RD_STAGES[0];
+        const allCollected = rd.scrolls.every(s => s.done);
+
+        rdCtx.save();
+        rdCtx.fillStyle = c.bg;
+        rdCtx.fillRect(0, 0, rd.viewW, rd.viewH);
+
+        // Subtle Roman road grid & path line
+        rdCtx.strokeStyle = c.border;
+        rdCtx.lineWidth = 1.5;
+        rdCtx.setLineDash([6, 6]);
+        rdCtx.beginPath();
+        rdCtx.moveTo(st.start.x * sx, st.start.y * sy);
+        rdCtx.quadraticCurveTo((WORLD_W * 0.5) * sx, (WORLD_H * 0.35) * sy, st.goal.x * sx, st.goal.y * sy);
+        rdCtx.stroke();
+        rdCtx.setLineDash([]);
+
+        // Stage subtitle banner at top
+        rdCtx.fillStyle = c.muted;
+        rdCtx.font = '600 12px system-ui, sans-serif';
+        rdCtx.textAlign = 'center';
+        rdCtx.fillText(st.subtitle, rd.viewW / 2, 22);
+
+        // Walls (catacomb stone pillars)
+        for (const w of rd.walls) {
+          rdCtx.fillStyle = c.card;
+          rdCtx.strokeStyle = c.border;
+          rdCtx.lineWidth = 2;
+          rdCtx.beginPath();
+          rdCtx.roundRect(w.x * sx, w.y * sy, w.w * sx, w.h * sy, 6);
+          rdCtx.fill();
+          rdCtx.stroke();
+        }
+
+        // Destination City Beacon
+        const gx = rd.goal.x * sx;
+        const gy = rd.goal.y * sy;
+        const gr = rd.goal.r * Math.min(sx, sy);
+        rdCtx.fillStyle = allCollected ? c.success : c.card;
+        rdCtx.globalAlpha = allCollected ? 0.25 : 0.6;
+        rdCtx.beginPath();
+        rdCtx.arc(gx, gy, gr + 7, 0, Math.PI * 2);
+        rdCtx.fill();
+        rdCtx.globalAlpha = 1;
+
+        rdCtx.fillStyle = allCollected ? c.success : c.card;
+        rdCtx.strokeStyle = allCollected ? c.success : c.border;
+        rdCtx.lineWidth = 2.5;
+        rdCtx.beginPath();
+        rdCtx.arc(gx, gy, gr, 0, Math.PI * 2);
+        rdCtx.fill();
+        rdCtx.stroke();
+
+        rdCtx.fillStyle = allCollected ? '#ffffff' : c.muted;
+        rdCtx.font = '700 12px system-ui, sans-serif';
+        rdCtx.textAlign = 'center';
+        rdCtx.fillText(allCollected ? 'ВОЙТИ' : 'ЗАКР.', gx, gy + 4);
+        rdCtx.fillStyle = c.fg;
+        rdCtx.fillText(rd.goal.label || '', gx, gy + gr + 16);
+
+        // Scrolls to collect
+        for (const s of rd.scrolls) {
+          if (s.done) continue;
+          const x = s.x * sx;
+          const y = s.y * sy;
+          rdCtx.fillStyle = c.warning;
+          rdCtx.strokeStyle = c.fg;
+          rdCtx.lineWidth = 1.6;
+          rdCtx.beginPath();
+          rdCtx.roundRect(x - 11, y - 9, 22, 18, 4);
+          rdCtx.fill();
+          rdCtx.stroke();
+          // Tiny scroll lines
+          rdCtx.strokeStyle = '#ffffff';
+          rdCtx.lineWidth = 1.5;
+          rdCtx.beginPath();
+          rdCtx.moveTo(x - 6, y - 3); rdCtx.lineTo(x + 6, y - 3);
+          rdCtx.moveTo(x - 6, y + 3); rdCtx.lineTo(x + 4, y + 3);
+          rdCtx.stroke();
+        }
+
+        // Patrols
+        for (const p of rd.patrols) {
+          const px = p.x * sx;
+          const py = p.y * sy;
+          const pr = p.r * Math.min(sx, sy);
+          const col = p.peaceful ? c.success : c.error;
+
+          rdCtx.fillStyle = col;
+          rdCtx.globalAlpha = 0.2;
+          rdCtx.beginPath();
+          rdCtx.arc(px, py, pr + 6, 0, Math.PI * 2);
+          rdCtx.fill();
+          rdCtx.globalAlpha = 1;
+
+          rdCtx.fillStyle = col;
+          rdCtx.strokeStyle = c.fg;
+          rdCtx.lineWidth = 1.8;
+          rdCtx.beginPath();
+          rdCtx.arc(px, py, pr * 0.72, 0, Math.PI * 2);
+          rdCtx.fill();
+          rdCtx.stroke();
+
+          rdCtx.fillStyle = '#ffffff';
+          rdCtx.font = '700 12px system-ui, sans-serif';
+          rdCtx.textAlign = 'center';
+          rdCtx.fillText(p.peaceful ? '✓' : '!', px, py + 4);
+        }
+
+        // Target indicator
+        if (rd.target) {
+          rdCtx.strokeStyle = c.primary;
+          rdCtx.lineWidth = 1.5;
+          rdCtx.beginPath();
+          rdCtx.arc(rd.target.x * sx, rd.target.y * sy, 8, 0, Math.PI * 2);
+          rdCtx.stroke();
+        }
+
+        // Player Messenger
+        const px = rd.player.x * sx;
+        const py = rd.player.y * sy;
+        const pr = rd.player.r * Math.min(sx, sy);
+        if (rd.player.invuln <= 0 || Math.floor(rd.player.invuln * 12) % 2 === 0) {
+          rdCtx.fillStyle = c.primary;
+          rdCtx.strokeStyle = '#ffffff';
+          rdCtx.lineWidth = 2.4;
+          rdCtx.beginPath();
+          rdCtx.arc(px, py, Math.max(11, pr), 0, Math.PI * 2);
+          rdCtx.fill();
+          rdCtx.stroke();
+
+          // Tiny Ichthys fish glyph inside player
+          rdCtx.strokeStyle = '#ffffff';
+          rdCtx.lineWidth = 1.7;
+          rdCtx.beginPath();
+          rdCtx.moveTo(px - 6, py);
+          rdCtx.quadraticCurveTo(px, py - 5, px + 6, py + 2);
+          rdCtx.moveTo(px - 6, py);
+          rdCtx.quadraticCurveTo(px, py + 5, px + 6, py - 2);
+          rdCtx.stroke();
+        }
+
+        // Particles
+        for (const pt of rd.particles) {
+          rdCtx.globalAlpha = Math.max(0, pt.life / 0.45);
+          rdCtx.fillStyle = pt.color;
+          rdCtx.beginPath();
+          rdCtx.arc(pt.x * sx, pt.y * sy, pt.size, 0, Math.PI * 2);
+          rdCtx.fill();
+        }
+        rdCtx.globalAlpha = 1;
+        rdCtx.restore();
+      }
+
+      let rdPointerDown = false;
+      function setRdPointer(e) {
+        const rect = rdCanvas.getBoundingClientRect();
+        rd.target = {
+          x: ((e.clientX - rect.left) / rect.width) * WORLD_W,
+          y: ((e.clientY - rect.top) / rect.height) * WORLD_H
+        };
+      }
+      rdCanvas.addEventListener('pointerdown', (e) => { rdPointerDown = true; setRdPointer(e); });
+      rdCanvas.addEventListener('pointermove', (e) => { if (rdPointerDown) setRdPointer(e); });
+      window.addEventListener('pointerup', () => { rdPointerDown = false; });
+
+      document.getElementById('rd-restart-btn').addEventListener('click', rdInitScreen);
+      window.addEventListener('resize', () => { if (activeTab === 'roads') { resizeRdCanvas(); drawRd(); } });
+      window.addEventListener('themechange', () => { if (activeTab === 'roads') drawRd(); });
+
+      // ============================================================
+      // 5. GAME 2: FIVE REASONS WORKSHOP + CLASS PAIR MODE
+      // ============================================================
+      const REASONS_CARDS = [
+        { id: 1, text: 'Обещание утешения и равенства всех людей перед Богом (привлекало бедных и рабов)', isTrue: true, short: 'Равенство и утешение' },
+        { id: 2, text: 'Взаимопомощь в общинах: христиане помогали бедным, вдовам и сиротам', isTrue: true, short: 'Помощь в общинах' },
+        { id: 3, text: 'Единая Римская империя: удобные дороги и общий греческий язык на Востоке', isTrue: true, short: 'Дороги и общий язык' },
+        { id: 4, text: 'Мужество мучеников во время гонений, которое привлекало к вере новых людей', isTrue: true, short: 'Мужество мучеников' },
+        { id: 5, text: 'Поддержка императора Константина и Миланский эдикт 313 года', isTrue: true, short: 'Поддержка Константина' },
+        { id: 6, text: 'Христиане собрали огромную армию и захватили Рим силой', isTrue: false },
+        { id: 7, text: 'Император Нерон с самого начала объявил христианство главной религией Рима', isTrue: false },
+        { id: 8, text: 'В первые христианские общины принимали только богатых и знатных римлян', isTrue: false },
+        { id: 9, text: 'Христианство запрещало пользоваться римскими дорогами и говорить по-гречески', isTrue: false },
+        { id: 10, text: 'Римляне сразу отказались от своих богов после победы над Карфагеном', isTrue: false }
+      ];
+
+      let rsDeck = [];
+      let rsSelected = new Set();
+      let rsChecked = false;
+      let rsAttempts = 0;
+
+      function resetReasons() {
+        rsDeck = shuffle(REASONS_CARDS);
+        rsSelected = new Set();
+        rsChecked = false;
+        rsAttempts = 0;
+        document.getElementById('rs-feedback').classList.add('hidden');
+        document.getElementById('rs-main-pick').classList.add('hidden');
+        renderReasons();
+      }
+
+      function renderReasons() {
+        document.getElementById('rs-count').textContent = rsSelected.size;
+        const grid = document.getElementById('rs-grid');
+        grid.innerHTML = rsDeck.map(card => {
+          const sel = rsSelected.has(card.id);
+          let extra = '';
+          let badge = sel ? '✓' : '';
+          if (rsChecked && sel) {
+            extra = card.isTrue
+              ? 'border-color: var(--success); background-color: color-mix(in srgb, var(--success) 13%, var(--card));'
+              : 'border-color: var(--error); background-color: color-mix(in srgb, var(--error) 13%, var(--card));';
+            badge = card.isTrue ? '✓ Верно' : '✗ Миф';
+          }
+          return `
+            <button data-id="${card.id}" type="button" style="${extra}"
+              class="rs-card text-left p-3 rounded-xl border-2 transition cursor-pointer flex items-start justify-between gap-2 ${
+                sel && !rsChecked
+                  ? 'border-[var(--primary)] bg-[var(--background)]'
+                  : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]'
+              }">
+              <span class="text-xs sm:text-sm leading-snug">${card.text}</span>
+              <span class="text-xs font-bold shrink-0 ${sel ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${badge}</span>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.rs-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.id);
+            rsChecked = false;
+            if (rsSelected.has(id)) {
+              rsSelected.delete(id);
+            } else if (rsSelected.size < 5) {
+              rsSelected.add(id);
+            } else {
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 300);
+              return;
+            }
+            sfx.click();
+            renderReasons();
+          });
+        });
+      }
+
+      document.getElementById('rs-check-btn').addEventListener('click', () => {
+        const fb = document.getElementById('rs-feedback');
+        fb.classList.remove('hidden');
+        if (rsSelected.size < 5) {
+          sfx.bad();
+          fb.style.borderColor = 'var(--warning)';
+          fb.innerHTML = `<strong class="text-[var(--warning)]">Нужно выбрать ровно 5 причин!</strong> Сейчас выбрано: ${rsSelected.size}.`;
+          return;
+        }
+        rsChecked = true;
+        rsAttempts++;
+        let right = 0;
+        rsSelected.forEach(id => {
+          const item = REASONS_CARDS.find(c => c.id === id);
+          if (item && item.isTrue) right++;
+        });
+        renderReasons();
+
+        if (right === 5) {
+          sfx.win();
+          const stars = rsAttempts === 1 ? 3 : rsAttempts === 2 ? 2 : 1;
+          if (stars > progress.reasons) {
+            progress.reasons = stars;
+            saveProgress();
+          }
+          fb.style.borderColor = 'var(--success)';
+          fb.innerHTML = `<strong class="text-[var(--success)]">Отлично! Все 5 настоящих причин найдены! ${starsString(stars)}</strong>`;
+          renderMainPick();
+        } else {
+          sfx.bad();
+          fb.style.borderColor = 'var(--error)';
+          fb.innerHTML = `<strong class="text-[var(--error)]">Верных причин: ${right} из 5.</strong> Сними отметку с красных карточек (мифов) и выбери другие варианты!`;
+        }
+      });
+
+      function renderMainPick() {
+        const box = document.getElementById('rs-main-pick');
+        const opts = document.getElementById('rs-main-opts');
+        const note = document.getElementById('rs-main-note');
+        box.classList.remove('hidden');
+        const trueFive = REASONS_CARDS.filter(c => c.isTrue);
+        opts.innerHTML = trueFive.map(c => `
+          <button data-short="${c.short}" type="button" class="main-pick-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">
+            ${c.short}
+          </button>
+        `).join('');
+        opts.querySelectorAll('.main-pick-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            sfx.ok();
+            opts.querySelectorAll('.main-pick-btn').forEach(x => {
+              x.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]');
+              x.classList.add('bg-[var(--card)]');
+            });
+            b.classList.remove('bg-[var(--card)]');
+            b.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]');
+            note.classList.remove('hidden');
+            note.innerHTML = `Твой выбор: <strong>${b.dataset.short}</strong>! На уроке интересно сравнить свой выбор с мнением одноклассников — именно сочетание всех пяти причин сделало христианство религией империи.`;
+          });
+        });
+      }
+
+      document.getElementById('rs-reset-btn').addEventListener('click', resetReasons);
+
+      // Classroom Mode Timer + 5-Reason Live Vote Board
+      let classSeconds = 360;
+      let classPresetVal = 360;
+      let classTimerId = null;
+      let classVotes = [0, 0, 0, 0, 0];
+      const trueReasons = REASONS_CARDS.filter(c => c.isTrue);
+
+      function renderClassTimer() {
+        const m = String(Math.floor(classSeconds / 60)).padStart(2, '0');
+        const s = String(classSeconds % 60).padStart(2, '0');
+        document.getElementById('class-timer-display').textContent = `${m}:${s}`;
+      }
+
+      function renderClassVotes() {
+        const total = classVotes.reduce((a, b) => a + b, 0);
+        const list = document.getElementById('cv-list');
+        list.innerHTML = trueReasons.map((r, idx) => {
+          const v = classVotes[idx];
+          const pct = total ? Math.round((v / total) * 100) : 0;
+          return `
+            <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-medium truncate">${idx + 1}. ${r.short}</span>
+                <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
+                  <span class="font-bold text-[var(--primary)]">${v} (${pct}%)</span>
+                  <button data-vi="${idx}" data-d="-1" type="button" class="cv-btn w-6 h-6 rounded border border-[var(--border)] text-xs font-bold cursor-pointer">−</button>
+                  <button data-vi="${idx}" data-d="1" type="button" class="cv-btn w-6 h-6 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="h-full bg-[var(--primary)] transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.cv-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.vi);
+            const d = Number(btn.dataset.d);
+            classVotes[idx] = Math.max(0, classVotes[idx] + d);
+            sfx.click();
+            renderClassVotes();
+          });
+        });
+      }
+
+      document.getElementById('toggle-class-mode').addEventListener('click', (e) => {
+        sfx.click();
+        const body = document.getElementById('class-mode-body');
+        const hidden = body.classList.toggle('hidden');
+        e.target.textContent = hidden ? 'Развернуть панель класса' : 'Свернуть панель класса';
+      });
+      document.querySelectorAll('.class-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (classTimerId) { clearInterval(classTimerId); classTimerId = null; }
+          classPresetVal = Number(btn.dataset.preset);
+          classSeconds = classPresetVal;
+          document.getElementById('class-timer-stage').textContent = btn.dataset.label;
+          renderClassTimer();
+          sfx.click();
+        });
+      });
+      document.getElementById('class-timer-start').addEventListener('click', () => {
+        if (classTimerId) { clearInterval(classTimerId); classTimerId = null; }
+        else {
+          if (classSeconds <= 0) classSeconds = classPresetVal;
+          classTimerId = setInterval(() => {
+            classSeconds--;
+            renderClassTimer();
+            if (classSeconds <= 0) { clearInterval(classTimerId); classTimerId = null; sfx.win(); }
+          }, 1000);
+        }
+      });
+      document.getElementById('class-timer-reset').addEventListener('click', () => {
+        if (classTimerId) { clearInterval(classTimerId); classTimerId = null; }
+        classSeconds = classPresetVal;
+        renderClassTimer();
+      });
+      document.getElementById('cv-reset').addEventListener('click', () => {
+        classVotes = [0, 0, 0, 0, 0];
+        renderClassVotes();
+      });
+
+      // ============================================================
+      // 6. GAME 3: PERSECUTION (I-III) VS RECOGNITION (IV) SORTER
+      // ============================================================
+      const ERA_CARDS = [
+        { text: 'Верующие тайно собираются в катакомбах — подземных кладбищах', era: 'persecution', note: 'Из-за преследований первые христиане встречались тайно под землёй.' },
+        { text: 'Император Нерон обвиняет христиан в пожаре Рима (64 г.)', era: 'persecution', note: 'При Нероне в 64 году начались жестокие казни христиан.' },
+        { text: 'Христиан бросают на растерзание зверям на римских аренах', era: 'persecution', note: 'Многие принимали смерть за веру — их называли мучениками.' },
+        { text: 'Тайным знаком верующих служит изображение рыбы', era: 'persecution', note: 'Греческое слово «рыба» расшифровывалось как «Иисус Христос, Божий Сын, Спаситель».' },
+        { text: 'Христиан считают врагами государства за отказ поклоняться императору как богу', era: 'persecution', note: 'Отказ приносить жертвы римским богам вызывал преследования властей.' },
+        { text: 'Император Константин издаёт Миланский эдикт (313 г.)', era: 'recognition', note: 'В 313 г. христианам разрешили свободно исповедовать свою веру.' },
+        { text: 'Епископы на Никейском соборе (325 г.) утверждают главные положения веры', era: 'recognition', note: 'После прекращения гонений церковь смогла открыто провести собор в Никее.' },
+        { text: 'Император Феодосий объявляет христианство государственной религией (380 г.)', era: 'recognition', note: 'Через 350 лет гонимая вера стала главной религией всей Римской империи.' },
+        { text: 'Христианам официально разрешено свободно и открыто исповедовать свою веру', era: 'recognition', note: 'Эпоха катакомб закончилась после Миланского эдикта.' },
+        { text: 'Христиан уже очень много среди римских воинов и чиновников, и власть поддерживает их', era: 'recognition', note: 'К началу IV века христианство стало массовым во всех слоях империи.' }
+      ];
+
+      let eraDeck = [];
+      let eraIdx = 0;
+      let eraScore = 0;
+      let eraStreak = 0;
+      let eraLocked = false;
+
+      function resetEras() {
+        eraDeck = shuffle(ERA_CARDS);
+        eraIdx = 0;
+        eraScore = 0;
+        eraStreak = 0;
+        eraLocked = false;
+        renderEras();
+      }
+
+      function answerEra(choice) {
+        if (eraLocked || eraIdx >= eraDeck.length) return;
+        eraLocked = true;
+        const item = eraDeck[eraIdx];
+        const ok = choice === item.era;
+        const fb = document.getElementById('eras-fb');
+        fb.classList.remove('hidden');
+
+        if (ok) {
+          eraScore++;
+          eraStreak++;
+          sfx.ok();
+          fb.style.borderColor = 'var(--success)';
+          fb.innerHTML = `<strong class="text-[var(--success)]">Верно!</strong> ${item.note}`;
+        } else {
+          eraStreak = 0;
+          sfx.bad();
+          const rightName = item.era === 'persecution' ? 'Гонения (I–III вв.)' : 'Признание (IV в.)';
+          fb.style.borderColor = 'var(--error)';
+          fb.innerHTML = `<strong class="text-[var(--error)]">Это эпоха: ${rightName}.</strong> ${item.note}`;
+          document.getElementById('eras-card-box')?.classList.add('shake');
+        }
+        document.getElementById('eras-score').textContent = eraScore;
+        document.getElementById('eras-streak').textContent = eraStreak;
+
+        setTimeout(() => {
+          eraIdx++;
+          eraLocked = false;
+          renderEras();
+        }, 1250);
+      }
+
+      function renderEras() {
+        document.getElementById('eras-index').textContent = Math.min(eraIdx + 1, eraDeck.length);
+        document.getElementById('eras-score').textContent = eraScore;
+        document.getElementById('eras-streak').textContent = eraStreak;
+
+        const stage = document.getElementById('eras-stage');
+        if (eraIdx >= eraDeck.length) {
+          const stars = eraScore >= 9 ? 3 : eraScore >= 7 ? 2 : 1;
+          if (stars > progress.eras) {
+            progress.eras = stars;
+            saveProgress();
+          }
+          sfx.win();
+          stage.innerHTML = `
+            <div class="space-y-4 card-pop">
+              <div class="text-center space-y-2 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-3xl">🕯️</div>
+                <h3 class="text-base sm:text-lg font-bold">Результат: ${eraScore} из ${eraDeck.length}</h3>
+                <div class="text-xl text-[var(--warning)]">${starsString(stars)}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+                  <div class="font-bold text-[var(--error)]">🕯️ Эпоха гонений (I–III вв.)</div>
+                  <p class="text-[var(--muted-foreground)]">Отказ поклоняться императору, гонения Нерона (64 г.), арены и мученики, тайные собрания в катакомбах и тайный знак рыбы.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+                  <div class="font-bold text-[var(--success)]">👑 Эпоха признания (IV в.)</div>
+                  <p class="text-[var(--muted-foreground)]">Миланский эдикт Константина (313 г.) — свобода веры; Никейский собор (325 г.); указ Феодосия (380 г.) — государственная религия.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button id="eras-retry" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Сыграть ещё</button>
+                <button id="eras-next" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">К ленте времени →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('eras-retry').addEventListener('click', resetEras);
+          document.getElementById('eras-next').addEventListener('click', () => switchTab('timeline'));
+          return;
+        }
+
+        const cur = eraDeck[eraIdx];
+        stage.innerHTML = `
+          <div id="eras-card-box" class="p-5 sm:p-6 rounded-xl bg-[var(--background)] border-2 border-[var(--border)] text-center space-y-2 card-pop">
+            <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Событие или признак эпохи</div>
+            <p class="text-base sm:text-lg font-bold leading-snug max-w-xl mx-auto">${cur.text}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="pick-persecution" type="button" class="p-4 rounded-xl border-2 border-[var(--border)] bg-[var(--background)] hover:border-[var(--error)] transition cursor-pointer text-left space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-[var(--error)]">🕯️ Гонения (I–III вв.)</span>
+                <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">← клавиша</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">Тайные общины, катакомбы, запреты</div>
+            </button>
+            <button id="pick-recognition" type="button" class="p-4 rounded-xl border-2 border-[var(--border)] bg-[var(--background)] hover:border-[var(--success)] transition cursor-pointer text-left space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-[var(--success)]">👑 Признание (IV в.)</span>
+                <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">клавиша →</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">Свобода веры, собор, религия империи</div>
+            </button>
+          </div>
+          <div id="eras-fb" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+        `;
+
+        document.getElementById('pick-persecution').addEventListener('click', () => answerEra('persecution'));
+        document.getElementById('pick-recognition').addEventListener('click', () => answerEra('recognition'));
+      }
+
+      // Keyboard controls for Roads & Eras
+      window.addEventListener('keydown', (e) => {
+        if (activeTab === 'roads') {
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+          rd.keys[e.code] = true;
+          rd.keys[e.key] = true;
+        }
+        if (activeTab === 'eras') {
+          if (e.key === 'ArrowLeft') answerEra('persecution');
+          if (e.key === 'ArrowRight') answerEra('recognition');
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        rd.keys[e.code] = false;
+        rd.keys[e.key] = false;
+      });
+
+      // ============================================================
+      // 7. GAME 4: TIMELINE BUILDER (6 EXACT LESSON DATES)
+      // ============================================================
+      const TIMELINE_DATA = [
+        { year: '63 до н. э.', title: 'Иудея под властью Рима', hint: 'Рим подчинил небольшую страну в Палестине у Средиземного моря' },
+        { year: 'ок. 30 н. э.', title: 'Распятие Иисуса Христа', hint: 'По приговору римского наместника Понтия Пилата' },
+        { year: '64 г.', title: 'Гонения при Нероне', hint: 'Император обвинил христиан в пожаре Рима' },
+        { year: '313 г.', title: 'Миланский эдикт Константина', hint: 'Христианам разрешили свободно исповедовать свою веру' },
+        { year: '325 г.', title: 'Никейский собор', hint: 'Епископы утвердили главные положения веры' },
+        { year: '380 г.', title: 'Христианство — государственная религия', hint: 'Указ императора Феодосия — за 350 лет гонимая вера стала главной' }
+      ];
+
+      let tlBankItems = [];
+      let tlPlaced = {};
+      let tlSelectedTitle = null;
+      let tlAttempts = 0;
+
+      function resetTimeline() {
+        tlBankItems = shuffle(TIMELINE_DATA);
+        tlPlaced = {};
+        tlSelectedTitle = null;
+        tlAttempts = 0;
+        document.getElementById('tl-feedback').classList.add('hidden');
+        renderTimeline();
+      }
+
+      function placeEventInSlot(eventTitle, targetYear) {
+        let item = tlBankItems.find(x => x.title === eventTitle);
+        if (item) {
+          tlBankItems = tlBankItems.filter(x => x.title !== eventTitle);
+        } else {
+          for (const [y, val] of Object.entries(tlPlaced)) {
+            if (val && val.title === eventTitle) {
+              item = val;
+              delete tlPlaced[y];
+              break;
+            }
+          }
+        }
+        if (!item) return;
+        if (tlPlaced[targetYear]) tlBankItems.push(tlPlaced[targetYear]);
+        tlPlaced[targetYear] = item;
+        tlSelectedTitle = null;
+        sfx.click();
+        renderTimeline();
+      }
+
+      function returnSlotToBank(year) {
+        if (!tlPlaced[year]) return;
+        tlBankItems.push(tlPlaced[year]);
+        delete tlPlaced[year];
+        sfx.click();
+        renderTimeline();
+      }
+
+      function renderTimeline(checkState = null) {
+        const bankEl = document.getElementById('tl-bank');
+        if (tlBankItems.length === 0) {
+          bankEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)] self-center px-1">Все 6 событий расставлены! Нажми «Проверить».</span>`;
+        } else {
+          bankEl.innerHTML = tlBankItems.map(item => {
+            const sel = tlSelectedTitle === item.title;
+            return `
+              <button draggable="true" data-title="${item.title}" type="button"
+                class="tl-chip px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-grab active:cursor-grabbing ${sel ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                ${item.title}
+              </button>
+            `;
+          }).join('');
+        }
+
+        const slotsEl = document.getElementById('tl-slots');
+        slotsEl.innerHTML = TIMELINE_DATA.map(row => {
+          const placed = tlPlaced[row.year];
+          let borderStyle = '';
+          let statusBadge = '';
+          if (checkState && placed) {
+            const isOk = placed.year === row.year;
+            borderStyle = isOk ? 'border-color: var(--success);' : 'border-color: var(--error);';
+            statusBadge = isOk
+              ? `<span class="text-xs font-bold text-[var(--success)] shrink-0">✓ Верно</span>`
+              : `<span class="text-xs font-bold text-[var(--error)] shrink-0">✗ Не та дата</span>`;
+          }
+          return `
+            <div data-year="${row.year}" style="${borderStyle}"
+              class="tl-slot flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-3 rounded-xl bg-[var(--background)] border-2 border-[var(--border)] transition">
+              <div class="flex items-center gap-2 shrink-0 sm:w-32">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></span>
+                <span class="text-sm font-bold font-mono tabular-nums">${row.year}</span>
+              </div>
+              <div class="flex-1 min-w-0 flex items-center justify-between gap-2">
+                ${placed ? `
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-semibold">${placed.title}</div>
+                    ${checkState && placed.year === row.year ? `<div class="text-xs text-[var(--muted-foreground)]">${row.hint}</div>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${statusBadge}
+                    <button data-remove="${row.year}" type="button" class="tl-remove px-2 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] cursor-pointer" title="Убрать обратно">✕</button>
+                  </div>
+                ` : `
+                  <span class="text-xs text-[var(--muted-foreground)]">${tlSelectedTitle ? 'Нажми сюда, чтобы поставить событие' : 'Пусто — перетащи или выбери карточку'}</span>
+                `}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bankEl.querySelectorAll('.tl-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const t = chip.dataset.title;
+            tlSelectedTitle = (tlSelectedTitle === t) ? null : t;
+            sfx.click();
+            renderTimeline();
+          });
+          chip.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', chip.dataset.title);
+          });
+        });
+
+        slotsEl.querySelectorAll('.tl-slot').forEach(slot => {
+          const y = slot.dataset.year;
+          slot.addEventListener('click', (e) => {
+            if (e.target.closest('.tl-remove')) return;
+            if (tlSelectedTitle) placeEventInSlot(tlSelectedTitle, y);
+          });
+          slot.addEventListener('dragover', (e) => { e.preventDefault(); slot.classList.add('drag-over'); });
+          slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('drag-over');
+            const title = e.dataTransfer.getData('text/plain');
+            if (title) placeEventInSlot(title, y);
+          });
+        });
+
+        slotsEl.querySelectorAll('.tl-remove').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            returnSlotToBank(btn.dataset.remove);
+          });
+        });
+      }
+
+      document.getElementById('tl-check-btn').addEventListener('click', () => {
+        const placedCount = Object.keys(tlPlaced).length;
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.remove('hidden');
+
+        if (placedCount < TIMELINE_DATA.length) {
+          sfx.bad();
+          fb.style.borderColor = 'var(--warning)';
+          fb.innerHTML = `<strong class="text-[var(--warning)]">Заполни все 6 дат!</strong> Осталось расставить: ${TIMELINE_DATA.length - placedCount}.`;
+          return;
+        }
+
+        tlAttempts++;
+        let correct = 0;
+        for (const row of TIMELINE_DATA) {
+          if (tlPlaced[row.year] && tlPlaced[row.year].year === row.year) correct++;
+        }
+
+        renderTimeline(true);
+
+        if (correct === TIMELINE_DATA.length) {
+          sfx.win();
+          const stars = tlAttempts === 1 ? 3 : tlAttempts === 2 ? 2 : 1;
+          if (stars > progress.timeline) {
+            progress.timeline = stars;
+            saveProgress();
+          }
+          fb.style.borderColor = 'var(--success)';
+          fb.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong class="text-[var(--success)]">Отлично! Вся лента времени собрана верно! ${starsString(stars)}</strong>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Запомни даты ок. 30, 64, 313 и 380 гг. — они понадобятся в домашнем задании.</div>
+              </div>
+              <button id="tl-go-blitz" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">К блицу →</button>
+            </div>
+          `;
+          document.getElementById('tl-go-blitz').addEventListener('click', () => switchTab('blitz'));
+        } else {
+          sfx.bad();
+          fb.style.borderColor = 'var(--error)';
+          fb.innerHTML = `<strong class="text-[var(--error)]">Верно расставлено ${correct} из 6.</strong> Убери неверные карточки кнопкой ✕ и поменяй их местами!`;
+        }
+      });
+
+      document.getElementById('tl-reset-btn').addEventListener('click', resetTimeline);
+
+      // ============================================================
+      // 8. GAME 5: BLITZ (TRUE/FALSE + 6 KEY TERMS MATCHER)
+      // ============================================================
+      const TF_QUESTIONS = [
+        { q: 'В 63 году до н. э. римляне подчинили Иудею — небольшую страну в Палестине у Средиземного моря.', ans: true, exp: 'Да! Иудеи верили в единого Бога и тяжело переносили чужеземную власть.' },
+        { q: 'По-гречески слово «помазанник, мессия» звучит как «Христос».', ans: true, exp: 'Верно! Иудеи ждали Мессию — спасителя, посланного Богом.' },
+        { q: 'Иисус из Назарета учил, что богатые и господа выше перед Богом, чем бедняки и рабы.', ans: false, exp: 'Нет! Он учил не копить богатство и говорил, что перед Богом все равны — и раб, и господин.' },
+        { q: 'Около 30 года н. э. Иисус был распят по приговору римского наместника Понтия Пилата.', ans: true, exp: 'Да! После этого ученики Иисуса — апостолы — понесли его учение по всей империи.' },
+        { q: 'Евангелия и послания апостолов составляют Ветхий Завет.', ans: false, exp: 'Нет! Они составляют Новый Завет — вторую часть Библии.' },
+        { q: 'В 64 году император Нерон обвинил христиан в пожаре Рима, и начались жестокие казни.', ans: true, exp: 'Верно! Христиан бросали на растерзание зверям на аренах, и они стали собираться в катакомбах.' },
+        { q: 'Миланский эдикт 313 года издал император Феодосий.', ans: false, exp: 'Нет! Миланский эдикт 313 г. издал император Константин, а Феодосий в 380 г. объявил христианство государственной религией.' },
+        { q: 'В 325 году на Никейском соборе епископы утвердили главные положения христианской веры.', ans: true, exp: 'Да! Никейский собор состоялся уже после того, как Константин разрешил свободно исповедовать веру.' }
+      ];
+
+      const TERMS_DATA = [
+        { term: 'Мессия (Христос)', def: 'Спаситель, посланный Богом; «Христос» — греческий перевод' },
+        { term: 'Апостолы', def: 'Ученики Иисуса, проповедники его учения' },
+        { term: 'Евангелие', def: '«Благая весть», рассказ о жизни и учении Иисуса' },
+        { term: 'Библия', def: 'Священная книга христиан: Ветхий и Новый Завет' },
+        { term: 'Мученик', def: 'Человек, принявший смерть за веру' },
+        { term: 'Эдикт', def: 'Указ императора' }
+      ];
+
+      let tfIdx = 0;
+      let tfScore = 0;
+      let tfLocked = false;
+
+      let termDefs = [];
+      let selectedTerm = null;
+      let matchedTerms = new Set();
+      let termsMistakes = 0;
+
+      function switchBlitzSub(sub) {
+        const isTF = sub === 'tf';
+        document.getElementById('blitz-tf-panel').classList.toggle('hidden', !isTF);
+        document.getElementById('blitz-terms-panel').classList.toggle('hidden', isTF);
+        const tfBtn = document.getElementById('sub-tf-btn');
+        const trBtn = document.getElementById('sub-terms-btn');
+        [[tfBtn, isTF], [trBtn, !isTF]].forEach(([b, act]) => {
+          b.classList.toggle('bg-[var(--primary)]', act);
+          b.classList.toggle('text-[var(--primary-foreground)]', act);
+          b.classList.toggle('text-[var(--muted-foreground)]', !act);
+        });
+      }
+
+      document.getElementById('sub-tf-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('tf'); });
+      document.getElementById('sub-terms-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+
+      function resetBlitzTF() {
+        tfIdx = 0;
+        tfScore = 0;
+        tfLocked = false;
+        renderBlitzTF();
+      }
+
+      function renderBlitzTF() {
+        const panel = document.getElementById('blitz-tf-panel');
+        if (tfIdx >= TF_QUESTIONS.length) {
+          const stars = tfScore >= 7 ? 2 : 1;
+          if (stars > progress.blitzTF) {
+            progress.blitzTF = stars;
+            saveProgress();
+          }
+          sfx.win();
+          panel.innerHTML = `
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">⚡</div>
+              <h3 class="text-base sm:text-lg font-bold">«Верю — не верю» пройдено: ${tfScore} из ${TF_QUESTIONS.length}</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Теперь проверь знание 6 ключевых понятий во вкладке «Словарь», чтобы забрать все 3 звезды!
+              </p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button id="tf-retry" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer">Ещё раз</button>
+                <button id="tf-to-terms" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Перейти к словарю →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('tf-retry').addEventListener('click', resetBlitzTF);
+          document.getElementById('tf-to-terms').addEventListener('click', () => switchBlitzSub('terms'));
+          return;
+        }
+
+        const item = TF_QUESTIONS[tfIdx];
+        panel.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Утверждение ${tfIdx + 1} из ${TF_QUESTIONS.length}</span>
+            <span class="font-semibold text-[var(--foreground)] tabular-nums">Верно: ${tfScore}</span>
+          </div>
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center card-pop">
+            <p class="text-sm sm:text-base font-bold leading-relaxed max-w-xl mx-auto">«${item.q}»</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="tf-yes" type="button" class="py-3 px-4 rounded-xl border-2 border-[var(--border)] bg-[var(--background)] hover:border-[var(--success)] font-bold text-sm transition cursor-pointer">
+              ✓ Верю
+            </button>
+            <button id="tf-no" type="button" class="py-3 px-4 rounded-xl border-2 border-[var(--border)] bg-[var(--background)] hover:border-[var(--error)] font-bold text-sm transition cursor-pointer">
+              ✕ Не верю
+            </button>
+          </div>
+          <div id="tf-fb" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+          <button id="tf-next" type="button" class="hidden px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">
+            Дальше →
+          </button>
+        `;
+
+        const handle = (val) => {
+          if (tfLocked) return;
+          tfLocked = true;
+          const ok = val === item.ans;
+          document.getElementById('tf-yes').disabled = true;
+          document.getElementById('tf-no').disabled = true;
+          const fb = document.getElementById('tf-fb');
+          fb.classList.remove('hidden');
+          if (ok) {
+            tfScore++;
+            sfx.ok();
+            fb.style.borderColor = 'var(--success)';
+            fb.innerHTML = `<strong class="text-[var(--success)]">Точно!</strong> ${item.exp}`;
+          } else {
+            sfx.bad();
+            fb.style.borderColor = 'var(--error)';
+            fb.innerHTML = `<strong class="text-[var(--error)]">Ошибка!</strong> ${item.exp}`;
+          }
+          document.getElementById('tf-next').classList.remove('hidden');
+        };
+
+        document.getElementById('tf-yes').addEventListener('click', () => handle(true));
+        document.getElementById('tf-no').addEventListener('click', () => handle(false));
+        document.getElementById('tf-next').addEventListener('click', () => {
+          sfx.click();
+          tfIdx++;
+          tfLocked = false;
+          renderBlitzTF();
+        });
+      }
+
+      function resetBlitzTerms() {
+        termDefs = shuffle(TERMS_DATA);
+        selectedTerm = null;
+        matchedTerms = new Set();
+        termsMistakes = 0;
+        renderBlitzTerms();
+      }
+
+      function renderBlitzTerms() {
+        const panel = document.getElementById('blitz-terms-panel');
+        const allDone = matchedTerms.size === TERMS_DATA.length;
+        if (allDone && progress.blitzTerms < 1) {
+          progress.blitzTerms = 1;
+          saveProgress();
+        }
+
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">Выбери понятие слева, затем нажми на его определение справа.</span>
+            <span class="font-semibold tabular-nums">Собрано: ${matchedTerms.size} / ${TERMS_DATA.length} · Ошибок: ${termsMistakes}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Понятия</div>
+              ${TERMS_DATA.map(t => {
+                const done = matchedTerms.has(t.term);
+                const sel = selectedTerm === t.term;
+                return `
+                  <button data-term="${t.term}" ${done ? 'disabled' : ''} type="button"
+                    class="term-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${
+                      done ? 'bg-[var(--background)] border-[var(--success)] text-[var(--success)] opacity-80 cursor-default'
+                      : sel ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                      : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'
+                    }">
+                    ${done ? '✓ ' : ''}${t.term}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Определения</div>
+              ${termDefs.map(d => {
+                const done = matchedTerms.has(d.term);
+                return `
+                  <button data-def-term="${d.term}" ${done ? 'disabled' : ''} type="button"
+                    class="def-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${
+                      done ? 'bg-[var(--background)] border-[var(--success)] text-[var(--muted-foreground)] opacity-75 cursor-default'
+                      : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'
+                    }">
+                    ${done ? `<strong class="text-[var(--success)]">${d.term}:</strong> ` : ''}${d.def}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          ${allDone ? `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--success)] flex flex-wrap items-center justify-between gap-2 card-pop">
+              <div class="text-xs sm:text-sm">
+                <strong class="text-[var(--success)]">Все 6 понятий урока собраны!</strong>
+                ${termsMistakes === 0 ? 'Идеально, без единой ошибки!' : 'Отличная тренировка перед проверкой!'}
+              </div>
+              <button id="terms-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer">↺ Перемешать снова</button>
+            </div>
+          ` : ''}
+        `;
+
+        panel.querySelectorAll('.term-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTerm = btn.dataset.term;
+            sfx.click();
+            renderBlitzTerms();
+          });
+        });
+
+        panel.querySelectorAll('.def-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!selectedTerm) {
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+              return;
+            }
+            if (btn.dataset.defTerm === selectedTerm) {
+              matchedTerms.add(selectedTerm);
+              selectedTerm = null;
+              if (matchedTerms.size === TERMS_DATA.length) sfx.win();
+              else sfx.ok();
+              renderBlitzTerms();
+            } else {
+              termsMistakes++;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => {
+                btn.style.borderColor = '';
+                btn.classList.remove('shake');
+              }, 400);
+            }
+          });
+        });
+
+        const resetBtn = document.getElementById('terms-reset');
+        if (resetBtn) resetBtn.addEventListener('click', resetBlitzTerms);
+      }
+
+      // ============================================================
+      // 9. INIT
+      // ============================================================
+      loadProgress();
+      renderProgressUI();
+      switchTab('hub');
+      rdInitScreen();
+      resetReasons();
+      renderClassTimer();
+      renderClassVotes();
+      resetEras();
+      resetTimeline();
+      switchBlitzSub('tf');
+      resetBlitzTF();
+      resetBlitzTerms();
+    
+      // Standalone theme toggle
+      (function () {
+        const root = document.documentElement;
+        const stored = (() => { try { return localStorage.getItem('hist_theme'); } catch (e) { return null; } })();
+        if (stored === 'dark' || stored === 'light') {
+          root.classList.add(stored);
+        } else if (window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('light');
+        } else {
+          root.classList.add('dark');
+        }
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const isDark = root.classList.contains('dark');
+            root.classList.toggle('dark', !isDark);
+            root.classList.toggle('light', isDark);
+            try { localStorage.setItem('hist_theme', isDark ? 'light' : 'dark'); } catch (e) {}
+            window.dispatchEvent(new Event('themechange'));
+          });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
