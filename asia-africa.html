@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Путь к экономическому чуду — Страны Азии и Африки (9А)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f6fa;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e6ef;
+      --border: #d5dbe7;
+      --foreground: #171a22;
+      --muted-foreground: #5c6475;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2fb;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --background: #111319;
+        --content: #181b23;
+        --card: #1b1f29;
+        --card-border: #2a3040;
+        --border: #2f3647;
+        --foreground: #f1f4f9;
+        --muted-foreground: #9ca5b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #232837;
+        --secondary-foreground: #e5eaf3;
+        --accent: #1e3a5f;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    :root.dark {
+      --background: #111319;
+      --content: #181b23;
+      --card: #1b1f29;
+      --card-border: #2a3040;
+      --border: #2f3647;
+      --foreground: #f1f4f9;
+      --muted-foreground: #9ca5b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #232837;
+      --secondary-foreground: #e5eaf3;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+
+    * { box-sizing: border-box; }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .card-pop { animation: cardPop 0.22s ease-out; }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .shake { animation: shakeAnim 0.32s ease-in-out; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card)) !important;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-4">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <!-- Rising Modernization & Global Growth Icon -->
+          <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="18" r="12.5" opacity="0.35"/>
+            <path d="M8 23l6-6 4.5 3.5L27 11"/>
+            <path d="M22 11h5v5"/>
+            <path d="M8 27h20" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Путь к экономическому чуду</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">9А · Страны Азии и Африки (XX–XXI вв.)</span>
+          </div>
+          <p id="rank-label" class="text-xs text-[var(--muted-foreground)] truncate">Звание: Наблюдатель 1947 года</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold tabular-nums" title="Собранные звёзды">
+          <span class="text-[var(--warning)]" aria-hidden="true">★</span>
+          <span id="total-stars">0</span>
+          <span class="text-[var(--muted-foreground)]">/ 15</span>
+        </div>
+        <a href="./index.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition no-underline text-[var(--foreground)]">← Игры</a>
+        <button id="theme-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer" title="Переключить светлую/тёмную тему">🌓</button>
+        <button id="sound-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5" title="Включить или выключить звук">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hidden sm:inline" id="sound-text">Звук</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1" aria-label="Разделы игры">
+      <button data-tab="hub" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🌍</span><span>Главная</span>
+      </button>
+      <button data-tab="m1" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🧭</span><span>Симулятор (1947–1994)</span>
+      </button>
+      <button data-tab="m2" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🏛️</span><span>Выставка «Путь к успеху»</span>
+      </button>
+      <button data-tab="m3" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>⚡</span><span>Рывок или барьер?</span>
+      </button>
+      <button data-tab="m4" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>📜</span><span>Лента времени</span>
+      </button>
+      <button data-tab="blitz" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🎯</span><span>Блиц и словарь</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB: HUB ==================== -->
+    <section id="tab-hub" class="tab-panel space-y-4 card-pop">
+      <!-- Problem Question Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Проблемный вопрос урока</div>
+            <h2 class="text-base sm:text-xl font-bold leading-snug">
+              Почему одни страны Азии за 50 лет из бедных стали богатыми, а многим странам Африки это пока не удалось?
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Посмотри на свой телефон, наушники или кроссовки: ещё 60 лет назад страны, где их делают, были бедными. Пройди 5 испытаний, собери 15 звёзд и разберись, как бедные страны стали «мастерскими мира» — и почему получилось не у всех.
+            </p>
+          </div>
+          <button id="toggle-answer-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+            💡 Ключ к ответу
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">Общий прогресс исследования</span>
+            <span id="hub-progress-text" class="font-semibold tabular-nums">0% · 0 из 5 испытаний</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div id="hub-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Synthesis Answer -->
+        <div id="problem-answer-box" class="hidden pt-3 border-t border-[var(--card-border)] space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--success)]">Обобщённый ответ на проблемный вопрос (проверь себя!):</div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">1. Образование и технологии:</strong> Япония, Южная Корея, Сингапур и Индия сделали знания, науку и технику главным ресурсом развития.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">2. Экспорт и открытый бизнес:</strong> частная инициатива, особые экономические зоны Китая (с 1978 г.) и экспорт (Toyota, Sony, Samsung, Hyundai) принесли доходы.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">3. Мир, порядок и реформы:</strong> мирная конституция Японии 1947 г. сэкономила деньги на армии, а Сингапур победил коррупцию.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">4. Трудности Африки:</strong> колониальные границы «по линейке», войны, перевороты и диктаторы мешали долгосрочному строительству экономики.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] sm:col-span-2">
+              <strong class="text-[var(--foreground)]">5. Экономика одного товара и перемены:</strong> зависимость от цены на одно сырьё (какао, нефть, медь) и апартеид в ЮАР (до 1994 г.) тормозили рост — но сегодня Африка — самый молодой континент, и многие страны уже ускоряют развитие.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5 Mission Cards + Notes Card -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Mission 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🧭</span>
+              <span id="stars-m1" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">1. Симулятор модернизации</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Прими 5 исторических решений (Япония 1947, Китай 1978, «драконы», Индия, Африка) и следи за шкалами экономики, образования и стабильности!
+            </p>
+          </div>
+          <button data-goto="m1" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+            Запустить симулятор
+          </button>
+        </div>
+
+        <!-- Mission 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🏛️</span>
+              <span id="stars-m2" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">2. Выставка «Путь к успеху»</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Обойди 6 стендов стран (Япония, Китай, Индия, Южная Корея, Сингапур, Гана), найди причины их пути и выбери уроки для Кыргызстана. Внутри — режим для урока!
+            </p>
+          </div>
+          <button data-goto="m2" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Открыть выставку
+          </button>
+        </div>
+
+        <!-- Mission 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">⚡</span>
+              <span id="stars-m3" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">3. Рывок или барьер?</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Распредели 10 реальных факторов и событий: что стало двигателем экономического чуда, а что — барьером развития. Поддерживаются клавиши ← и →!
+            </p>
+          </div>
+          <button data-goto="m3" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Начать сортировку
+          </button>
+        </div>
+
+        <!-- Mission 4 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📜</span>
+              <span id="stars-m4" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">4. Лента времени</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Расставь 6 главных дат урока (1947, 1949, 1960, 1966–1976, 1978, 1994) и реши бонусную загадку «Найди лишнее»!
+            </p>
+          </div>
+          <button data-goto="m4" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Собрать даты
+          </button>
+        </div>
+
+        <!-- Mission 5 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🎯</span>
+              <span id="stars-blitz" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">5. Блиц и словарь</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Игра «Верю — не верю» (8 утверждений урока с разбором) + сопоставление всех 7 ключевых понятий в тетрадь.
+            </p>
+          </div>
+          <button data-goto="blitz" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Пройти блиц
+          </button>
+        </div>
+
+        <!-- Study Notes Card -->
+        <div class="bg-[var(--card)] border border-dashed border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📖</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Памятка</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">Краткий конспект урока</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Все 6 дат, 7 ключевых понятий и главные факты по Японии, Китаю, Индии, «азиатским драконам» и Африке.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="open-notes-btn" type="button" class="flex-1 py-2 px-3 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition cursor-pointer">
+              Открыть конспект
+            </button>
+            <button id="reset-progress-btn" type="button" class="py-2 px-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--error)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] transition cursor-pointer" title="Сбросить весь прогресс">
+              ↺
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Study Notes -->
+      <div id="study-notes-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 card-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">📖 Краткий конспект: Страны Азии и Африки (XX–XXI вв.)</h3>
+          <button id="close-notes-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Скрыть</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Лента времени (6 дат)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">1947</strong> — Конституция Японии; независимость Индии</li>
+              <li><strong class="text-[var(--foreground)]">1949</strong> — Образование КНР (Мао Цзэдун)</li>
+              <li><strong class="text-[var(--foreground)]">1960</strong> — «Год Африки» — независимость 17 стран</li>
+              <li><strong class="text-[var(--foreground)]">1966–1976</strong> — «Культурная революция» в Китае</li>
+              <li><strong class="text-[var(--foreground)]">1978</strong> — Начало реформ Дэн Сяопина</li>
+              <li><strong class="text-[var(--foreground)]">1994</strong> — Конец апартеида, Нельсон Мандела — президент ЮАР</li>
+            </ul>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые понятия (7 терминов)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Модернизация</strong> — переход к современной экономике и технологиям.</li>
+              <li><strong class="text-[var(--foreground)]">«Азиатские драконы»</strong> — Южная Корея, Тайвань, Гонконг, Сингапур — страны быстрого роста.</li>
+              <li><strong class="text-[var(--foreground)]">Экспорт</strong> — продажа товаров за границу.</li>
+              <li><strong class="text-[var(--foreground)]">Деколонизация</strong> — освобождение колоний и создание независимых государств.</li>
+              <li><strong class="text-[var(--foreground)]">Особая экономическая зона</strong> — территория с льготами для бизнеса и иностранных фирм.</li>
+              <li><strong class="text-[var(--foreground)]">Апартеид</strong> — политика разделения людей по цвету кожи в ЮАР.</li>
+              <li><strong class="text-[var(--foreground)]">Экономика одного товара</strong> — зависимость страны от продажи одного сырья.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[var(--muted-foreground)]">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <strong class="text-[var(--foreground)]">🇯🇵 Япония:</strong> после поражения 1945 г. (Хиросима и Нагасаки) и мирной конституции 1947 г. сделала ставку на образование, дисциплину и технологии. «Японское экономическое чудо» (1950–1970-е): Toyota, Sony, Panasonic, 2-е место в мире.
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <strong class="text-[var(--foreground)]">🇨🇳 Китай:</strong> КНР создана в 1949 г. «Большой скачок» (1958–1960) — голод, «культурная революция» (1966–1976) — гонения на учёных. С 1978 г. реформы Дэн Сяопина: аренда земли, частный бизнес, ОЭЗ. Сегодня — 2-я экономика мира и главный партнёр Кыргызстана.
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <strong class="text-[var(--foreground)]">🇮🇳 Индия и 🐉 «Азиатские драконы»:</strong> Индия независима с 1947 г. (Махатма Ганди; раздел на Индию и Пакистан) — сегодня самая населённая страна и центр IT. «Драконы» (Южная Корея, Тайвань, Гонконг, Сингапур) сделали ставку на образование, труд и экспорт (Samsung, Hyundai).
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <strong class="text-[var(--foreground)]">🌍 Африка:</strong> 1960 г. — «Год Африки» (17 независимых стран). Трудности: границы «по линейке», войны, перевороты, диктаторы, экономика одного товара (какао, нефть, медь). В 1994 г. в ЮАР отменили апартеид, президентом стал Нельсон Мандела.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: MODERNIZATION SIMULATOR ==================== -->
+    <section id="tab-m1" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🧭 Симулятор модернизации (1947–1994)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Примерь роль советника по реформам в 5 переломных моментах истории Азии и Африки. Выбирай курс и смотри, как меняются показатели страны!
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Кейс <span id="sim-step">1</span> / 5
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Верных решений: <span id="sim-optimal" class="text-[var(--success)]">0</span>
+            </span>
+            <button id="sim-reset-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium">
+              ↺ Заново
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Gauges -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>📈 Экономика</span>
+              <span class="tabular-nums">
+                <span id="gauge-econ-val">35</span>/100
+                <span id="gauge-econ-delta" class="ml-1 text-[11px] font-bold"></span>
+              </span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div id="gauge-econ-bar" class="h-full transition-all duration-500 rounded-full" style="width: 35%; background: var(--chart-1);"></div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>🎓 Образование и технологии</span>
+              <span class="tabular-nums">
+                <span id="gauge-edu-val">35</span>/100
+                <span id="gauge-edu-delta" class="ml-1 text-[11px] font-bold"></span>
+              </span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div id="gauge-edu-bar" class="h-full transition-all duration-500 rounded-full" style="width: 35%; background: var(--chart-2);"></div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>🏛️ Стабильность</span>
+              <span class="tabular-nums">
+                <span id="gauge-stab-val">35</span>/100
+                <span id="gauge-stab-delta" class="ml-1 text-[11px] font-bold"></span>
+              </span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div id="gauge-stab-bar" class="h-full transition-all duration-500 rounded-full" style="width: 35%; background: var(--chart-3);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Stage -->
+        <div id="sim-stage" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: EXPO "PATH TO SUCCESS" ==================== -->
+    <section id="tab-m2" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🏛️ Международная выставка «Путь к успеху»</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Посети все 6 стендов стран: определи 2 реальные причины их успеха или трудностей и выбери главный урок для Кыргызстана!
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Стендов пройдено: <span id="expo-done-count" class="text-[var(--success)]">0</span> / 6
+            </span>
+            <button id="expo-reset-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium">
+              ↺ Сбросить
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Stand Selector Strip -->
+        <div id="expo-stands-nav" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Stand Content -->
+        <div id="expo-stand-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Classroom Pair Work Panel -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">🎓 Режим для урока: «Выставка «Путь к успеху»» (8 мин)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              4 мин — пары готовят рассказ своего стенда (Вопрос 1 — для всех, Вопрос 2* — быстрее справившимся); 4 мин — выступления и заполнение доски.
+            </p>
+          </div>
+          <button id="toggle-class-mode" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+            Развернуть панель класса
+          </button>
+        </div>
+
+        <div id="class-mode-body" class="hidden pt-3 border-t border-[var(--card-border)] space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Timer -->
+            <div class="lg:col-span-4 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Таймер этапа</span>
+                <span id="class-timer-stage" class="text-xs font-semibold text-[var(--primary)]">Подготовка стенда (4 мин)</span>
+              </div>
+              <div id="class-timer-display" class="text-3xl font-bold font-mono tabular-nums text-center py-1">04:00</div>
+              <div class="flex flex-wrap gap-1.5 justify-center">
+                <button data-preset="240" data-label="Подготовка стенда (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · Подготовка</button>
+                <button data-preset="240" data-label="Выступления пар (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · Выступления</button>
+              </div>
+              <div class="flex gap-2">
+                <button id="class-timer-start" type="button" class="flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Старт / Пауза</button>
+                <button id="class-timer-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">Сброс</button>
+              </div>
+              <div class="pt-2 border-t border-[var(--card-border)] space-y-1 text-[11px] text-[var(--muted-foreground)]">
+                <div class="font-semibold text-[var(--foreground)]">Задания для учеников без оценок:</div>
+                <div>1. Назвать одну страну — «азиатский дракон».</div>
+                <div>2. Ответить: что такое экспорт?</div>
+                <div>3. Сказать, почему 1960 год назвали «Годом Африки».</div>
+              </div>
+            </div>
+
+            <!-- Clickable Stand Cards + Teacher Key -->
+            <div class="lg:col-span-8 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки для пар (нажми на страну, чтобы открыть вопросы и ключ):</span>
+                <button id="class-key-toggle" type="button" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer font-medium">
+                  👁️ Показать ключ учителя
+                </button>
+              </div>
+              <div id="class-stand-buttons" class="flex flex-wrap gap-1.5"></div>
+              <div id="class-stand-detail" class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs sm:text-sm"></div>
+            </div>
+          </div>
+
+          <!-- Two-Column Classroom Board -->
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-bold">📋 Классная доска: Факторы успеха / Трудности</div>
+              <button id="board-clear-btn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Очистить доску</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Success Column -->
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="text-xs font-bold text-[var(--success)]">✅ Факторы успеха</div>
+                <ul id="board-success-list" class="space-y-1.5 text-xs min-h-[64px]"></ul>
+                <div class="flex gap-1.5 pt-1">
+                  <input id="board-success-input" type="text" placeholder="Добавить фактор успеха..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+                  <button id="board-success-add" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--success)] text-white text-xs font-semibold cursor-pointer">+ Добавить</button>
+                </div>
+              </div>
+              <!-- Challenges Column -->
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="text-xs font-bold text-[var(--error)]">⚠️ Трудности и барьеры</div>
+                <ul id="board-challenge-list" class="space-y-1.5 text-xs min-h-[64px]"></ul>
+                <div class="flex gap-1.5 pt-1">
+                  <input id="board-challenge-input" type="text" placeholder="Добавить трудность..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+                  <button id="board-challenge-add" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--error)] text-white text-xs font-semibold cursor-pointer">+ Добавить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GROWTH OR BARRIER ==================== -->
+    <section id="tab-m3" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">⚡ Рывок или барьер?</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Определи, что помогало странам совершить экономическое чудо, а что тормозило их развитие. Можно нажимать клавиши ← и →.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Карточка <span id="sort-index">1</span> / 10
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Верно: <span id="sort-score" class="text-[var(--success)]">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Серия: <span id="sort-streak" class="text-[var(--warning)]">0</span>🔥
+            </span>
+          </div>
+        </div>
+
+        <div id="sort-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TIMELINE + ODD ONE OUT ==================== -->
+    <section id="tab-m4" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📜 Лента времени (1947–1994)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Перетащи события в нужные годы — или нажми на карточку события, а затем на дату.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="tl-check-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+              Проверить
+            </button>
+            <button id="tl-reset-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+              ↺ Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки событий (выбери или перетащи):</div>
+          <div id="tl-bank" class="flex flex-wrap gap-2 min-h-[48px] p-2.5 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="tl-slots" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="tl-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- Bonus: Find the Odd One Out -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">Бонус урока · «Найди лишнее»</div>
+            <h3 class="text-sm sm:text-base font-bold">Южная Корея, Сингапур, Тайвань, Нигерия — кто лишний и почему?</h3>
+          </div>
+          <span id="odd-status-badge" class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">Не решено</span>
+        </div>
+
+        <div id="odd-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="odd-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+
+        <!-- Mini Reflection Prompt from Lesson Plan -->
+        <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">💬 Вопрос на подумать:</strong> Что общего у успеха Японии и Южной Кореи?
+          </div>
+          <button id="toggle-compare-hint" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer font-medium">
+            Показать ответ
+          </button>
+        </div>
+        <div id="compare-hint-box" class="hidden p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          Обе страны не имели богатых запасов нефти и газа, но сделали ставку на <strong class="text-[var(--foreground)]">образование, дисциплинированный труд, современные технологии и экспорт</strong> (Toyota, Sony — в Японии; Samsung, Hyundai — в Южной Корее).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: BLITZ & TERMS ==================== -->
+    <section id="tab-blitz" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🎯 Блиц и словарь урока</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Пройди «Верю — не верю» (до 2 ★) и «Словарь» (1 ★), чтобы собрать максимум 3 звезды!</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+            <button id="sub-tf-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Верю — не верю (8)
+            </button>
+            <button id="sub-terms-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Словарь (7 понятий)
+            </button>
+          </div>
+        </div>
+
+        <div id="blitz-tf-panel" class="space-y-4"></div>
+        <div id="blitz-terms-panel" class="hidden space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. AUDIO SYNTH
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.08, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        ok: () => { playTone(523.25, 0.1, 'triangle', 0.08, 0); playTone(659.25, 0.15, 'triangle', 0.08, 0.08); },
+        bad: () => { playTone(220, 0.14, 'sawtooth', 0.05, 0); playTone(185, 0.18, 'sawtooth', 0.05, 0.1); },
+        pickup: () => { playTone(660, 0.08, 'sine', 0.07, 0); playTone(880, 0.12, 'sine', 0.07, 0.06); },
+        win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.08, i * 0.09)); },
+        click: () => playTone(420, 0.05, 'sine', 0.04, 0)
+      };
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ============================================================
+      // 2. PROGRESS & RANKS
+      // ============================================================
+      const STORAGE_KEY = 'asia_africa_9a_v1';
+      let progress = {
+        m1: 0,
+        m2: 0,
+        m3: 0,
+        m4: 0,
+        blitzTF: 0,
+        blitzTerms: 0
+      };
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            for (const k of ['m1', 'm2', 'm3', 'm4', 'blitzTF', 'blitzTerms']) {
+              if (typeof parsed[k] === 'number' && !Number.isNaN(parsed[k])) {
+                progress[k] = parsed[k];
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+        renderProgressUI();
+      }
+
+      function getBlitzStars() {
+        return Math.min(3, (progress.blitzTF || 0) + (progress.blitzTerms || 0));
+      }
+
+      function starsString(n) {
+        return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+      }
+
+      function getRank(total) {
+        if (total >= 13) return 'Архитектор экономического чуда';
+        if (total >= 10) return 'Эксперт модернизации';
+        if (total >= 7) return 'Аналитик экспорта';
+        if (total >= 4) return 'Советник по реформам';
+        return 'Наблюдатель 1947 года';
+      }
+
+      function renderProgressUI() {
+        const bStars = getBlitzStars();
+        const total = progress.m1 + progress.m2 + progress.m3 + progress.m4 + bStars;
+        const completed = [progress.m1, progress.m2, progress.m3, progress.m4, bStars].filter(x => x > 0).length;
+
+        document.getElementById('total-stars').textContent = total;
+        document.getElementById('rank-label').textContent = 'Звание: ' + getRank(total);
+
+        const pct = Math.round((total / 15) * 100);
+        document.getElementById('hub-progress-bar').style.width = pct + '%';
+        document.getElementById('hub-progress-text').textContent = `${pct}% · ${completed} из 5 испытаний`;
+
+        const map = {
+          'stars-m1': progress.m1,
+          'stars-m2': progress.m2,
+          'stars-m3': progress.m3,
+          'stars-m4': progress.m4,
+          'stars-blitz': bStars
+        };
+        for (const [id, val] of Object.entries(map)) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = starsString(val);
+            el.style.color = val > 0 ? 'var(--warning)' : 'var(--muted-foreground)';
+          }
+        }
+      }
+
+      // ============================================================
+      // 3. TAB NAVIGATION
+      // ============================================================
+      let activeTab = 'hub';
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        sfx.click();
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isAct = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-[var(--primary)]', isAct);
+          btn.classList.toggle('text-[var(--primary-foreground)]', isAct);
+          btn.classList.toggle('border-[var(--primary)]', isAct);
+          btn.classList.toggle('bg-[var(--card)]', !isAct);
+          btn.classList.toggle('text-[var(--foreground)]', !isAct);
+          btn.classList.toggle('border-[var(--border)]', !isAct);
+        });
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? 'Звук' : 'Без звука';
+        if (soundEnabled) sfx.click();
+      });
+
+      document.getElementById('toggle-answer-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('problem-answer-box').classList.toggle('hidden');
+      });
+      document.getElementById('open-notes-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('study-notes-panel').classList.toggle('hidden');
+      });
+      document.getElementById('close-notes-btn').addEventListener('click', () => {
+        document.getElementById('study-notes-panel').classList.add('hidden');
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        if (!confirm('Сбросить все звёзды и пройти испытания заново?')) return;
+        progress = { m1: 0, m2: 0, m3: 0, m4: 0, blitzTF: 0, blitzTerms: 0 };
+        saveProgress();
+        resetSimulator();
+        resetExpo();
+        resetSorter();
+        resetTimeline();
+        resetOddOneOut();
+        resetBlitzTF();
+        resetBlitzTerms();
+      });
+
+      // ============================================================
+      // 4. MISSION 1: MODERNIZATION SIMULATOR (1947-1994)
+      // ============================================================
+      const SIM_CASES = [
+        {
+          id: 'japan',
+          flag: '🇯🇵',
+          year: '1947 год',
+          country: 'Япония: выбор курса после поражения',
+          context: 'В 1945 году Япония проиграла Вторую мировую войну. Города разрушены, по Хиросиме и Нагасаки ударили атомными бомбами. Новая Конституция 1947 года запретила стране воевать. На что сделать главную ставку?',
+          choices: [
+            {
+              label: 'Вложиться в образование и технологии, отказаться от трат на армию',
+              desc: 'Покупать лучшие мировые патенты, улучшать их и дисциплинированно работать на экспорт.',
+              deltas: { econ: 20, edu: 20, stab: 18 },
+              optimal: true,
+              verdict: 'Исторический выбор Японии!'
+            },
+            {
+              label: 'Закрыть рынок от мировой торговли и производить всё только для себя',
+              desc: 'Отказаться от импорта технологий и ограничить внешние связи.',
+              deltas: { econ: 2, edu: -5, stab: 5 },
+              optimal: false,
+              verdict: 'Изоляция лишила бы страну технологий и рынков сбыта.'
+            },
+            {
+              label: 'Направить бюджет на срочное восстановление армии и вооружений',
+              desc: 'Тратить скудные послевоенные ресурсы на военные заводы вместо школ и гражданской техники.',
+              deltas: { econ: -12, edu: -8, stab: -12 },
+              optimal: false,
+              verdict: 'Военные расходы истощили бы разрушенную экономику.'
+            }
+          ],
+          history: 'Реальность: мирная Конституция 1947 года позволила Японии не тратить деньги на армию. В 1950–1970-е годы случилось «японское экономическое чудо»: Toyota, Sony и Panasonic покорили весь мир, а Япония вышла на 2-е место по экономике.'
+        },
+        {
+          id: 'china',
+          flag: '🇨🇳',
+          year: '1978 год',
+          country: 'Китай: реформы Дэн Сяопина',
+          context: 'КНР создана в 1949 г. во главе с Мао Цзэдуном. Но «Большой скачок» (1958–1960) привёл к страшному голоду, а «культурная революция» (1966–1976) — к гонениям на учёных и учителей. В 1978 году у руля Дэн Сяопин. Что предпринять?',
+          choices: [
+            {
+              label: 'Разрешить аренду земли, частный бизнес и особые экономические зоны (ОЭЗ)',
+              desc: 'Привлечь иностранные фирмы и технологии: «Неважно, какого цвета кошка, лишь бы ловила мышей».',
+              deltas: { econ: 22, edu: 14, stab: 15 },
+              optimal: true,
+              verdict: 'Исторический поворот Дэн Сяопина!'
+            },
+            {
+              label: 'Продолжить «культурную революцию» и запретить любую частную торговлю',
+              desc: 'Сохранить жёсткий контроль над каждым хозяйством и преследование интеллигенции.',
+              deltas: { econ: -15, edu: -15, stab: -14 },
+              optimal: false,
+              verdict: 'Это углубило бы бедность и разрушило науку и образование.'
+            },
+            {
+              label: 'Ограничиться продажей сырья без заводов и иностранных инвестиций',
+              desc: 'Не открывать ОЭЗ и не пускать современные предприятия в прибрежные города.',
+              deltas: { econ: 3, edu: -4, stab: 2 },
+              optimal: false,
+              verdict: 'Без ОЭЗ и частной инициативы Китай не стал бы «мастерской мира».'
+            }
+          ],
+          history: 'Реальность: с 1978 года реформы Дэн Сяопина дали людям право работать на себя и открыли особые экономические зоны. Сегодня Китай — вторая экономика мира и главный сосед-партнёр Кыргызстана.'
+        },
+        {
+          id: 'dragons',
+          flag: '🇰🇷',
+          year: '1960-е годы',
+          country: 'Южная Корея и «азиатские драконы»',
+          context: 'В 1960 году Южная Корея была беднее многих стран Африки, а у Сингапура, Тайваня и Гонконга почти нет нефти и полезных ископаемых. Как бедным странам без сырья совершить рывок?',
+          choices: [
+            {
+              label: 'Сделать ставку на образование, экспорт, порядок и борьбу с коррупцией',
+              desc: 'Вырастить грамотных инженеров, поддержать экспортные компании и открыть порты для честного бизнеса.',
+              deltas: { econ: 18, edu: 18, stab: 14 },
+              optimal: true,
+              verdict: 'Рецепт «азиатских драконов»!'
+            },
+            {
+              label: 'Жить за счёт внешней помощи и сократить расходы на школы',
+              desc: 'Не реформировать экономику и отложить подготовку инженеров на будущее.',
+              deltas: { econ: -10, edu: -14, stab: -6 },
+              optimal: false,
+              verdict: 'Без образования у стран без сырья просто нет другого ресурса роста.'
+            },
+            {
+              label: 'Закрыть морские порты и запретить экспорт электроники и машин',
+              desc: 'Ограничить внешнюю торговлю высокими барьерами.',
+              deltas: { econ: -10, edu: -3, stab: -4 },
+              optimal: false,
+              verdict: 'Для небольших экономик экспорт — главный источник роста.'
+            }
+          ],
+          history: 'Реальность: Южная Корея, Тайвань, Гонконг и Сингапур стали «азиатскими драконами». Образование, труд и экспорт породили мировых гигантов Samsung и Hyundai, а Сингапур победил коррупцию и стал богатейшим портом мира.'
+        },
+        {
+          id: 'india',
+          flag: '🇮🇳',
+          year: 'После 1947 года',
+          country: 'Индия: независимость и путь в XXI век',
+          context: 'В 1947 году Индия добилась независимости после ненасильственной борьбы Махатмы Ганди; страну разделили на Индию и Пакистан. Как развивать огромную страну с сотнями миллионов бедных жителей?',
+          choices: [
+            {
+              label: 'Сохранять демократию, развивать университеты, науку и IT-индустрию',
+              desc: 'Обучать инженеров и программистов мирового уровня, постепенно реформируя экономику.',
+              deltas: { econ: 15, edu: 20, stab: 12 },
+              optimal: true,
+              verdict: 'Сильная ставка на знания и IT!'
+            },
+            {
+              label: 'Отказаться от высшего образования и запретить современные технологии',
+              desc: 'Оставить экономику полностью зависимой от ручного земледелия.',
+              deltas: { econ: -8, edu: -15, stab: -6 },
+              optimal: false,
+              verdict: 'Без образования и технологий страна не смогла бы конкурировать в XXI веке.'
+            },
+            {
+              label: 'Направить все ресурсы на бесконечные военные конфликты с соседями',
+              desc: 'Отменить демократические институты и забыть о борьбе с бедностью.',
+              deltas: { econ: -12, edu: -8, stab: -15 },
+              optimal: false,
+              verdict: 'Конфликты и нестабильность только усилили бы бедность.'
+            }
+          ],
+          history: 'Реальность: несмотря на бедность и сложные отношения с Пакистаном, Индия сохранила демократию, развила сеть технических вузов и сегодня является самой населённой страной мира и крупнейшим центром программистов и IT-компаний.'
+        },
+        {
+          id: 'africa',
+          flag: '🌍',
+          year: '1960–1994 годы',
+          country: 'Африка: деколонизация и вызовы свободы',
+          context: '1960 год стал «Годом Африки» — независимость получили 17 стран. Но границы проведены колонизаторами «по линейке», многие страны зависят от одного сырья (какао, нефти, меди), а в ЮАР действует апартеид. Какой путь откроет будущее?',
+          choices: [
+            {
+              label: 'Отменить апартеид, укреплять мир и уходить от «экономики одного товара»',
+              desc: 'Развивать разные отрасли, строить устойчивую демократию и вкладываться в молодёжь и школы.',
+              deltas: { econ: 15, edu: 15, stab: 18 },
+              optimal: true,
+              verdict: 'Путь преодоления кризисов!'
+            },
+            {
+              label: 'Продавать только один вид сырья и надеяться, что цены никогда не упадут',
+              desc: 'Не строить фабрики и не развивать образование, полагаясь только на какао или нефть.',
+              deltas: { econ: -10, edu: -10, stab: -8 },
+              optimal: false,
+              verdict: 'При падении мировых цен на сырьё наступал тяжёлый экономический кризис.'
+            },
+            {
+              label: 'Удерживать власть через военные перевороты, диктатуру и апартеид',
+              desc: 'Разделять граждан по цвету кожи и подавлять несогласных силой.',
+              deltas: { econ: -14, edu: -12, stab: -18 },
+              optimal: false,
+              verdict: 'Войны, перевороты и апартеид десятилетиями тормозили развитие континента.'
+            }
+          ],
+          history: 'Реальность: колониальные границы, перевороты, диктатуры и зависимость от одного товара мешали Африке. Переломным стал 1994 год: в ЮАР отменили апартеид и президентом стал Нельсон Мандела. Сегодня Африка — самый молодой континент, и многие страны (как Гана) ускоряют рост.'
+        }
+      ];
+
+      let simState = {
+        idx: 0,
+        econ: 35,
+        edu: 35,
+        stab: 35,
+        optimalCount: 0,
+        answered: false,
+        lastChoice: null,
+        caseChoices: []
+      };
+
+      function updateGauges(deltas) {
+        const map = [
+          { key: 'econ', valId: 'gauge-econ-val', barId: 'gauge-econ-bar', deltaId: 'gauge-econ-delta' },
+          { key: 'edu', valId: 'gauge-edu-val', barId: 'gauge-edu-bar', deltaId: 'gauge-edu-delta' },
+          { key: 'stab', valId: 'gauge-stab-val', barId: 'gauge-stab-bar', deltaId: 'gauge-stab-delta' }
+        ];
+        map.forEach(item => {
+          const v = simState[item.key];
+          document.getElementById(item.valId).textContent = v;
+          document.getElementById(item.barId).style.width = v + '%';
+          const dEl = document.getElementById(item.deltaId);
+          if (deltas && typeof deltas[item.key] === 'number') {
+            const d = deltas[item.key];
+            dEl.textContent = d >= 0 ? `+${d}` : `${d}`;
+            dEl.style.color = d >= 0 ? 'var(--success)' : 'var(--error)';
+          } else {
+            dEl.textContent = '';
+          }
+        });
+      }
+
+      function resetSimulator() {
+        simState = {
+          idx: 0,
+          econ: 35,
+          edu: 35,
+          stab: 35,
+          optimalCount: 0,
+          answered: false,
+          lastChoice: null,
+          caseChoices: SIM_CASES.map(c => shuffle(c.choices))
+        };
+        updateGauges(null);
+        renderSimulator();
+      }
+
+      function renderSimulator() {
+        const stage = document.getElementById('sim-stage');
+        document.getElementById('sim-step').textContent = Math.min(simState.idx + 1, SIM_CASES.length);
+        document.getElementById('sim-optimal').textContent = simState.optimalCount;
+
+        if (simState.idx >= SIM_CASES.length) {
+          const stars = simState.optimalCount >= 5 ? 3 : simState.optimalCount >= 3 ? 2 : simState.optimalCount >= 1 ? 1 : 0;
+          if (stars > progress.m1) {
+            progress.m1 = stars;
+            saveProgress();
+          }
+          const avg = Math.round((simState.econ + simState.edu + simState.stab) / 3);
+          stage.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">${stars === 3 ? '🏆' : stars >= 2 ? '📈' : '🧭'}</div>
+              <h3 class="text-base sm:text-lg font-bold">Симуляция завершена!</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-xl mx-auto">
+                Оптимальных решений: <strong class="text-[var(--foreground)]">${simState.optimalCount} из 5</strong> · Средний индекс развития: <strong class="text-[var(--foreground)]">${avg}/100</strong>.
+              </p>
+              <div class="text-2xl tracking-widest" style="color: var(--warning)">${starsString(stars)}</div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-left max-w-xl mx-auto text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">Главный вывод симулятора:</strong> страны, которые вкладывались в <em>образование, мирную стабильность, открытую торговлю и экспорт</em>, за полвека совершили экономическое чудо. Там, где мешали <em>войны, перевороты, изоляция и зависимость от одного сырья</em>, рост буксовал.
+              </div>
+              <div class="flex flex-wrap justify-center gap-2 pt-1">
+                <button id="sim-again-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">Пройти ещё раз</button>
+                <button id="sim-next-tab-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">К выставке «Путь к успеху» →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('sim-again-btn').addEventListener('click', () => { sfx.click(); resetSimulator(); });
+          document.getElementById('sim-next-tab-btn').addEventListener('click', () => switchTab('m2'));
+          return;
+        }
+
+        const c = SIM_CASES[simState.idx];
+        const opts = simState.caseChoices[simState.idx];
+
+        stage.innerHTML = `
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 card-pop">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-2xl">${c.flag}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent)] text-[var(--primary)]">${c.year}</span>
+              <h3 class="text-sm sm:text-base font-bold">${c.country}</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${c.context}</p>
+
+            <div class="space-y-2 pt-1">
+              ${opts.map((opt, i) => {
+                let cls = 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]';
+                if (simState.answered) {
+                  if (opt.optimal) {
+                    cls = 'border-[var(--success)] bg-[var(--card)]';
+                  } else if (simState.lastChoice === i) {
+                    cls = 'border-[var(--error)] bg-[var(--card)]';
+                  } else {
+                    cls = 'opacity-60 border-[var(--border)] bg-[var(--card)]';
+                  }
+                }
+                return `
+                  <button type="button" data-sim-opt="${i}" ${simState.answered ? 'disabled' : ''} class="sim-opt-btn w-full text-left p-3 rounded-xl border-2 transition ${cls} ${simState.answered ? 'cursor-default' : 'cursor-pointer'}">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="space-y-0.5">
+                        <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${String.fromCharCode(65 + i)}. ${opt.label}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${opt.desc}</div>
+                      </div>
+                      ${simState.answered ? `<span class="text-xs font-bold shrink-0 ${opt.optimal ? 'text-[var(--success)]' : (simState.lastChoice === i ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]')}">${opt.optimal ? '✓ Лучший курс' : (simState.lastChoice === i ? '✗ Риск' : '')}</span>` : ''}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${simState.answered ? `
+              <div class="p-3.5 rounded-xl border ${opts[simState.lastChoice].optimal ? 'border-[var(--success)]' : 'border-[var(--warning)]'} bg-[var(--card)] space-y-2 card-pop">
+                <div class="text-xs sm:text-sm font-bold ${opts[simState.lastChoice].optimal ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">
+                  ${opts[simState.lastChoice].verdict}
+                </div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${c.history}</p>
+                <div class="pt-1">
+                  <button id="sim-next-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                    ${simState.idx < SIM_CASES.length - 1 ? 'Следующий кейс →' : 'Посмотреть итоги →'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        stage.querySelectorAll('.sim-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (simState.answered) return;
+            const choiceIdx = Number(btn.dataset.simOpt);
+            const chosen = opts[choiceIdx];
+            simState.answered = true;
+            simState.lastChoice = choiceIdx;
+            simState.econ = clamp(simState.econ + chosen.deltas.econ, 0, 100);
+            simState.edu = clamp(simState.edu + chosen.deltas.edu, 0, 100);
+            simState.stab = clamp(simState.stab + chosen.deltas.stab, 0, 100);
+            if (chosen.optimal) {
+              simState.optimalCount++;
+              sfx.ok();
+            } else {
+              sfx.bad();
+            }
+            updateGauges(chosen.deltas);
+            renderSimulator();
+          });
+        });
+
+        const nextBtn = document.getElementById('sim-next-btn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            sfx.click();
+            simState.idx++;
+            simState.answered = false;
+            simState.lastChoice = null;
+            updateGauges(null);
+            if (simState.idx >= SIM_CASES.length) sfx.win();
+            renderSimulator();
+          });
+        }
+      }
+
+      document.getElementById('sim-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetSimulator();
+      });
+
+      // ============================================================
+      // 5. MISSION 2: WORLD EXPO "PATH TO SUCCESS" + CLASSROOM MODE
+      // ============================================================
+      const EXPO_STANDS = [
+        {
+          id: 'japan',
+          flag: '🇯🇵',
+          name: 'Япония',
+          subtitle: 'Чудо после поражения',
+          dossier: 'После поражения в 1945 г. Япония приняла мирную Конституцию 1947 г., вложилась в образование и технику и в 1950–1970-е гг. вышла на 2-е место в мире по экономике (Toyota, Sony, Panasonic).',
+          drivers: [
+            { text: 'Образование, дисциплина и улучшение технологий', correct: true },
+            { text: 'Мирная конституция (нет огромных трат на армию)', correct: true },
+            { text: 'Богатейшие в мире запасы нефти и природного газа', correct: false },
+            { text: 'Полный запрет на экспорт электроники и автомобилей', correct: false }
+          ],
+          kgOptions: [
+            { text: 'Инвестировать в качественное образование, инженерные навыки и выпуск востребованной продукции, даже если нет больших запасов нефти.', correct: true },
+            { text: 'Закрыть границы для туризма и внешней торговли.', correct: false },
+            { text: 'Отказаться от современных технологий в пользу ручного труда.', correct: false }
+          ],
+          kgExplain: 'Опыт Японии показывает Кыргызстану: отсутствие нефти не мешает стать богатой страной, если развивать образование, трудовую культуру и современные технологии.',
+          teacherKey: 'Образование, дисциплина, техника, мирная конституция (нет трат на армию).',
+          boardSuccess: 'Япония: образование, дисциплина, техника, мирная конституция',
+          boardChallenge: 'Япония: разруха после 1945 г. и нехватка сырья'
+        },
+        {
+          id: 'china',
+          flag: '🇨🇳',
+          name: 'Китай',
+          subtitle: 'От Мао к Дэн Сяопину',
+          dossier: 'После голода «Большого скачка» и хаоса «культурной революции» Китай с 1978 г. провёл реформы Дэн Сяопина: аренда земли, частный бизнес и особые экономические зоны. Сегодня — 2-я экономика мира.',
+          drivers: [
+            { text: 'Реформы Дэн Сяопина (1978): частный бизнес и особые экономические зоны', correct: true },
+            { text: 'До 1978 г. мешали голод «Большого скачка» и «культурная революция»', correct: true },
+            { text: 'Отказ от любого производства и промышленности', correct: false },
+            { text: 'Политика апартеида в прибрежных провинциях', correct: false }
+          ],
+          kgOptions: [
+            { text: 'Поддерживать малый и средний частный бизнес, создавать прозрачные зоны для инвестиций и развивать торговое партнёрство.', correct: true },
+            { text: 'Запретить частное предпринимательство и закрыть рынки.', correct: false },
+            { text: 'Сократить число университетов и учёных.', correct: false }
+          ],
+          kgExplain: 'Китай — главный сосед-партнёр Кыргызстана. Его опыт показывает, как свобода частной инициативы и льготные зоны для бизнеса запускают быстрый рост.',
+          teacherKey: 'Реформы Дэн Сяопина 1978, частный бизнес, особые экономические зоны, дешёвый труд; до этого — голод и «культурная революция».',
+          boardSuccess: 'Китай: реформы 1978 г., частный бизнес, ОЭЗ',
+          boardChallenge: 'Китай (до 1978): «Большой скачок» (голод) и «культурная революция»'
+        },
+        {
+          id: 'india',
+          flag: '🇮🇳',
+          name: 'Индия',
+          subtitle: 'Демократия и центр IT',
+          dossier: 'Индия получила независимость в 1947 г. после ненасильственной борьбы Махатмы Ганди (раздел на Индию и Пакистан). Сегодня — самая населённая страна мира и глобальный центр программистов и IT-компаний.',
+          drivers: [
+            { text: 'Демократия, массовое техническое образование и развитие IT-сектора', correct: true },
+            { text: 'Трудности: бедность, огромное население и конфликт с Пакистаном', correct: true },
+            { text: 'Малочисленное население и отсутствие больших городов', correct: false },
+            { text: 'Зависимость экономики только от экспорта какао-бобов', correct: false }
+          ],
+          kgOptions: [
+            { text: 'Готовить сильных программистов, развивать IT-экспорт и знание иностранных языков — IT-услуги не требуют выхода к морю.', correct: true },
+            { text: 'Отказаться от интернета и цифровых профессий.', correct: false },
+            { text: 'Запретить работу международных IT-компаний.', correct: false }
+          ],
+          kgExplain: 'Для Кыргызстана, у которого нет выхода к морю, индийский пример особенно ценен: IT-разработчики могут работать на весь мир прямо из Бишкека или Оша!',
+          teacherKey: 'Демократия, образование, IT; трудности — бедность, огромное население, конфликт с Пакистаном.',
+          boardSuccess: 'Индия: демократия, образование, сильный IT-сектор',
+          boardChallenge: 'Индия: бедность, огромное население, конфликт с Пакистаном'
+        },
+        {
+          id: 'korea',
+          flag: '🇰🇷',
+          name: 'Южная Корея',
+          subtitle: 'Главный «азиатский дракон»',
+          dossier: 'В 1960 г. Южная Корея была беднее многих стран Африки. Ставка на образование, упорный труд и экспорт превратила её в технологического гиганта (Samsung, Hyundai).',
+          drivers: [
+            { text: 'Ставка на образование и подготовку высококлассных специалистов', correct: true },
+            { text: 'Экспортная экономика и крупные технологические компании (Samsung, Hyundai)', correct: true },
+            { text: 'Продажа одного вида сырья без переработки', correct: false },
+            { text: 'Отказ от экспорта товаров в другие страны', correct: false }
+          ],
+          kgOptions: [
+            { text: 'Вкладываться в школьное и вузовское образование и помогать отечественным компаниям выходить на внешние рынки.', correct: true },
+            { text: 'Продавать только необработанное сырьё без переработки.', correct: false },
+            { text: 'Сократить учебные программы по точным наукам.', correct: false }
+          ],
+          kgExplain: 'Южная Корея доказала, что даже после разрухи и крайней бедности можно за одно поколение создать мировые бренды благодаря образованию и экспорту.',
+          teacherKey: 'Экспорт, образование, крупные компании (Samsung, Hyundai).',
+          boardSuccess: 'Южная Корея: образование, экспорт, Samsung и Hyundai',
+          boardChallenge: 'Южная Корея (1960): крайняя бедность и отсутствие сырья'
+        },
+        {
+          id: 'singapore',
+          flag: '🇸🇬',
+          name: 'Сингапур',
+          subtitle: 'Порт, порядок и честные правила',
+          dossier: 'Небольшой остров-государство без природных ресурсов стал одним из «азиатских драконов» и богатейших финансовых и торговых центров мира.',
+          drivers: [
+            { text: 'Выгодный торговый порт и открытость для международного бизнеса', correct: true },
+            { text: 'Жёсткий порядок и бескомпромиссная борьба с коррупцией', correct: true },
+            { text: 'Военные перевороты и частая смена диктаторов', correct: false },
+            { text: 'Огромные сельскохозяйственные плантации внутри страны', correct: false }
+          ],
+          kgOptions: [
+            { text: 'Побеждать коррупцию, укреплять верховенство закона и использовать выгодное транзитное положение в центре Евразии.', correct: true },
+            { text: 'Усложнять правила для предпринимателей и инвесторов.', correct: false },
+            { text: 'Не обращать внимания на коррупцию ради быстрой выгоды.', correct: false }
+          ],
+          kgExplain: 'Кыргызстан находится на перекрёстке торговых путей Евразии. Опыт Сингапура показывает: честные суды, борьба с коррупцией и удобство для бизнеса притягивают инвестиции.',
+          teacherKey: 'Порт, порядок, борьба с коррупцией, открытость для бизнеса.',
+          boardSuccess: 'Сингапур: порт, порядок, борьба с коррупцией, открытость бизнесу',
+          boardChallenge: 'Сингапур: крошечная территория без пресной воды и сырья'
+        },
+        {
+          id: 'ghana',
+          flag: '🇬🇭',
+          name: 'Гана (Африка)',
+          subtitle: 'Первая свобода и уроки сырья',
+          dossier: 'Гана стала первой независимой страной Тропической Африки (1957). Ей мешали зависимость от цен на какао и военные перевороты, но с 1990-х гг. там установилась более устойчивая демократия.',
+          drivers: [
+            { text: 'Трудности: зависимость от одного товара (какао) и военные перевороты', correct: true },
+            { text: 'Первая независимая страна Тропической Африки (1957); с 1990-х — устойчивая демократия', correct: true },
+            { text: 'Входила в четвёрку «азиатских драконов» с 1960 года', correct: false },
+            { text: 'Сразу после независимости построила крупнейшую в мире IT-индустрию', correct: false }
+          ],
+          kgOptions: [
+            { text: 'Беречь политическую стабильность и не зависеть от одного вида сырья (например, только золота), развивая туризм, переработку, энергетику и IT.', correct: true },
+            { text: 'Сделать ставку исключительно на продажу одного вида сырья.', correct: false },
+            { text: 'Решать политические споры с помощью переворотов.', correct: false }
+          ],
+          kgExplain: 'Пример Ганы — важное предупреждение и надежда: экономика одного товара уязвима к кризисам, а политическая стабильность и разнообразие отраслей открывают путь к росту.',
+          teacherKey: 'Первая независимая страна Тропической Африки (1957); трудности — зависимость от какао, перевороты; с 1990-х — более устойчивая демократия.',
+          boardSuccess: 'Гана: первая независимость (1957), устойчивая демократия с 1990-х',
+          boardChallenge: 'Гана: зависимость от какао («экономика одного товара») и перевороты'
+        }
+      ];
+
+      let expoActiveIdx = 0;
+      let expoState = {};
+
+      function initExpoState() {
+        expoState = {};
+        EXPO_STANDS.forEach(s => {
+          expoState[s.id] = {
+            drivers: shuffle(s.drivers),
+            kgOptions: shuffle(s.kgOptions),
+            selectedDrivers: new Set(),
+            selectedKg: null,
+            checked: false,
+            solved: false
+          };
+        });
+      }
+
+      function resetExpo() {
+        expoActiveIdx = 0;
+        initExpoState();
+        renderExpo();
+      }
+
+      function renderExpo() {
+        const solvedCount = EXPO_STANDS.filter(s => expoState[s.id].solved).length;
+        document.getElementById('expo-done-count').textContent = solvedCount;
+
+        // Update stars
+        const stars = solvedCount >= 6 ? 3 : solvedCount >= 3 ? 2 : solvedCount >= 1 ? 1 : 0;
+        if (stars > progress.m2) {
+          progress.m2 = stars;
+          saveProgress();
+        }
+
+        // Render stand selector strip
+        const nav = document.getElementById('expo-stands-nav');
+        nav.innerHTML = EXPO_STANDS.map((s, i) => {
+          const st = expoState[s.id];
+          const isAct = i === expoActiveIdx;
+          return `
+            <button type="button" data-stand-idx="${i}" class="expo-nav-btn p-2.5 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-1.5 ${isAct ? 'border-[var(--primary)] bg-[var(--accent)]' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]'}">
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate">${s.flag} ${s.name}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] truncate">${st.solved ? 'Готово' : 'Стенд ' + (i + 1)}</div>
+              </div>
+              <span class="text-xs font-bold shrink-0 ${st.solved ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${st.solved ? '✓' : '○'}</span>
+            </button>
+          `;
+        }).join('');
+
+        nav.querySelectorAll('.expo-nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfx.click();
+            expoActiveIdx = Number(btn.dataset.standIdx);
+            renderExpo();
+          });
+        });
+
+        // Render active stand
+        const s = EXPO_STANDS[expoActiveIdx];
+        const st = expoState[s.id];
+        const stage = document.getElementById('expo-stand-stage');
+
+        stage.innerHTML = `
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">${s.flag}</span>
+                  <h3 class="text-base sm:text-lg font-bold">Стенд №${expoActiveIdx + 1}: ${s.name} — ${s.subtitle}</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${s.dossier}</p>
+              </div>
+              ${st.solved ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)]">✓ Стенд защищён!</span>' : ''}
+            </div>
+
+            <!-- Question 1 -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="text-xs sm:text-sm font-bold">Шаг 1 (Вопрос 1): Выбери 2 верные причины успеха или трудностей этой страны</div>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">Выбрано: ${st.selectedDrivers.size} / 2</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${st.drivers.map((d, idx) => {
+                  const sel = st.selectedDrivers.has(idx);
+                  let borderCls = sel ? 'border-[var(--primary)] bg-[var(--accent)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]';
+                  let mark = sel ? '☑' : '☐';
+                  if (st.checked) {
+                    if (d.correct && sel) { borderCls = 'border-[var(--success)] bg-[var(--card)]'; mark = '✓'; }
+                    else if (!d.correct && sel) { borderCls = 'border-[var(--error)] bg-[var(--card)]'; mark = '✗'; }
+                    else if (d.correct && !sel) { borderCls = 'border-[var(--warning)] bg-[var(--card)]'; mark = '!'; }
+                  }
+                  return `
+                    <button type="button" data-drv-idx="${idx}" ${st.solved ? 'disabled' : ''} class="expo-drv-btn p-3 rounded-xl border-2 text-left text-xs sm:text-sm transition flex items-start gap-2 ${borderCls} ${st.solved ? 'cursor-default' : 'cursor-pointer'}">
+                      <span class="font-bold shrink-0">${mark}</span>
+                      <span>${d.text}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Question 2* -->
+            <div class="space-y-2">
+              <div class="text-xs sm:text-sm font-bold">Шаг 2 (Вопрос 2*): Что опыт этой страны может подсказать Кыргызстану?</div>
+              <div class="space-y-2">
+                ${st.kgOptions.map((opt, idx) => {
+                  const sel = st.selectedKg === idx;
+                  let borderCls = sel ? 'border-[var(--primary)] bg-[var(--accent)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]';
+                  if (st.checked) {
+                    if (opt.correct && sel) borderCls = 'border-[var(--success)] bg-[var(--card)]';
+                    else if (!opt.correct && sel) borderCls = 'border-[var(--error)] bg-[var(--card)]';
+                    else if (opt.correct && !sel) borderCls = 'border-[var(--warning)] bg-[var(--card)]';
+                  }
+                  return `
+                    <button type="button" data-kg-idx="${idx}" ${st.solved ? 'disabled' : ''} class="expo-kg-btn w-full p-3 rounded-xl border-2 text-left text-xs sm:text-sm transition flex items-start gap-2 ${borderCls} ${st.solved ? 'cursor-default' : 'cursor-pointer'}">
+                      <span class="font-bold shrink-0">${sel ? '●' : '○'}</span>
+                      <span>${opt.text}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Actions & Feedback -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap gap-2">
+                ${!st.solved ? `
+                  <button id="expo-check-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                    Защитить стенд
+                  </button>
+                ` : ''}
+                ${expoActiveIdx < EXPO_STANDS.length - 1 ? `
+                  <button id="expo-next-btn" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">
+                    Следующий стенд →
+                  </button>
+                ` : ''}
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">Стенд ${expoActiveIdx + 1} из ${EXPO_STANDS.length}</span>
+            </div>
+
+            <div id="expo-stand-feedback" class="${st.checked ? '' : 'hidden'} p-3.5 rounded-xl border text-xs sm:text-sm space-y-1.5 ${st.solved ? 'border-[var(--success)] bg-[var(--card)]' : 'border-[var(--warning)] bg-[var(--card)]'}">
+              ${st.checked ? (st.solved
+                ? `<div class="font-bold text-[var(--success)]">Отлично! Стенд «${s.name}» защищён!</div><p class="text-[var(--muted-foreground)]">${s.kgExplain}</p>`
+                : `<div class="font-bold text-[var(--warning)]">Есть неточности — проверь выделенные пункты и попробуй ещё раз!</div><p class="text-[var(--muted-foreground)]">Убедись, что выбраны ровно 2 верные причины для страны и самый полезный вывод для Кыргызстана.</p>`
+              ) : ''}
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.expo-drv-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (st.solved) return;
+            const idx = Number(btn.dataset.drvIdx);
+            st.checked = false;
+            if (st.selectedDrivers.has(idx)) {
+              st.selectedDrivers.delete(idx);
+            } else {
+              if (st.selectedDrivers.size >= 2) {
+                btn.classList.add('shake');
+                setTimeout(() => btn.classList.remove('shake'), 320);
+                sfx.bad();
+                return;
+              }
+              st.selectedDrivers.add(idx);
+            }
+            sfx.click();
+            renderExpo();
+          });
+        });
+
+        stage.querySelectorAll('.expo-kg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (st.solved) return;
+            st.checked = false;
+            st.selectedKg = Number(btn.dataset.kgIdx);
+            sfx.click();
+            renderExpo();
+          });
+        });
+
+        const checkBtn = document.getElementById('expo-check-btn');
+        if (checkBtn) {
+          checkBtn.addEventListener('click', () => {
+            if (st.selectedDrivers.size < 2 || st.selectedKg === null) {
+              sfx.bad();
+              checkBtn.classList.add('shake');
+              setTimeout(() => checkBtn.classList.remove('shake'), 320);
+              return;
+            }
+            const driversOk = [...st.selectedDrivers].every(i => st.drivers[i].correct);
+            const kgOk = st.kgOptions[st.selectedKg].correct;
+            st.checked = true;
+            if (driversOk && kgOk) {
+              st.solved = true;
+              const nowSolved = EXPO_STANDS.filter(x => expoState[x.id].solved).length;
+              if (nowSolved === EXPO_STANDS.length) sfx.win();
+              else sfx.ok();
+            } else {
+              sfx.bad();
+            }
+            renderExpo();
+          });
+        }
+
+        const nextBtn = document.getElementById('expo-next-btn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            sfx.click();
+            expoActiveIdx = (expoActiveIdx + 1) % EXPO_STANDS.length;
+            renderExpo();
+          });
+        }
+      }
+
+      document.getElementById('expo-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetExpo();
+      });
+
+      // --- Classroom Mode (Timer, Stand Cards + Teacher Key, 2-Column Board) ---
+      let classTimerSec = 240;
+      let classTimerInitial = 240;
+      let classTimerRunning = false;
+      let classTimerHandle = null;
+      let classStandIdx = 0;
+      let classShowKey = false;
+      let boardSuccess = [
+        'Образование и технологии (Япония, Южная Корея, Индия)',
+        'Экспорт, частный бизнес и ОЭЗ (Китай, «драконы»)'
+      ];
+      let boardChallenges = [
+        'Границы «по линейке», войны и перевороты (Африка)',
+        'Экономика одного товара и апартеид'
+      ];
+
+      function renderClassTimer() {
+        const m = String(Math.floor(classTimerSec / 60)).padStart(2, '0');
+        const s = String(classTimerSec % 60).padStart(2, '0');
+        const disp = document.getElementById('class-timer-display');
+        disp.textContent = `${m}:${s}`;
+        disp.style.color = classTimerSec <= 30 && classTimerSec > 0 ? 'var(--warning)' : classTimerSec === 0 ? 'var(--error)' : 'var(--foreground)';
+      }
+
+      function toggleClassTimer() {
+        if (classTimerRunning) {
+          clearInterval(classTimerHandle);
+          classTimerRunning = false;
+        } else {
+          if (classTimerSec <= 0) classTimerSec = classTimerInitial;
+          classTimerRunning = true;
+          classTimerHandle = setInterval(() => {
+            if (classTimerSec > 0) {
+              classTimerSec--;
+              renderClassTimer();
+              if (classTimerSec === 0) {
+                clearInterval(classTimerHandle);
+                classTimerRunning = false;
+                sfx.win();
+              }
+            }
+          }, 1000);
+        }
+      }
+
+      function renderClassStandPanel() {
+        const btns = document.getElementById('class-stand-buttons');
+        btns.innerHTML = EXPO_STANDS.map((s, i) => `
+          <button type="button" data-cstand="${i}" class="cstand-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${i === classStandIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'}">
+            ${i + 1}. ${s.flag} ${s.name}
+          </button>
+        `).join('');
+
+        btns.querySelectorAll('.cstand-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            sfx.click();
+            classStandIdx = Number(b.dataset.cstand);
+            renderClassStandPanel();
+          });
+        });
+
+        const cur = EXPO_STANDS[classStandIdx];
+        document.getElementById('class-key-toggle').textContent = classShowKey ? '🙈 Скрыть ключ учителя' : '👁️ Показать ключ учителя';
+
+        const detail = document.getElementById('class-stand-detail');
+        detail.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-sm">${cur.flag} Карточка №${classStandIdx + 1}: ${cur.name}</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="quick-add-success" type="button" class="text-[11px] px-2 py-1 rounded border border-[var(--success)] text-[var(--success)] hover:opacity-80 cursor-pointer">+ На доску (успех)</button>
+              <button id="quick-add-challenge" type="button" class="text-[11px] px-2 py-1 rounded border border-[var(--error)] text-[var(--error)] hover:opacity-80 cursor-pointer">+ На доску (трудность)</button>
+            </div>
+          </div>
+          <div class="space-y-1 text-xs">
+            <div><strong class="text-[var(--foreground)]">Вопрос 1 (базовый, для всех):</strong> Назовите 2 причины успеха или трудностей вашей страны во второй половине XX века.</div>
+            <div><strong class="text-[var(--foreground)]">Вопрос 2* (сложнее):</strong> Что опыт вашей страны может подсказать Кыргызстану? Объясните, почему.</div>
+          </div>
+          ${classShowKey ? `
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--primary)] text-xs">
+              <strong class="text-[var(--primary)]">Ключ для учителя:</strong> <span class="text-[var(--foreground)]">${cur.teacherKey}</span>
+            </div>
+          ` : ''}
+        `;
+
+        document.getElementById('quick-add-success').addEventListener('click', () => {
+          if (!boardSuccess.includes(cur.boardSuccess)) {
+            boardSuccess.push(cur.boardSuccess);
+            sfx.ok();
+            renderClassBoard();
+          }
+        });
+        document.getElementById('quick-add-challenge').addEventListener('click', () => {
+          if (!boardChallenges.includes(cur.boardChallenge)) {
+            boardChallenges.push(cur.boardChallenge);
+            sfx.ok();
+            renderClassBoard();
+          }
+        });
+      }
+
+      function renderClassBoard() {
+        const sList = document.getElementById('board-success-list');
+        const cList = document.getElementById('board-challenge-list');
+
+        sList.innerHTML = boardSuccess.length
+          ? boardSuccess.map((item, i) => `
+              <li class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <span>${escapeHtml(item)}</span>
+                <button type="button" data-del-s="${i}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer text-xs">✕</button>
+              </li>
+            `).join('')
+          : '<li class="text-[var(--muted-foreground)] italic">Пока пусто — добавьте ответы учеников</li>';
+
+        cList.innerHTML = boardChallenges.length
+          ? boardChallenges.map((item, i) => `
+              <li class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <span>${escapeHtml(item)}</span>
+                <button type="button" data-del-c="${i}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer text-xs">✕</button>
+              </li>
+            `).join('')
+          : '<li class="text-[var(--muted-foreground)] italic">Пока пусто — добавьте ответы учеников</li>';
+
+        sList.querySelectorAll('[data-del-s]').forEach(b => {
+          b.addEventListener('click', () => {
+            boardSuccess.splice(Number(b.dataset.delS), 1);
+            renderClassBoard();
+          });
+        });
+        cList.querySelectorAll('[data-del-c]').forEach(b => {
+          b.addEventListener('click', () => {
+            boardChallenges.splice(Number(b.dataset.delC), 1);
+            renderClassBoard();
+          });
+        });
+      }
+
+      document.getElementById('toggle-class-mode').addEventListener('click', (e) => {
+        sfx.click();
+        const body = document.getElementById('class-mode-body');
+        const hidden = body.classList.toggle('hidden');
+        e.target.textContent = hidden ? 'Развернуть панель класса' : 'Свернуть панель класса';
+      });
+      document.querySelectorAll('.class-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.click();
+          clearInterval(classTimerHandle);
+          classTimerRunning = false;
+          classTimerInitial = Number(btn.dataset.preset);
+          classTimerSec = classTimerInitial;
+          document.getElementById('class-timer-stage').textContent = btn.dataset.label;
+          renderClassTimer();
+        });
+      });
+      document.getElementById('class-timer-start').addEventListener('click', () => { sfx.click(); toggleClassTimer(); });
+      document.getElementById('class-timer-reset').addEventListener('click', () => {
+        sfx.click();
+        clearInterval(classTimerHandle);
+        classTimerRunning = false;
+        classTimerSec = classTimerInitial;
+        renderClassTimer();
+      });
+      document.getElementById('class-key-toggle').addEventListener('click', () => {
+        sfx.click();
+        classShowKey = !classShowKey;
+        renderClassStandPanel();
+      });
+      document.getElementById('board-success-add').addEventListener('click', () => {
+        const inp = document.getElementById('board-success-input');
+        const val = inp.value.trim();
+        if (!val) return;
+        boardSuccess.push(val);
+        inp.value = '';
+        sfx.ok();
+        renderClassBoard();
+      });
+      document.getElementById('board-challenge-add').addEventListener('click', () => {
+        const inp = document.getElementById('board-challenge-input');
+        const val = inp.value.trim();
+        if (!val) return;
+        boardChallenges.push(val);
+        inp.value = '';
+        sfx.ok();
+        renderClassBoard();
+      });
+      document.getElementById('board-clear-btn').addEventListener('click', () => {
+        sfx.click();
+        boardSuccess = [];
+        boardChallenges = [];
+        renderClassBoard();
+      });
+
+      // ============================================================
+      // 6. MISSION 3: GROWTH OR BARRIER? (10 CARDS + KEYBOARD)
+      // ============================================================
+      const SORT_CARDS = [
+        {
+          text: 'Ставка на образование, науку и экспорт промышленных товаров',
+          tag: 'Азия · 1950–1980-е',
+          type: 'growth',
+          explain: 'Двигатель роста: в Японии, Южной Корее и других «азиатских драконах» знания и экспорт (Toyota, Sony, Samsung, Hyundai) стали главным источником богатства.'
+        },
+        {
+          text: 'Особые экономические зоны (ОЭЗ) и разрешение частного бизнеса в Китае',
+          tag: 'Китай · с 1978 г.',
+          type: 'growth',
+          explain: 'Двигатель роста: реформы Дэн Сяопина привлекли иностранные фирмы и дали сотням миллионов людей стимул работать на себя.'
+        },
+        {
+          text: 'Мирная Конституция Японии 1947 года, запретившая воевать',
+          tag: 'Япония · 1947 г.',
+          type: 'growth',
+          explain: 'Двигатель роста: отказ от огромных расходов на армию позволил Японии направить деньги в образование, заводы и технологии.'
+        },
+        {
+          text: 'Порядок, борьба с коррупцией и открытый торговый порт в Сингапуре',
+          tag: 'Сингапур · XX–XXI вв.',
+          type: 'growth',
+          explain: 'Двигатель роста: честные правила и открытость бизнесу превратили небольшой остров без сырья в богатейший мировой центр.'
+        },
+        {
+          text: 'Развитие технических университетов, IT-индустрии и открытой торговли',
+          tag: 'Индия и Азия',
+          type: 'growth',
+          explain: 'Двигатель роста: Индия стала мировым центром программистов и IT-компаний, а открытость торговле ускорила модернизацию Азии.'
+        },
+        {
+          text: 'Государственные границы, проведённые колонизаторами «по линейке»',
+          tag: 'Африка · 1960 г.',
+          type: 'barrier',
+          explain: 'Барьер развития: искусственные границы разделили народы Африки и стали причиной долгих конфликтов после деколонизации.'
+        },
+        {
+          text: '«Экономика одного товара» — зависимость страны от цен на какао, нефть или медь',
+          tag: 'Африка · XX в.',
+          type: 'barrier',
+          explain: 'Барьер развития: как только мировая цена на единственное сырьё падала, бюджет страны рушился и наступал тяжёлый кризис.'
+        },
+        {
+          text: '«Культурная революция» (1966–1976) и «Большой скачок» (1958–1960)',
+          tag: 'Китай · эпоха Мао',
+          type: 'barrier',
+          explain: 'Барьер развития: «Большой скачок» вызвал страшный голод, а «культурная революция» привела к гонениям на учёных и учителей и хаосу.'
+        },
+        {
+          text: 'Частые военные перевороты, гражданские войны и власть диктаторов',
+          tag: 'Политическая нестабильность',
+          type: 'barrier',
+          explain: 'Барьер развития: в условиях войн и переворотов (как в ряде стран Африки, в том числе в Гане до 1990-х) трудно строить заводы и школы.'
+        },
+        {
+          text: 'Политика апартеида в ЮАР — разделение людей по цвету кожи (до 1994 г.)',
+          tag: 'ЮАР · до 1994 г.',
+          type: 'barrier',
+          explain: 'Барьер развития: апартеид лишал большинство населения прав и образования, вызывая конфликты и международную изоляцию до прихода Нельсона Манделы.'
+        }
+      ];
+
+      let sortDeck = [];
+      let sortIdx = 0;
+      let sortScore = 0;
+      let sortStreak = 0;
+      let sortBestStreak = 0;
+      let sortLocked = false;
+      let sortFeedback = null;
+
+      function resetSorter() {
+        sortDeck = shuffle(SORT_CARDS);
+        sortIdx = 0;
+        sortScore = 0;
+        sortStreak = 0;
+        sortBestStreak = 0;
+        sortLocked = false;
+        sortFeedback = null;
+        renderSorter();
+      }
+
+      function answerSorter(choice) {
+        if (sortLocked || sortIdx >= sortDeck.length) return;
+        const card = sortDeck[sortIdx];
+        const ok = card.type === choice;
+        sortLocked = true;
+        if (ok) {
+          sortScore++;
+          sortStreak++;
+          sortBestStreak = Math.max(sortBestStreak, sortStreak);
+          sfx.ok();
+        } else {
+          sortStreak = 0;
+          sfx.bad();
+        }
+        sortFeedback = { ok, explain: card.explain, correctType: card.type };
+        renderSorter();
+      }
+
+      function nextSorterCard() {
+        sfx.click();
+        sortIdx++;
+        sortLocked = false;
+        sortFeedback = null;
+        if (sortIdx >= sortDeck.length) sfx.win();
+        renderSorter();
+      }
+
+      function renderSorter() {
+        document.getElementById('sort-index').textContent = Math.min(sortIdx + 1, sortDeck.length);
+        document.getElementById('sort-score').textContent = sortScore;
+        document.getElementById('sort-streak').textContent = sortStreak;
+
+        const stage = document.getElementById('sort-stage');
+
+        if (sortIdx >= sortDeck.length) {
+          const stars = sortScore >= 9 ? 3 : sortScore >= 7 ? 2 : sortScore >= 4 ? 1 : 0;
+          if (stars > progress.m3) {
+            progress.m3 = stars;
+            saveProgress();
+          }
+          stage.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">${stars === 3 ? '🚀' : stars >= 2 ? '⚡' : '📚'}</div>
+              <h3 class="text-base sm:text-lg font-bold">Сортировка завершена!</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Верно: <strong class="text-[var(--foreground)]">${sortScore} из ${sortDeck.length}</strong> · Лучшая серия: <strong class="text-[var(--warning)]">${sortBestStreak}🔥</strong>
+              </p>
+              <div class="text-2xl tracking-widest" style="color: var(--warning)">${starsString(stars)}</div>
+              <div class="flex flex-wrap justify-center gap-2 pt-1">
+                <button id="sort-again-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">Сыграть ещё раз</button>
+                <button id="sort-to-tl-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">К ленте времени →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('sort-again-btn').addEventListener('click', () => { sfx.click(); resetSorter(); });
+          document.getElementById('sort-to-tl-btn').addEventListener('click', () => switchTab('m4'));
+          return;
+        }
+
+        const card = sortDeck[sortIdx];
+        stage.innerHTML = `
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+            <div class="inline-block text-xs px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              ${card.tag}
+            </div>
+            <div class="text-base sm:text-lg font-bold max-w-2xl mx-auto leading-snug">
+              ${card.text}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="sort-btn-growth" type="button" ${sortLocked ? 'disabled' : ''} class="p-4 rounded-xl border-2 text-left transition ${sortLocked ? 'cursor-default opacity-75' : 'cursor-pointer hover:border-[var(--success)]'} ${sortFeedback && sortFeedback.correctType === 'growth' ? 'border-[var(--success)] bg-[var(--background)]' : 'border-[var(--border)] bg-[var(--background)]'}">
+              <div class="flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-[var(--success)]">🚀 Двигатель роста</span>
+                <span class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono">←</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">Путь к экономическому чуду и модернизации</div>
+            </button>
+
+            <button id="sort-btn-barrier" type="button" ${sortLocked ? 'disabled' : ''} class="p-4 rounded-xl border-2 text-left transition ${sortLocked ? 'cursor-default opacity-75' : 'cursor-pointer hover:border-[var(--error)]'} ${sortFeedback && sortFeedback.correctType === 'barrier' ? 'border-[var(--error)] bg-[var(--background)]' : 'border-[var(--border)] bg-[var(--background)]'}">
+              <div class="flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-[var(--error)]">🧱 Барьер развития</span>
+                <span class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono">→</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">Трудности, кризисы и торможение роста</div>
+            </button>
+          </div>
+
+          ${sortFeedback ? `
+            <div class="p-3.5 rounded-xl border ${sortFeedback.ok ? 'border-[var(--success)]' : 'border-[var(--error)]'} bg-[var(--background)] space-y-2 card-pop">
+              <div class="text-xs sm:text-sm font-bold ${sortFeedback.ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+                ${sortFeedback.ok ? '✓ Верно!' : '✗ Не совсем так'}
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${sortFeedback.explain}</p>
+              <button id="sort-next-btn" type="button" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">
+                ${sortIdx < sortDeck.length - 1 ? 'Следующая карточка → (Enter)' : 'Показать результат →'}
+              </button>
+            </div>
+          ` : ''}
+        `;
+
+        document.getElementById('sort-btn-growth').addEventListener('click', () => answerSorter('growth'));
+        document.getElementById('sort-btn-barrier').addEventListener('click', () => answerSorter('barrier'));
+        const nextBtn = document.getElementById('sort-next-btn');
+        if (nextBtn) nextBtn.addEventListener('click', nextSorterCard);
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (activeTab !== 'm3') return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (!sortLocked) {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); answerSorter('growth'); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); answerSorter('barrier'); }
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextSorterCard();
+        }
+      });
+
+      // ============================================================
+      // 7. MISSION 4: TIMELINE (6 DATES) + BONUS "ODD ONE OUT"
+      // ============================================================
+      const TIMELINE_DATA = [
+        { id: '1947', year: '1947', event: 'Конституция Японии; независимость Индии' },
+        { id: '1949', year: '1949', event: 'Образование КНР' },
+        { id: '1960', year: '1960', event: '«Год Африки» — независимость 17 стран' },
+        { id: '1966-1976', year: '1966–1976', event: '«Культурная революция» в Китае' },
+        { id: '1978', year: '1978', event: 'Начало реформ Дэн Сяопина' },
+        { id: '1994', year: '1994', event: 'Конец апартеида, Мандела — президент ЮАР' }
+      ];
+
+      let tlBank = [];
+      let tlPlaced = {};
+      let tlSelectedCard = null;
+      let tlChecked = false;
+      let oddSolved = false;
+
+      function resetTimeline() {
+        tlBank = shuffle(TIMELINE_DATA.map(d => d.id));
+        tlPlaced = {};
+        TIMELINE_DATA.forEach(d => { tlPlaced[d.id] = null; });
+        tlSelectedCard = null;
+        tlChecked = false;
+        document.getElementById('tl-feedback').classList.add('hidden');
+        renderTimeline();
+      }
+
+      function placeCardInSlot(cardId, slotId) {
+        if (!cardId || !slotId) return;
+        tlChecked = false;
+        // Remove card from wherever it currently is
+        tlBank = tlBank.filter(id => id !== cardId);
+        for (const k of Object.keys(tlPlaced)) {
+          if (tlPlaced[k] === cardId) tlPlaced[k] = null;
+        }
+        // If slot already had another card, return it to bank
+        if (tlPlaced[slotId]) {
+          tlBank.push(tlPlaced[slotId]);
+        }
+        tlPlaced[slotId] = cardId;
+        tlSelectedCard = null;
+        sfx.pickup();
+        renderTimeline();
+      }
+
+      function returnCardToBank(slotId) {
+        const cardId = tlPlaced[slotId];
+        if (!cardId) return;
+        tlChecked = false;
+        tlPlaced[slotId] = null;
+        tlBank.push(cardId);
+        sfx.click();
+        renderTimeline();
+      }
+
+      function getTimelineEvent(id) {
+        return TIMELINE_DATA.find(d => d.id === id);
+      }
+
+      function renderTimeline() {
+        const bankEl = document.getElementById('tl-bank');
+        const slotsEl = document.getElementById('tl-slots');
+
+        if (tlBank.length === 0) {
+          bankEl.innerHTML = '<span class="text-xs text-[var(--muted-foreground)]">Все карточки размещены — нажми «Проверить»!</span>';
+        } else {
+          bankEl.innerHTML = tlBank.map(id => {
+            const item = getTimelineEvent(id);
+            const isSel = tlSelectedCard === id;
+            return `
+              <button type="button" draggable="true" data-card-id="${id}" class="tl-card px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium text-left transition cursor-grab active:cursor-grabbing ${isSel ? 'border-[var(--primary)] bg-[var(--accent)] ring-2 ring-[var(--primary)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}">
+                ${item.event}
+              </button>
+            `;
+          }).join('');
+        }
+
+        slotsEl.innerHTML = TIMELINE_DATA.map(slot => {
+          const placedId = tlPlaced[slot.id];
+          const placedItem = placedId ? getTimelineEvent(placedId) : null;
+          let statusCls = 'border-[var(--border)] bg-[var(--background)]';
+          let badge = '';
+          if (tlChecked && placedId) {
+            if (placedId === slot.id) {
+              statusCls = 'border-[var(--success)] bg-[var(--background)]';
+              badge = '<span class="text-xs font-bold text-[var(--success)] shrink-0">✓ Верно</span>';
+            } else {
+              statusCls = 'border-[var(--error)] bg-[var(--background)]';
+              badge = '<span class="text-xs font-bold text-[var(--error)] shrink-0">✗ Не та дата</span>';
+            }
+          }
+          return `
+            <div data-slot-id="${slot.id}" class="tl-slot flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-xl border-2 transition ${statusCls} ${tlSelectedCard && !placedId ? 'border-dashed border-[var(--primary)] cursor-pointer' : ''}">
+              <div class="sm:w-32 shrink-0 font-bold text-sm text-[var(--primary)] tabular-nums">${slot.year}</div>
+              <div class="flex-1 min-w-0 flex items-center justify-between gap-2">
+                ${placedItem
+                  ? `<div class="text-xs sm:text-sm font-medium text-[var(--foreground)]">${placedItem.event}</div>
+                     <div class="flex items-center gap-2 shrink-0">
+                       ${badge}
+                       <button type="button" data-remove-slot="${slot.id}" class="text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] text-[var(--muted-foreground)] cursor-pointer" title="Убрать карточку">✕</button>
+                     </div>`
+                  : `<div class="text-xs text-[var(--muted-foreground)] italic">${tlSelectedCard ? 'Нажми сюда, чтобы поставить выбранное событие' : 'Перетащи событие сюда или нажми на карточку сверху'}</div>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind card clicks and drag
+        bankEl.querySelectorAll('.tl-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.cardId;
+            tlSelectedCard = tlSelectedCard === id ? null : id;
+            sfx.click();
+            renderTimeline();
+          });
+          btn.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', btn.dataset.cardId);
+            tlSelectedCard = btn.dataset.cardId;
+          });
+        });
+
+        // Bind slot click & drag-drop
+        slotsEl.querySelectorAll('.tl-slot').forEach(slotEl => {
+          const slotId = slotEl.dataset.slotId;
+          slotEl.addEventListener('click', (e) => {
+            if (e.target.closest('[data-remove-slot]')) return;
+            if (tlSelectedCard) {
+              placeCardInSlot(tlSelectedCard, slotId);
+            }
+          });
+          slotEl.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slotEl.classList.add('drag-over');
+          });
+          slotEl.addEventListener('dragleave', () => slotEl.classList.remove('drag-over'));
+          slotEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slotEl.classList.remove('drag-over');
+            const cardId = e.dataTransfer.getData('text/plain') || tlSelectedCard;
+            placeCardInSlot(cardId, slotId);
+          });
+        });
+
+        slotsEl.querySelectorAll('[data-remove-slot]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            returnCardToBank(btn.dataset.removeSlot);
+          });
+        });
+      }
+
+      function updateTimelineStars(correctCount) {
+        let stars = 0;
+        if (correctCount === 6) stars = 3;
+        else if (correctCount === 5 && oddSolved) stars = 3;
+        else if (correctCount >= 4) stars = 2;
+        else if (correctCount >= 2) stars = 1;
+        if (stars > progress.m4) {
+          progress.m4 = stars;
+          saveProgress();
+        }
+        return stars;
+      }
+
+      document.getElementById('tl-check-btn').addEventListener('click', () => {
+        tlChecked = true;
+        let correct = 0;
+        TIMELINE_DATA.forEach(d => {
+          if (tlPlaced[d.id] === d.id) correct++;
+        });
+        const stars = updateTimelineStars(correct);
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.remove('hidden');
+        if (correct === 6) {
+          sfx.win();
+          fb.style.borderColor = 'var(--success)';
+          fb.innerHTML = `<strong class="text-[var(--success)]">Безупречно! 6 из 6 дат на своих местах! (${starsString(stars)})</strong> Теперь ты точно готов к проверке по хронологии.`;
+        } else {
+          sfx.bad();
+          fb.style.borderColor = 'var(--warning)';
+          fb.innerHTML = `<strong class="text-[var(--warning)]">Верно расставлено: ${correct} из 6 (${starsString(stars)}).</strong> Убери ошибочные карточки крестиком ✕ и попробуй снова!`;
+        }
+        renderTimeline();
+      });
+
+      document.getElementById('tl-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetTimeline();
+      });
+
+      // Bonus: Odd One Out
+      const ODD_ITEMS = [
+        { name: 'Южная Корея', flag: '🇰🇷', odd: false, note: 'Южная Корея — один из «азиатских драконов» (Samsung, Hyundai).' },
+        { name: 'Сингапур', flag: '🇸🇬', odd: false, note: 'Сингапур — один из «азиатских драконов», богатейший торговый порт Азии.' },
+        { name: 'Тайвань', flag: '🇹🇼', odd: false, note: 'Тайвань — один из «азиатских драконов» (вместе с Южной Кореей, Гонконгом и Сингапуром).' },
+        { name: 'Нигерия', flag: '🇳🇬', odd: true, note: 'Верно! Лишняя — Нигерия. Южная Корея, Сингапур и Тайвань — это «азиатские драконы» (страны быстрого роста в Азии), а Нигерия находится в Африке.' }
+      ];
+
+      function resetOddOneOut() {
+        oddSolved = false;
+        const badge = document.getElementById('odd-status-badge');
+        badge.textContent = 'Не решено';
+        badge.style.color = 'var(--muted-foreground)';
+        badge.style.borderColor = 'var(--border)';
+        document.getElementById('odd-feedback').classList.add('hidden');
+        renderOddOneOut(null);
+      }
+
+      function renderOddOneOut(pickedName) {
+        const grid = document.getElementById('odd-grid');
+        grid.innerHTML = ODD_ITEMS.map(item => {
+          let cls = 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]';
+          if (pickedName === item.name) {
+            cls = item.odd ? 'border-[var(--success)] bg-[var(--background)]' : 'border-[var(--error)] bg-[var(--background)]';
+          }
+          return `
+            <button type="button" data-odd-name="${item.name}" class="odd-btn p-3 rounded-xl border-2 text-center transition cursor-pointer ${cls}">
+              <div class="text-2xl">${item.flag}</div>
+              <div class="text-xs sm:text-sm font-bold mt-1">${item.name}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.odd-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.oddName;
+            const item = ODD_ITEMS.find(x => x.name === name);
+            const fb = document.getElementById('odd-feedback');
+            fb.classList.remove('hidden');
+            if (item.odd) {
+              oddSolved = true;
+              sfx.win();
+              const badge = document.getElementById('odd-status-badge');
+              badge.textContent = '✓ Бонус решён!';
+              badge.style.color = 'var(--success)';
+              badge.style.borderColor = 'var(--success)';
+              fb.style.borderColor = 'var(--success)';
+              fb.innerHTML = `<strong class="text-[var(--success)]">✓ ${item.note}</strong>`;
+              // Recheck stars if timeline had 5/6
+              if (tlChecked) {
+                let c = 0;
+                TIMELINE_DATA.forEach(d => { if (tlPlaced[d.id] === d.id) c++; });
+                updateTimelineStars(c);
+              }
+            } else {
+              sfx.bad();
+              fb.style.borderColor = 'var(--error)';
+              fb.innerHTML = `<strong class="text-[var(--error)]">✗ Не лишняя:</strong> ${item.note}`;
+            }
+            renderOddOneOut(name);
+          });
+        });
+      }
+
+      document.getElementById('toggle-compare-hint').addEventListener('click', (e) => {
+        sfx.click();
+        const box = document.getElementById('compare-hint-box');
+        const hidden = box.classList.toggle('hidden');
+        e.target.textContent = hidden ? 'Показать ответ' : 'Скрыть ответ';
+      });
+
+      // ============================================================
+      // 8. MISSION 5: BLITZ (TRUE/FALSE 8) + GLOSSARY (7 TERMS)
+      // ============================================================
+      const TF_DATA = [
+        {
+          q: 'Японское экономическое чудо пришлось на 1950–1970-е годы.',
+          ans: true,
+          exp: 'Верно! В 1950–1970-е годы Япония благодаря образованию, дисциплине и технологиям (Toyota, Sony, Panasonic) вышла на 2-е место по экономике.'
+        },
+        {
+          q: 'Реформы Дэн Сяопина начались в 1949 году.',
+          ans: false,
+          exp: 'Не верю! Реформы Дэн Сяопина начались в 1978 году, а в 1949 году коммунисты во главе с Мао Цзэдуном создали КНР.'
+        },
+        {
+          q: 'Индия получила независимость в 1947 году.',
+          ans: true,
+          exp: 'Верно! В 1947 году Индия обрела независимость после ненасильственной борьбы Махатмы Ганди; страну разделили на Индию и Пакистан.'
+        },
+        {
+          q: 'Сингапур — один из «азиатских драконов».',
+          ans: true,
+          exp: 'Верно! «Азиатскими драконами» называют Южную Корею, Тайвань, Гонконг и Сингапур.'
+        },
+        {
+          q: 'В 1960 году независимость получили 17 стран Африки.',
+          ans: true,
+          exp: 'Верно! Поэтому 1960 год вошёл в историю под названием «Год Африки».'
+        },
+        {
+          q: 'Апартеид — это вид экспорта.',
+          ans: false,
+          exp: 'Не верю! Апартеид — это политика разделения людей по цвету кожи в ЮАР (действовала до 1994 года). А продажа товаров за границу — это экспорт.'
+        },
+        {
+          q: '«Культурная революция» помогла Китаю быстро разбогатеть.',
+          ans: false,
+          exp: 'Не верю! «Культурная революция» (1966–1976) привела к гонениям на учёных и учителей и к хаосу. Быстрый рост начался только после реформ 1978 года.'
+        },
+        {
+          q: 'Нельсон Мандела стал президентом ЮАР в 1994 году.',
+          ans: true,
+          exp: 'Верно! В 1994 году в ЮАР отменили апартеид, и президентом страны стал Нельсон Мандела.'
+        }
+      ];
+
+      const TERMS_DATA = [
+        { term: 'Модернизация', def: 'Переход к современной экономике и технологиям' },
+        { term: '«Азиатские драконы»', def: 'Южная Корея, Тайвань, Гонконг, Сингапур — страны быстрого роста' },
+        { term: 'Экспорт', def: 'Продажа товаров за границу' },
+        { term: 'Деколонизация', def: 'Освобождение колоний и создание независимых государств' },
+        { term: 'Особая экономическая зона', def: 'Территория с льготами для бизнеса и иностранных фирм' },
+        { term: 'Апартеид', def: 'Политика разделения людей по цвету кожи в ЮАР' },
+        { term: 'Экономика одного товара', def: 'Зависимость страны от продажи одного сырья' }
+      ];
+
+      let tfIdx = 0;
+      let tfScore = 0;
+      let tfAnswered = false;
+      let tfLastOk = false;
+
+      let termOrder = [];
+      let defOrder = [];
+      let selectedTerm = null;
+      let matchedTerms = new Set();
+      let termsMistakes = 0;
+
+      function switchBlitzSub(mode) {
+        const tfBtn = document.getElementById('sub-tf-btn');
+        const termsBtn = document.getElementById('sub-terms-btn');
+        const tfPanel = document.getElementById('blitz-tf-panel');
+        const termsPanel = document.getElementById('blitz-terms-panel');
+
+        const isTF = mode === 'tf';
+        tfPanel.classList.toggle('hidden', !isTF);
+        termsPanel.classList.toggle('hidden', isTF);
+
+        tfBtn.classList.toggle('bg-[var(--primary)]', isTF);
+        tfBtn.classList.toggle('text-[var(--primary-foreground)]', isTF);
+        termsBtn.classList.toggle('bg-[var(--primary)]', !isTF);
+        termsBtn.classList.toggle('text-[var(--primary-foreground)]', !isTF);
+      }
+
+      document.getElementById('sub-tf-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('tf'); });
+      document.getElementById('sub-terms-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+
+      function resetBlitzTF() {
+        tfIdx = 0;
+        tfScore = 0;
+        tfAnswered = false;
+        tfLastOk = false;
+        renderBlitzTF();
+      }
+
+      function renderBlitzTF() {
+        const panel = document.getElementById('blitz-tf-panel');
+        if (tfIdx >= TF_DATA.length) {
+          const stars = tfScore >= 7 ? 2 : tfScore >= 4 ? 1 : 0;
+          if (stars > progress.blitzTF) {
+            progress.blitzTF = stars;
+            saveProgress();
+          }
+          panel.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">${stars === 2 ? '🎉' : '👍'}</div>
+              <h3 class="text-base sm:text-lg font-bold">Блиц «Верю — не верю» пройден!</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Правильных ответов: <strong class="text-[var(--foreground)]">${tfScore} из ${TF_DATA.length}</strong> · Получено звёзд: <strong style="color: var(--warning)">${'★'.repeat(stars)}${'☆'.repeat(2 - stars)}</strong> (макс. 2 ★)
+              </p>
+              <div class="flex flex-wrap justify-center gap-2 pt-1">
+                <button id="tf-again-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">Пройти снова</button>
+                <button id="tf-goto-terms" type="button" class="px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">Перейти к словарю (1 ★) →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('tf-again-btn').addEventListener('click', () => { sfx.click(); resetBlitzTF(); });
+          document.getElementById('tf-goto-terms').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+          return;
+        }
+
+        const item = TF_DATA[tfIdx];
+        panel.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+            <span>Утверждение ${tfIdx + 1} из ${TF_DATA.length}</span>
+            <span>Верно: <strong class="text-[var(--success)]">${tfScore}</strong></span>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-2 card-pop">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Верю или не верю?</div>
+            <div class="text-base sm:text-lg font-bold max-w-2xl mx-auto leading-snug">«${item.q}»</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button id="tf-true-btn" type="button" ${tfAnswered ? 'disabled' : ''} class="py-3.5 px-4 rounded-xl border-2 text-sm sm:text-base font-bold transition ${tfAnswered ? 'cursor-default opacity-75' : 'cursor-pointer hover:border-[var(--success)]'} ${tfAnswered && item.ans ? 'border-[var(--success)] bg-[var(--background)] text-[var(--success)]' : 'border-[var(--border)] bg-[var(--background)]'}">
+              👍 Верю
+            </button>
+            <button id="tf-false-btn" type="button" ${tfAnswered ? 'disabled' : ''} class="py-3.5 px-4 rounded-xl border-2 text-sm sm:text-base font-bold transition ${tfAnswered ? 'cursor-default opacity-75' : 'cursor-pointer hover:border-[var(--error)]'} ${tfAnswered && !item.ans ? 'border-[var(--success)] bg-[var(--background)] text-[var(--success)]' : 'border-[var(--border)] bg-[var(--background)]'}">
+              👎 Не верю
+            </button>
+          </div>
+
+          ${tfAnswered ? `
+            <div class="p-3.5 rounded-xl border ${tfLastOk ? 'border-[var(--success)]' : 'border-[var(--error)]'} bg-[var(--background)] space-y-2 card-pop">
+              <div class="text-xs sm:text-sm font-bold ${tfLastOk ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+                ${tfLastOk ? '✓ Точно в цель!' : '✗ Ошибка'}
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${item.exp}</p>
+              <button id="tf-next-btn" type="button" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">
+                ${tfIdx < TF_DATA.length - 1 ? 'Следующее утверждение →' : 'Показать результат →'}
+              </button>
+            </div>
+          ` : ''}
+        `;
+
+        const handleTF = (val) => {
+          if (tfAnswered) return;
+          tfAnswered = true;
+          tfLastOk = (val === item.ans);
+          if (tfLastOk) { tfScore++; sfx.ok(); }
+          else { sfx.bad(); }
+          renderBlitzTF();
+        };
+
+        document.getElementById('tf-true-btn').addEventListener('click', () => handleTF(true));
+        document.getElementById('tf-false-btn').addEventListener('click', () => handleTF(false));
+        const nextBtn = document.getElementById('tf-next-btn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            sfx.click();
+            tfIdx++;
+            tfAnswered = false;
+            if (tfIdx >= TF_DATA.length) sfx.win();
+            renderBlitzTF();
+          });
+        }
+      }
+
+      function resetBlitzTerms() {
+        termOrder = shuffle(TERMS_DATA);
+        defOrder = shuffle(TERMS_DATA);
+        selectedTerm = null;
+        matchedTerms = new Set();
+        termsMistakes = 0;
+        renderBlitzTerms();
+      }
+
+      function renderBlitzTerms() {
+        const panel = document.getElementById('blitz-terms-panel');
+        const allDone = matchedTerms.size === TERMS_DATA.length;
+        if (allDone && progress.blitzTerms < 1) {
+          progress.blitzTerms = 1;
+          saveProgress();
+        }
+
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+            <span>Сначала выбери понятие слева, затем нажми на его определение справа.</span>
+            <span class="tabular-nums">Совпадений: <strong class="text-[var(--success)]">${matchedTerms.size} / ${TERMS_DATA.length}</strong> · Ошибок: ${termsMistakes}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Ключевые понятия (7)</div>
+              ${termOrder.map(item => {
+                const done = matchedTerms.has(item.term);
+                const sel = selectedTerm === item.term;
+                return `
+                  <button type="button" data-term="${escapeHtml(item.term)}" ${done ? 'disabled' : ''} class="term-btn w-full p-2.5 rounded-xl border-2 text-left text-xs sm:text-sm font-bold transition ${done ? 'border-[var(--success)] bg-[var(--background)] opacity-65 cursor-default' : sel ? 'border-[var(--primary)] bg-[var(--accent)] cursor-pointer' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer'}">
+                    ${done ? '✓ ' : ''}${item.term}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Определения</div>
+              ${defOrder.map(item => {
+                const done = matchedTerms.has(item.term);
+                return `
+                  <button type="button" data-def-term="${escapeHtml(item.term)}" ${done ? 'disabled' : ''} class="def-btn w-full p-2.5 rounded-xl border-2 text-left text-xs sm:text-sm transition ${done ? 'border-[var(--success)] bg-[var(--background)] opacity-65 cursor-default' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer'}">
+                    ${done ? `<span class="font-bold text-[var(--success)]">${item.term}:</span> ` : ''}${item.def}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${allDone ? `
+            <div class="p-4 rounded-xl border border-[var(--success)] bg-[var(--background)] flex flex-wrap items-center justify-between gap-3 card-pop">
+              <div class="text-xs sm:text-sm">
+                <strong class="text-[var(--success)]">★ Отлично! Все 7 понятий собраны!</strong>
+                <span class="text-[var(--muted-foreground)]"> Ошибок: ${termsMistakes}.</span>
+              </div>
+              <button id="terms-reset" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+                Перемешать снова
+              </button>
+            </div>
+          ` : ''}
+        `;
+
+        panel.querySelectorAll('.term-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTerm = btn.dataset.term;
+            sfx.click();
+            renderBlitzTerms();
+          });
+        });
+
+        panel.querySelectorAll('.def-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!selectedTerm) {
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+              return;
+            }
+            if (btn.dataset.defTerm === selectedTerm) {
+              matchedTerms.add(selectedTerm);
+              selectedTerm = null;
+              if (matchedTerms.size === TERMS_DATA.length) sfx.win();
+              else sfx.ok();
+              renderBlitzTerms();
+            } else {
+              termsMistakes++;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => {
+                btn.style.borderColor = '';
+                btn.classList.remove('shake');
+              }, 400);
+            }
+          });
+        });
+
+        const resetBtn = document.getElementById('terms-reset');
+        if (resetBtn) resetBtn.addEventListener('click', () => { sfx.click(); resetBlitzTerms(); });
+      }
+
+      // ============================================================
+      // 9. INIT & STANDALONE THEME TOGGLE
+      // ============================================================
+      loadProgress();
+      renderProgressUI();
+      switchTab('hub');
+      resetSimulator();
+      resetExpo();
+      renderClassTimer();
+      renderClassStandPanel();
+      renderClassBoard();
+      resetSorter();
+      resetTimeline();
+      resetOddOneOut();
+      switchBlitzSub('tf');
+      resetBlitzTF();
+      resetBlitzTerms();
+
+      (function () {
+        const root = document.documentElement;
+        const stored = (() => { try { return localStorage.getItem('hist_theme'); } catch (e) { return null; } })();
+        if (stored === 'dark' || stored === 'light') {
+          root.classList.add(stored);
+        } else if (window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('light');
+        } else {
+          root.classList.add('dark');
+        }
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const isDark = root.classList.contains('dark');
+            root.classList.toggle('dark', !isDark);
+            root.classList.toggle('light', isDark);
+            try { localStorage.setItem('hist_theme', isDark ? 'light' : 'dark'); } catch (e) {}
+            window.dispatchEvent(new Event('themechange'));
+          });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

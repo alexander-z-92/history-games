@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Караван Дома мудрости — Арабско-мусульманская культура (7Б 12)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f6fa;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e6ef;
+      --border: #d5dbe7;
+      --foreground: #171a22;
+      --muted-foreground: #5c6475;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2fb;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --background: #111319;
+        --content: #181b23;
+        --card: #1b1f29;
+        --card-border: #2a3040;
+        --border: #2f3647;
+        --foreground: #f1f4f9;
+        --muted-foreground: #9ca5b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #232837;
+        --secondary-foreground: #e5eaf3;
+        --accent: #1e3a5f;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    :root.dark {
+      --background: #111319;
+      --content: #181b23;
+      --card: #1b1f29;
+      --card-border: #2a3040;
+      --border: #2f3647;
+      --foreground: #f1f4f9;
+      --muted-foreground: #9ca5b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #232837;
+      --secondary-foreground: #e5eaf3;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+
+    * { box-sizing: border-box; }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .card-pop { animation: cardPop 0.22s ease-out; }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .shake { animation: shakeAnim 0.32s ease-in-out; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card)) !important;
+    }
+    canvas { touch-action: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-4">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <!-- Eight-pointed Islamic Star (Rub el Hizb) & Astrolabe SVG -->
+          <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="18" height="18" rx="1.5"/>
+            <rect x="9" y="9" width="18" height="18" rx="1.5" transform="rotate(45 18 18)"/>
+            <circle cx="18" cy="18" r="3.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Караван Дома мудрости</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">7Б (12) · Арабско-мусульманская культура</span>
+          </div>
+          <p id="rank-label" class="text-xs text-[var(--muted-foreground)] truncate">Звание: Ученик медресе</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold tabular-nums" title="Собранные звёзды">
+          <span class="text-[var(--warning)]" aria-hidden="true">★</span>
+          <span id="total-stars">0</span>
+          <span class="text-[var(--muted-foreground)]">/ 15</span>
+        </div>
+        <a href="./index.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition no-underline text-[var(--foreground)]">← Игры</a>
+        <button id="theme-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer" title="Переключить светлую/тёмную тему">🌓</button>
+        <button id="sound-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5" title="Включить или выключить звук">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hidden sm:inline" id="sound-text">Звук</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1" aria-label="Разделы игры">
+      <button data-tab="hub" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🕌</span><span>Главная</span>
+      </button>
+      <button data-tab="m1" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🐪</span><span>Путь рукописей</span>
+      </button>
+      <button data-tab="m2" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🏛️</span><span>Учёный совет</span>
+      </button>
+      <button data-tab="m3" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>📚</span><span>Наследие Востока</span>
+      </button>
+      <button data-tab="m4" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>📜</span><span>Лента времени</span>
+      </button>
+      <button data-tab="blitz" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>⚡</span><span>Блиц и словарь</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB: HUB ==================== -->
+    <section id="tab-hub" class="tab-panel space-y-4 card-pop">
+      <!-- Problem Question Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Главный вопрос урока</div>
+            <h2 class="text-base sm:text-xl font-bold leading-snug">
+              Почему средневековый арабский мир стал центром науки, и что из этого мы используем до сих пор?
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Проведи караван рукописей от Таласа и Самарканда до Багдада и Баласагуна, выступи перед халифом аль-Мамуном, собери 15 звёзд и узнай, какие знания Востока живут в XXI веке.
+            </p>
+          </div>
+          <button id="toggle-answer-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+            💡 Подсказка к ответу
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">Общий прогресс путешествия</span>
+            <span id="hub-progress-text" class="font-semibold tabular-nums">0% · 0 из 5 испытаний</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div id="hub-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Synthesis Answer -->
+        <div id="problem-answer-box" class="hidden pt-3 border-t border-[var(--card-border)] space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--success)]">Ответ на главный вопрос (проверь себя!):</div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">1. Дом мудрости и переводы:</strong> в IX веке в Багдаде при халифе аль-Мамуне переводили на арабский книги греков, персов и индийцев, сохранив и приумножив древние знания.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">2. Дешёвая бумага (с 751 г.):</strong> после Таласской битвы в Самарканде начали делать бумагу по китайскому способу — она была дешевле пергамента, и книг стало намного больше.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">3. Вклад Центральной Азии:</strong> учёные из Хорезма, Бухары, Фараба и Баласагуна работали на стыке торговых путей и общего языка науки.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">4. Математика и технологии:</strong> мы до сих пор пишем индийскими («арабскими») цифрами 1, 2, 3, учим алгебру, а в телефонах и компьютерах работают алгоритмы.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] sm:col-span-2 lg:col-span-2">
+              <strong class="text-[var(--foreground)]">5. Медицина, карты, книги и культура:</strong> труды Ибн Сины и аль-Бируни, бумажные тетради и учебники, шрифты и орнаменты, сказки «Тысячи и одной ночи» и поэма Юсуфа Баласагуни «Кутадгу билиг» в культуре Кыргызстана.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5 Mission Cards + Study Notes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Mission 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🐪</span>
+              <span id="stars-m1" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">1. Путь рукописей</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Экспедиция по Шёлковому пути: проведи караван через Талас и Самарканд, Бухару и Хорезм, Багдад и Баласагун, собери свитки и избегай бурь!
+            </p>
+          </div>
+          <button data-goto="m1" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+            Отправить караван!
+          </button>
+        </div>
+
+        <!-- Mission 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🏛️</span>
+              <span id="stars-m2" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">2. Учёный совет Дома мудрости</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Выступи перед халифом аль-Мамуном от имени 6 учёных и мастеров: назови их заслуги и связь с нашим днём. Внутри — таймер и карточки для урока!
+            </p>
+          </div>
+          <button data-goto="m2" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Войти в совет
+          </button>
+        </div>
+
+        <!-- Mission 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📚</span>
+              <span id="stars-m3" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">3. Наследие учёных и мастеров</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Распредели 10 ярких открытий и памятников по четырём сферам: наука, медицина и философия, искусство и наш край — держи серию!
+            </p>
+          </div>
+          <button data-goto="m3" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Сортировать открытия
+          </button>
+        </div>
+
+        <!-- Mission 4 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📜</span>
+              <span id="stars-m4" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">4. Лента времени</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Расставь 5 главных дат урока (751, IX век, ок. 830, ок. 1025, 1069) в верном порядке и реши бонус «Найди лишнее»!
+            </p>
+          </div>
+          <button data-goto="m4" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Собрать даты
+          </button>
+        </div>
+
+        <!-- Mission 5 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">⚡</span>
+              <span id="stars-blitz" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">5. Блиц и словарь</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Игра «Верю — не верю» по 8 утверждениям урока + сопоставление всех 6 ключевых понятий (мечеть, минарет, алгебра, алгоритм и др.).
+            </p>
+          </div>
+          <button data-goto="blitz" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Пройти блиц
+          </button>
+        </div>
+
+        <!-- Study Notes Card -->
+        <div class="bg-[var(--card)] border border-dashed border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📖</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Памятка</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">Краткий конспект урока</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Все 5 дат, 6 ключевых понятий, учёные Центральной Азии и Юсуф Баласагуни — удобно повторить перед проверкой.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="open-notes-btn" type="button" class="flex-1 py-2 px-3 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition cursor-pointer">
+              Открыть памятку
+            </button>
+            <button id="reset-progress-btn" type="button" class="py-2 px-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--error)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] transition cursor-pointer" title="Сбросить весь прогресс">
+              ↺
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Study Notes -->
+      <div id="study-notes-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 card-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">📖 Краткий конспект: Арабско-мусульманская культура</h3>
+          <button id="close-notes-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Скрыть</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые даты (5)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">751</strong> — Таласская битва; бумага в Самарканде</li>
+              <li><strong class="text-[var(--foreground)]">IX век</strong> — Дом мудрости в Багдаде (при халифе аль-Мамуне)</li>
+              <li><strong class="text-[var(--foreground)]">ок. 830</strong> — Книга аль-Хорезми об алгебре</li>
+              <li><strong class="text-[var(--foreground)]">ок. 1025</strong> — «Канон врачебной науки» Ибн Сины</li>
+              <li><strong class="text-[var(--foreground)]">1069</strong> — «Кутадгу билиг» Юсуфа Баласагуни</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые понятия (6)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Мечеть</strong> — мусульманский храм.</li>
+              <li><strong class="text-[var(--foreground)]">Минарет</strong> — башня при мечети, с которой призывают на молитву.</li>
+              <li><strong class="text-[var(--foreground)]">Каллиграфия</strong> — искусство красивого письма.</li>
+              <li><strong class="text-[var(--foreground)]">Арабеска</strong> — сложный узор из растений и геометрических фигур.</li>
+              <li><strong class="text-[var(--foreground)]">Алгебра</strong> — раздел математики; слово из книги аль-Хорезми.</li>
+              <li><strong class="text-[var(--foreground)]">Алгоритм</strong> — порядок действий; слово от имени аль-Хорезми.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm text-[var(--muted-foreground)] space-y-1.5">
+          <div class="font-bold text-[var(--primary)]">🏔️ Учёные Центральной Азии и наследие Кыргызстана</div>
+          <p><strong class="text-[var(--foreground)]">Мухаммад аль-Хорезми</strong> (Хорезм) — математик, автор книги об алгебре (ок. 830 г.), распространитель индийских («арабских») цифр; от его имени пошло слово «алгоритм».</p>
+          <p><strong class="text-[var(--foreground)]">Ибн Сина</strong> (близ Бухары) — великий врач и учёный, автор «Канона врачебной науки» (ок. 1025 г.).</p>
+          <p><strong class="text-[var(--foreground)]">Аль-Фараби</strong> (Фараб на Сырдарье) — философ и теоретик музыки, прозванный «Вторым учителем» (после Аристотеля).</p>
+          <p><strong class="text-[var(--foreground)]">Аль-Бируни</strong> (Хорезм) — учёный-энциклопедист и географ, вычисливший размер Земли.</p>
+          <p><strong class="text-[var(--foreground)]">Юсуф Баласагуни</strong> (XI век, Баласагун, территория нынешнего Кыргызстана) — автор знаменитой поэмы «Кутадгу билиг» («Знание, дающее счастье», 1069 г.). Наряду со сказками «Тысячи и одной ночи» это жемчужина литературы Востока.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: M1 — CARAVAN OF MANUSCRIPTS (CANVAS) ==================== -->
+    <section id="tab-m1" class="tab-panel hidden space-y-3 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <!-- Top HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">🐪 Путь рукописей: Шёлковый путь и Халифат (VIII–XI вв.)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Нажимай/удерживай точку на карте (или WASD / стрелки), собери 3 свитка, обходи песчаные бури и разбойников и дойди до ворот города!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Этап: <span id="cv-stage" class="text-[var(--primary)]">1</span> / 4
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Рукописи: <span id="cv-scrolls" class="text-[var(--warning)]">0</span> / 3
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Припасы: <span id="cv-hearts" class="text-[var(--error)]">♥♥♥</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="cv-canvas" class="block w-full h-[340px] sm:h-[420px] cursor-pointer"></canvas>
+
+          <!-- Overlay -->
+          <div id="cv-overlay" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-[2px]">
+            <div id="cv-overlay-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 max-w-md w-full space-y-3 shadow-xl max-h-full overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <button id="cv-restart-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">
+              ↺ Начать путь заново
+            </button>
+            <span id="cv-route-name" class="font-semibold text-[var(--primary)]">Этап 1: Талас и Самарканд (751 г.)</span>
+          </div>
+          <span class="text-[var(--muted-foreground)]">Управление: клик/палец по карте или WASD / стрелки</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: M2 — HOUSE OF WISDOM COUNCIL ==================== -->
+    <section id="tab-m2" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Аудиенция у халифа аль-Мамуна</div>
+            <h2 class="text-base sm:text-lg font-bold">🏛️ Учёный совет Дома мудрости</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Выступи перед халифом от лица <strong>6 учёных и мастеров</strong>: для каждого выбери его историческое достижение и связь с нашей жизнью сегодня.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Герой: <span id="m2-step-num" class="text-[var(--primary)]">1</span> / 6
+            </span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Баллы: <span id="m2-score" class="text-[var(--success)]">0</span> / 12
+            </span>
+            <button id="m2-reset-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" title="Начать совет заново">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Step pills -->
+        <div id="m2-pills" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Stage Area -->
+        <div id="m2-stage" class="space-y-4"></div>
+      </div>
+
+      <!-- Classroom Pair Work Panel -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">🎓 Режим для урока: «Учёный совет Дома мудрости» (8 мин)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">4 мин — пары готовят короткое выступление перед халифом по карточке; 4 мин — 3–4 пары выступают у доски.</p>
+          </div>
+          <button id="toggle-class-mode" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+            Развернуть панель класса
+          </button>
+        </div>
+
+        <div id="class-mode-body" class="hidden pt-3 border-t border-[var(--card-border)] space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Timer -->
+            <div class="lg:col-span-5 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Таймер этапа</span>
+                <span id="class-timer-stage" class="text-xs font-semibold text-[var(--primary)]">Подготовка в парах (4 мин)</span>
+              </div>
+              <div id="class-timer-display" class="text-3xl font-bold font-mono tabular-nums text-center py-1">04:00</div>
+              <div class="flex flex-wrap gap-1.5 justify-center">
+                <button data-preset="240" data-label="Подготовка в парах (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · Подготовка</button>
+                <button data-preset="240" data-label="Выступления пар (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · Выступления</button>
+                <button data-preset="480" data-label="Весь совет (8 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">8 мин · Всё</button>
+              </div>
+              <div class="flex gap-2">
+                <button id="class-timer-start" type="button" class="flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Старт / Пауза</button>
+                <button id="class-timer-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">Сброс</button>
+              </div>
+            </div>
+
+            <!-- Pair Questions & Controls -->
+            <div class="lg:col-span-7 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Вопросы на доску для всех пар</div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm">
+                  <strong>Вопрос 1 (базовый, для всех):</strong> Что ваш герой дал людям? Назовите 2 факта.
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm">
+                  <strong>Вопрос 2* (сложнее, для тех, кто справился быстрее):</strong> Как открытие вашего героя связано с нашей жизнью сегодня?
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button id="class-key-toggle" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">
+                  🔑 Показать ключ для учителя
+                </button>
+                <button id="class-random-card" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer">
+                  🎲 Выбрать случайную пару
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Interactive Classroom Cards -->
+          <div id="class-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: M3 — HERITAGE OF SCHOLARS & MASTERS ==================== -->
+    <section id="tab-m3" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📚 Наследие учёных и мастеров</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Определи, к какой сфере относится каждое открытие или памятник. Можно нажимать клавиши 1, 2, 3, 4.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Карточка <span id="m3-index">1</span> / 10
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Верно: <span id="m3-score" class="text-[var(--success)]">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Серия: <span id="m3-streak" class="text-[var(--warning)]">0</span>🔥
+            </span>
+          </div>
+        </div>
+
+        <div id="m3-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: M4 — TIMELINE & ODD ONE OUT ==================== -->
+    <section id="tab-m4" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📜 Лента времени (751 г. — 1069 г.)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Перетащи события в нужные даты — или нажми на карточку события, а затем на дату.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="tl-check-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+              Проверить
+            </button>
+            <button id="tl-reset-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+              ↺ Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки событий (выбери или перетащи):</div>
+          <div id="tl-bank" class="flex flex-wrap gap-2 min-h-[48px] p-2.5 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="tl-slots" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="tl-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- Bonus: Odd One Out -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">Бонусное задание урока</div>
+            <h3 class="text-sm sm:text-base font-bold">🔍 Найди лишнее</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Кто из этих четырёх исторических деятелей лишний и почему?</p>
+          </div>
+          <button id="odd-reset-btn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs cursor-pointer">
+            ↺ Заново
+          </button>
+        </div>
+        <div id="odd-stage" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: BLITZ & TERMS ==================== -->
+    <section id="tab-blitz" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">⚡ Блиц и ключевые понятия</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Пройди оба режима, чтобы собрать максимум звёзд (до 2★ за «Верю — не верю» + 1★ за словарь)!</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+            <button id="sub-tf-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Верю — не верю (8)
+            </button>
+            <button id="sub-terms-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Словарь (6 понятий)
+            </button>
+          </div>
+        </div>
+
+        <div id="blitz-tf-panel" class="space-y-4"></div>
+        <div id="blitz-terms-panel" class="hidden space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. AUDIO SYNTH (WEB AUDIO API)
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.08, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        ok: () => { playTone(523.25, 0.1, 'triangle', 0.08, 0); playTone(659.25, 0.15, 'triangle', 0.08, 0.08); },
+        bad: () => { playTone(220, 0.14, 'sawtooth', 0.05, 0); playTone(185, 0.18, 'sawtooth', 0.05, 0.1); },
+        pickup: () => { playTone(660, 0.08, 'sine', 0.07, 0); playTone(880, 0.12, 'sine', 0.07, 0.06); },
+        win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.08, i * 0.09)); },
+        bell: () => { [587.33, 880, 1174.66].forEach((f, i) => playTone(f, 0.28, 'sine', 0.09, i * 0.12)); },
+        click: () => playTone(420, 0.05, 'sine', 0.04, 0)
+      };
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ============================================================
+      // 2. PROGRESS & RANKS
+      // ============================================================
+      const STORAGE_KEY = 'arab_culture_7b12_v1';
+      let progress = {
+        m1: 0,
+        m2: 0,
+        m3: 0,
+        m4: 0,
+        blitzTF: 0,
+        blitzTerms: 0
+      };
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              progress.m1 = Number(parsed.m1) || 0;
+              progress.m2 = Number(parsed.m2) || 0;
+              progress.m3 = Number(parsed.m3) || 0;
+              progress.m4 = Number(parsed.m4) || 0;
+              progress.blitzTF = Number(parsed.blitzTF) || 0;
+              progress.blitzTerms = Number(parsed.blitzTerms) || 0;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+        renderProgressUI();
+      }
+
+      function getBlitzStars() {
+        return Math.min(3, (progress.blitzTF || 0) + (progress.blitzTerms || 0));
+      }
+
+      function starsString(n) {
+        return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+      }
+
+      function getRank(total) {
+        if (total >= 13) return 'Великий учёный Востока';
+        if (total >= 10) return 'Хранитель Дома мудрости';
+        if (total >= 7) return 'Мастер бумаги';
+        if (total >= 4) return 'Переводчик свитков';
+        return 'Ученик медресе';
+      }
+
+      function renderProgressUI() {
+        const bStars = getBlitzStars();
+        const total = progress.m1 + progress.m2 + progress.m3 + progress.m4 + bStars;
+        const completed = [progress.m1, progress.m2, progress.m3, progress.m4, bStars].filter(x => x > 0).length;
+
+        document.getElementById('total-stars').textContent = total;
+        document.getElementById('rank-label').textContent = 'Звание: ' + getRank(total);
+
+        const pct = Math.round((total / 15) * 100);
+        document.getElementById('hub-progress-bar').style.width = pct + '%';
+        document.getElementById('hub-progress-text').textContent = `${pct}% · ${completed} из 5 испытаний`;
+
+        const map = {
+          'stars-m1': progress.m1,
+          'stars-m2': progress.m2,
+          'stars-m3': progress.m3,
+          'stars-m4': progress.m4,
+          'stars-blitz': bStars
+        };
+        for (const [id, val] of Object.entries(map)) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = starsString(val);
+            el.style.color = val > 0 ? 'var(--warning)' : 'var(--muted-foreground)';
+          }
+        }
+      }
+
+      // ============================================================
+      // 3. TAB NAVIGATION & GLOBAL CONTROLS
+      // ============================================================
+      let activeTab = 'hub';
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        sfx.click();
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isAct = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-[var(--primary)]', isAct);
+          btn.classList.toggle('text-[var(--primary-foreground)]', isAct);
+          btn.classList.toggle('border-[var(--primary)]', isAct);
+          btn.classList.toggle('bg-[var(--card)]', !isAct);
+          btn.classList.toggle('text-[var(--foreground)]', !isAct);
+          btn.classList.toggle('border-[var(--border)]', !isAct);
+        });
+
+        if (tabName === 'm1') {
+          resizeCvCanvas();
+          drawCv();
+        } else {
+          cvPause();
+        }
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? 'Звук' : 'Без звука';
+        if (soundEnabled) sfx.click();
+      });
+
+      document.getElementById('toggle-answer-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('problem-answer-box').classList.toggle('hidden');
+      });
+      document.getElementById('open-notes-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('study-notes-panel').classList.toggle('hidden');
+      });
+      document.getElementById('close-notes-btn').addEventListener('click', () => {
+        document.getElementById('study-notes-panel').classList.add('hidden');
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        if (!confirm('Сбросить все звёзды и пройти испытания заново?')) return;
+        progress = { m1: 0, m2: 0, m3: 0, m4: 0, blitzTF: 0, blitzTerms: 0 };
+        saveProgress();
+        cvInitScreen();
+        resetM2();
+        resetM3();
+        resetTimeline();
+        resetOddOneOut();
+        resetBlitzTF();
+        resetBlitzTerms();
+      });
+
+      // ============================================================
+      // 4. MISSION 1: CARAVAN OF MANUSCRIPTS (CANVAS GAME)
+      // ============================================================
+      const cvCanvas = document.getElementById('cv-canvas');
+      const cvCtx = cvCanvas.getContext('2d');
+      const cvOverlay = document.getElementById('cv-overlay');
+      const cvOverlayCard = document.getElementById('cv-overlay-card');
+
+      const WORLD_W = 700;
+      const WORLD_H = 400;
+
+      const CV_STAGES = [
+        {
+          name: 'Этап 1: Талас и Самарканд (751 г.)',
+          goalLabel: 'САМАРКАНД · 751',
+          start: { x: 80, y: 200 },
+          goal: { x: 610, y: 195 },
+          scrolls: [
+            { x: 225, y: 105 },
+            { x: 360, y: 295 },
+            { x: 485, y: 115 }
+          ],
+          hazards: [
+            { x: 350, y: 195, vx: 0, vy: 82, r: 22, kind: 'storm' }
+          ],
+          walls: [
+            { x: 280, y: 230, w: 20, h: 95 }
+          ],
+          subtitle: 'После Таласской битвы 751 года мастера везут секрет изготовления китайской бумаги в Самарканд.',
+          question: {
+            q: 'Что начали делать в Самарканде после Таласской битвы 751 года, и как это помогло науке?',
+            options: [
+              'Бумагу по китайскому способу — она стала дешевле пергамента, и книг стало намного больше',
+              'Глиняные таблички — они заменили все библиотеки в Халифате',
+              'Стеклянные линзы, из-за чего учёные перестали писать книги'
+            ],
+            correct: 0,
+            explain: 'Верно! Дешёвая самаркандская бумага позволила переписывать в разы больше книг и ускорила развитие науки.'
+          }
+        },
+        {
+          name: 'Этап 2: Бухара и Хорезм (IX–XI вв.)',
+          goalLabel: 'ХОРЕЗМ',
+          start: { x: 75, y: 310 },
+          goal: { x: 612, y: 95 },
+          scrolls: [
+            { x: 210, y: 110 },
+            { x: 365, y: 210 },
+            { x: 515, y: 300 }
+          ],
+          hazards: [
+            { x: 265, y: 200, vx: 0, vy: 95, r: 22, kind: 'storm' },
+            { x: 460, y: 200, vx: 0, vy: -98, r: 22, kind: 'bandit' }
+          ],
+          walls: [
+            { x: 338, y: 55, w: 22, h: 105 },
+            { x: 338, y: 255, w: 22, h: 105 }
+          ],
+          subtitle: 'Города Центральной Азии — Бухара и Хорезм — подарили миру великих учёных: аль-Хорезми, Ибн Сину и аль-Бируни.',
+          question: {
+            q: 'Какой учёный родом из Хорезма написал около 830 года книгу, от которой пошло слово «алгебра», а от его имени — «алгоритм»?',
+            options: [
+              'Юсуф Баласагуни',
+              'Мухаммад аль-Хорезми',
+              'Халиф аль-Мамун'
+            ],
+            correct: 1,
+            explain: 'Точно! Мухаммад аль-Хорезми подарил миру слова «алгебра» и «алгоритм» и распространил индийские («арабские») цифры.'
+          }
+        },
+        {
+          name: 'Этап 3: Дом мудрости в Багдаде (IX в.)',
+          goalLabel: 'БАГДАД · IX В.',
+          start: { x: 75, y: 200 },
+          goal: { x: 615, y: 200 },
+          scrolls: [
+            { x: 205, y: 85 },
+            { x: 360, y: 315 },
+            { x: 500, y: 90 }
+          ],
+          hazards: [
+            { x: 230, y: 200, vx: 0, vy: 105, r: 23, kind: 'bandit' },
+            { x: 360, y: 120, vx: 0, vy: 112, r: 23, kind: 'storm' },
+            { x: 495, y: 280, vx: 0, vy: -108, r: 23, kind: 'bandit' }
+          ],
+          walls: [
+            { x: 155, y: 150, w: 18, h: 100 }
+          ],
+          subtitle: 'Караван доставляет греческие, персидские и индийские рукописи в знаменитый Дом мудрости в Багдаде!',
+          question: {
+            q: 'Зачем халиф аль-Мамун собрал учёных в Доме мудрости в Багдаде в IX веке?',
+            options: [
+              'Чтобы переводить на арабский книги греков, персов и индийцев и развивать науки',
+              'Чтобы запретить чтение книг древнегреческих авторов',
+              'Чтобы отменить использование цифр в торговле'
+            ],
+            correct: 0,
+            explain: 'Именно так! Благодаря переводам в Доме мудрости труды Аристотеля, Евклида и индийских математиков не пропали и позже попали в Европу.'
+          }
+        },
+        {
+          name: 'Этап 4: Баласагун (XI в., Кыргызстан)',
+          goalLabel: 'БАЛАСАГУН · 1069',
+          start: { x: 75, y: 95 },
+          goal: { x: 612, y: 305 },
+          scrolls: [
+            { x: 205, y: 315 },
+            { x: 370, y: 85 },
+            { x: 525, y: 120 }
+          ],
+          hazards: [
+            { x: 268, y: 200, vx: 0, vy: 102, r: 22, kind: 'storm' },
+            { x: 455, y: 200, vx: 0, vy: -105, r: 22, kind: 'bandit' },
+            { x: 355, y: 205, vx: 95, vy: 0, r: 20, kind: 'storm' }
+          ],
+          walls: [
+            { x: 160, y: 155, w: 20, h: 105 },
+            { x: 520, y: 170, w: 20, h: 105 }
+          ],
+          subtitle: 'Финальный переход через горные перевалы к Баласагуну — городу на территории нынешнего Кыргызстана!',
+          question: {
+            q: 'Какую знаменитую поэму написал в 1069 году в Баласагуне Юсуф Баласагуни?',
+            options: [
+              '«Канон врачебной науки»',
+              '«Тысяча и одна ночь»',
+              '«Кутадгу билиг» («Знание, дающее счастье»)'
+            ],
+            correct: 2,
+            explain: 'Верно! В 1069 году в Баласагуне Юсуф Баласагуни написал поэму «Кутадгу билиг» («Знание, дающее счастье») — жемчужину культуры нашего края.'
+          }
+        }
+      ];
+
+      const cv = {
+        running: false,
+        stageIdx: 0,
+        hearts: 3,
+        player: { x: 80, y: 200, r: 14, invuln: 0, speed: 185 },
+        target: null,
+        keys: {},
+        scrolls: [],
+        hazards: [],
+        walls: [],
+        goal: { x: 610, y: 200, r: 28, label: '' },
+        particles: [],
+        time: 0,
+        lastTime: 0,
+        rafId: null,
+        scaleX: 1,
+        scaleY: 1,
+        viewW: 700,
+        viewH: 400
+      };
+
+      function getThemeColors() {
+        const cs = getComputedStyle(document.documentElement);
+        const pick = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
+        const isLight = document.documentElement.classList.contains('light');
+        return {
+          bg: pick('--background', isLight ? '#f5f6fa' : '#111319'),
+          card: pick('--card', isLight ? '#ffffff' : '#1b1f29'),
+          border: pick('--border', isLight ? '#d5dbe7' : '#2f3647'),
+          fg: pick('--foreground', isLight ? '#171a22' : '#f1f4f9'),
+          muted: pick('--muted-foreground', isLight ? '#5c6475' : '#9ca5b8'),
+          primary: pick('--primary', '#2563eb'),
+          success: pick('--success', '#16a34a'),
+          warning: pick('--warning', '#d97706'),
+          error: pick('--error', '#dc2626'),
+          isLight
+        };
+      }
+
+      function resizeCvCanvas() {
+        const rect = cvCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cvCanvas.width = Math.round(rect.width * dpr);
+        cvCanvas.height = Math.round(rect.height * dpr);
+        cvCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cv.viewW = rect.width;
+        cv.viewH = rect.height;
+        cv.scaleX = rect.width / WORLD_W;
+        cv.scaleY = rect.height / WORLD_H;
+      }
+
+      function updateCvHud() {
+        const st = CV_STAGES[cv.stageIdx] || CV_STAGES[0];
+        document.getElementById('cv-stage').textContent = cv.stageIdx + 1;
+        const collected = cv.scrolls.filter(s => s.done).length;
+        document.getElementById('cv-scrolls').textContent = collected;
+        document.getElementById('cv-hearts').textContent = '♥'.repeat(Math.max(0, cv.hearts)) + '♡'.repeat(Math.max(0, 3 - cv.hearts));
+        document.getElementById('cv-route-name').textContent = st.name;
+      }
+
+      function loadCvStage(idx) {
+        const st = CV_STAGES[idx];
+        cv.stageIdx = idx;
+        cv.player.x = st.start.x;
+        cv.player.y = st.start.y;
+        cv.player.invuln = 0.8;
+        cv.target = null;
+        cv.scrolls = st.scrolls.map(s => ({ x: s.x, y: s.y, done: false }));
+        cv.hazards = st.hazards.map(h => ({ ...h }));
+        cv.walls = st.walls.map(w => ({ ...w }));
+        cv.goal = { x: st.goal.x, y: st.goal.y, r: 28, label: st.goalLabel };
+        cv.particles = [];
+        updateCvHud();
+      }
+
+      function cvInitScreen() {
+        cvPause();
+        cv.hearts = 3;
+        loadCvStage(0);
+        drawCv();
+        cvOverlay.classList.remove('hidden');
+        cvOverlayCard.innerHTML = `
+          <div class="text-center space-y-2.5">
+            <div class="text-3xl">🐪</div>
+            <h3 class="text-base sm:text-lg font-bold">Экспедиция: Путь рукописей</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Пройди <strong>4 исторических этапа</strong> по Шёлковому пути — от Таласа и Самарканда (751 г.) до Дома мудрости в Багдаде и Баласагуна!
+            </p>
+            <div class="text-xs text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div>• <strong>Нажимай на карту</strong> (или используй WASD / стрелки), чтобы вести караван учёных.</div>
+              <div>• Собери <strong>3 золотых свитка</strong> на каждом этапе — тогда откроются ворота города.</div>
+              <div>• Обходи <strong>песчаные бури 🌪️</strong> и <strong>разбойников ⚔️</strong>, а у ворот ответь на вопрос стражника!</div>
+            </div>
+            <button id="cv-start-btn" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 cursor-pointer">
+              Начать 1-й этап (Талас и Самарканд)
+            </button>
+          </div>
+        `;
+        document.getElementById('cv-start-btn').addEventListener('click', () => {
+          sfx.click();
+          startCvLoop();
+        });
+      }
+
+      function startCvLoop() {
+        cvOverlay.classList.add('hidden');
+        cv.running = true;
+        cv.lastTime = performance.now();
+        if (cv.rafId) cancelAnimationFrame(cv.rafId);
+        cv.rafId = requestAnimationFrame(cvLoop);
+      }
+
+      function cvPause() {
+        cv.running = false;
+        if (cv.rafId) {
+          cancelAnimationFrame(cv.rafId);
+          cv.rafId = null;
+        }
+      }
+
+      function spawnCvParticles(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 40 + Math.random() * 80;
+          cv.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 0.45 + Math.random() * 0.25,
+            maxLife: 0.7,
+            color
+          });
+        }
+      }
+
+      function circleRectCollide(cx, cy, cr, rx, ry, rw, rh) {
+        const nx = Math.max(rx, Math.min(cx, rx + rw));
+        const ny = Math.max(ry, Math.min(cy, ry + rh));
+        const dx = cx - nx;
+        const dy = cy - ny;
+        return dx * dx + dy * dy < cr * cr;
+      }
+
+      function showCvCheckpointQuestion() {
+        cvPause();
+        const st = CV_STAGES[cv.stageIdx];
+        const qObj = st.question;
+        const indexedOpts = shuffle(qObj.options.map((text, idx) => ({ text, isCorrect: idx === qObj.correct })));
+
+        cvOverlay.classList.remove('hidden');
+        cvOverlayCard.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[var(--primary)]">Ворота города: ${escapeHtml(st.goalLabel)}</span>
+              <span class="text-[var(--muted-foreground)]">Этап ${cv.stageIdx + 1} / 4</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold leading-snug">${escapeHtml(qObj.q)}</h3>
+            <div id="cv-q-opts" class="space-y-2">
+              ${indexedOpts.map((o, i) => `
+                <button data-idx="${i}" data-ok="${o.isCorrect ? '1' : '0'}" type="button" class="cv-q-opt w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                  ${escapeHtml(o.text)}
+                </button>
+              `).join('')}
+            </div>
+            <div id="cv-q-fb" class="hidden p-2.5 rounded-lg border text-xs leading-relaxed"></div>
+            <button id="cv-q-next" type="button" class="hidden w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+              ${cv.stageIdx < CV_STAGES.length - 1 ? 'К следующему этапу →' : 'Завершить экспедицию ★'}
+            </button>
+          </div>
+        `;
+
+        let solved = false;
+        cvOverlayCard.querySelectorAll('.cv-q-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (solved) return;
+            const ok = btn.dataset.ok === '1';
+            const fb = document.getElementById('cv-q-fb');
+            if (ok) {
+              solved = true;
+              sfx.ok();
+              btn.style.borderColor = 'var(--success)';
+              btn.style.backgroundColor = 'color-mix(in srgb, var(--success) 15%, var(--card))';
+              fb.className = 'p-2.5 rounded-lg border text-xs leading-relaxed border-[var(--success)] bg-[var(--background)]';
+              fb.textContent = qObj.explain;
+              fb.classList.remove('hidden');
+              document.getElementById('cv-q-next').classList.remove('hidden');
+            } else {
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+              fb.className = 'p-2.5 rounded-lg border text-xs leading-relaxed border-[var(--error)] bg-[var(--background)]';
+              fb.textContent = 'Не совсем так — подумай ещё раз и выбери верный ответ!';
+              fb.classList.remove('hidden');
+            }
+          });
+        });
+
+        document.getElementById('cv-q-next').addEventListener('click', () => {
+          sfx.click();
+          if (cv.stageIdx < CV_STAGES.length - 1) {
+            loadCvStage(cv.stageIdx + 1);
+            drawCv();
+            const nextSt = CV_STAGES[cv.stageIdx];
+            cvOverlayCard.innerHTML = `
+              <div class="text-center space-y-2.5">
+                <div class="text-3xl">🗺️</div>
+                <h3 class="text-base font-bold">${escapeHtml(nextSt.name)}</h3>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(nextSt.subtitle)}</p>
+                <button id="cv-go-stage" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 cursor-pointer">
+                  В путь!
+                </button>
+              </div>
+            `;
+            document.getElementById('cv-go-stage').addEventListener('click', () => {
+              sfx.click();
+              startCvLoop();
+            });
+          } else {
+            finishCvGame();
+          }
+        });
+      }
+
+      function showCvDefeat() {
+        cvPause();
+        sfx.bad();
+        cvOverlay.classList.remove('hidden');
+        cvOverlayCard.innerHTML = `
+          <div class="text-center space-y-3">
+            <div class="text-3xl">🌪️</div>
+            <h3 class="text-base sm:text-lg font-bold">Караван сбился с пути!</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Песчаные бури и разбойники истощили припасы. Ты можешь повторить этот этап или пройти весь путь сначала за 3★.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button id="cv-retry-stage" type="button" class="flex-1 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                Повторить этап
+              </button>
+              <button id="cv-retry-all" type="button" class="flex-1 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm font-semibold cursor-pointer">
+                Сначала (на 3★)
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('cv-retry-stage').addEventListener('click', () => {
+          sfx.click();
+          cv.hearts = 2;
+          loadCvStage(cv.stageIdx);
+          startCvLoop();
+        });
+        document.getElementById('cv-retry-all').addEventListener('click', () => {
+          sfx.click();
+          cvInitScreen();
+        });
+      }
+
+      function finishCvGame() {
+        cvPause();
+        sfx.win();
+        const earned = cv.hearts >= 3 ? 3 : cv.hearts === 2 ? 2 : 1;
+        if (earned > progress.m1) {
+          progress.m1 = earned;
+          saveProgress();
+        }
+        cvOverlay.classList.remove('hidden');
+        cvOverlayCard.innerHTML = `
+          <div class="text-center space-y-3">
+            <div class="text-3xl">🏆</div>
+            <h3 class="text-base sm:text-lg font-bold">Караван дошёл до Баласагуна!</h3>
+            <div class="text-2xl text-[var(--warning)] tracking-widest">${starsString(earned)}</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Ты провёл рукописи от Таласа и Самарканда (751 г.) через Хорезм и Дом мудрости в Багдаде до Баласагуна (1069 г.)!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button id="cv-replay" type="button" class="flex-1 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">
+                ↺ Пройти снова
+              </button>
+              <button id="cv-next-tab" type="button" class="flex-1 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+                К Учёному совету →
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('cv-replay').addEventListener('click', () => {
+          sfx.click();
+          cvInitScreen();
+        });
+        document.getElementById('cv-next-tab').addEventListener('click', () => switchTab('m2'));
+      }
+
+      function updateCv(dt) {
+        cv.time += dt;
+        const p = cv.player;
+        if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
+
+        // Movement input (keyboard takes priority over pointer target)
+        let dx = 0, dy = 0;
+        if (cv.keys['ArrowLeft'] || cv.keys['KeyA']) dx -= 1;
+        if (cv.keys['ArrowRight'] || cv.keys['KeyD']) dx += 1;
+        if (cv.keys['ArrowUp'] || cv.keys['KeyW']) dy -= 1;
+        if (cv.keys['ArrowDown'] || cv.keys['KeyS']) dy += 1;
+
+        if (dx !== 0 || dy !== 0) {
+          cv.target = null;
+          const len = Math.hypot(dx, dy);
+          dx /= len;
+          dy /= len;
+        } else if (cv.target) {
+          const tx = cv.target.x - p.x;
+          const ty = cv.target.y - p.y;
+          const dist = Math.hypot(tx, ty);
+          if (dist > 6) {
+            dx = tx / dist;
+            dy = ty / dist;
+          } else {
+            cv.target = null;
+          }
+        }
+
+        const nextX = Math.max(24, Math.min(WORLD_W - 24, p.x + dx * p.speed * dt));
+        const nextY = Math.max(24, Math.min(WORLD_H - 24, p.y + dy * p.speed * dt));
+
+        // Wall collision X then Y for smooth sliding
+        let hitX = false;
+        for (const w of cv.walls) {
+          if (circleRectCollide(nextX, p.y, p.r, w.x, w.y, w.w, w.h)) { hitX = true; break; }
+        }
+        if (!hitX) p.x = nextX;
+
+        let hitY = false;
+        for (const w of cv.walls) {
+          if (circleRectCollide(p.x, nextY, p.r, w.x, w.y, w.w, w.h)) { hitY = true; break; }
+        }
+        if (!hitY) p.y = nextY;
+
+        // Hazards movement & collision
+        for (const h of cv.hazards) {
+          h.x += h.vx * dt;
+          h.y += h.vy * dt;
+          if (h.y < 36 || h.y > WORLD_H - 36) {
+            h.vy = -h.vy;
+            h.y = Math.max(36, Math.min(WORLD_H - 36, h.y));
+          }
+          if (h.x < 120 || h.x > WORLD_W - 120) {
+            h.vx = -h.vx;
+            h.x = Math.max(120, Math.min(WORLD_W - 120, h.x));
+          }
+          for (const w of cv.walls) {
+            if (circleRectCollide(h.x, h.y, h.r, w.x, w.y, w.w, w.h)) {
+              h.vx = -h.vx;
+              h.vy = -h.vy;
+            }
+          }
+          if (p.invuln <= 0 && Math.hypot(p.x - h.x, p.y - h.y) < p.r + h.r - 4) {
+            cv.hearts--;
+            p.invuln = 1.4;
+            sfx.bad();
+            spawnCvParticles(p.x, p.y, '#ef4444', 14);
+            const st = CV_STAGES[cv.stageIdx];
+            p.x = st.start.x;
+            p.y = st.start.y;
+            cv.target = null;
+            updateCvHud();
+            if (cv.hearts <= 0) {
+              showCvDefeat();
+              return;
+            }
+          }
+        }
+
+        // Collect scrolls
+        let allCollected = true;
+        for (const s of cv.scrolls) {
+          if (!s.done) {
+            if (Math.hypot(p.x - s.x, p.y - s.y) < p.r + 16) {
+              s.done = true;
+              sfx.pickup();
+              spawnCvParticles(s.x, s.y, '#f59e0b', 14);
+              updateCvHud();
+            } else {
+              allCollected = false;
+            }
+          }
+        }
+
+        // Reach city gate
+        if (allCollected && Math.hypot(p.x - cv.goal.x, p.y - cv.goal.y) < p.r + cv.goal.r) {
+          spawnCvParticles(cv.goal.x, cv.goal.y, '#22c55e', 18);
+          showCvCheckpointQuestion();
+          return;
+        }
+
+        // Particles
+        for (let i = cv.particles.length - 1; i >= 0; i--) {
+          const pt = cv.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) cv.particles.splice(i, 1);
+        }
+      }
+
+      function drawCv() {
+        const c = getThemeColors();
+        const sx = cv.scaleX;
+        const sy = cv.scaleY;
+        const ctx = cvCtx;
+
+        ctx.save();
+        ctx.clearRect(0, 0, cv.viewW, cv.viewH);
+
+        // Warm parchment / desert night backdrop
+        ctx.fillStyle = c.isLight ? '#f7f1e3' : '#171a24';
+        ctx.fillRect(0, 0, cv.viewW, cv.viewH);
+
+        // Subtle desert dune waves & map grid
+        ctx.strokeStyle = c.isLight ? 'rgba(180, 145, 95, 0.16)' : 'rgba(148, 163, 184, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 70; x < WORLD_W; x += 70) {
+          ctx.beginPath();
+          ctx.moveTo(x * sx, 0);
+          ctx.lineTo(x * sx, WORLD_H * sy);
+          ctx.stroke();
+        }
+        for (let y = 50; y < WORLD_H; y += 50) {
+          ctx.beginPath();
+          ctx.moveTo(0, y * sy);
+          ctx.lineTo(WORLD_W * sx, y * sy);
+          ctx.stroke();
+        }
+
+        // Silk Road dotted trail connecting start -> scrolls -> goal
+        const st = CV_STAGES[cv.stageIdx] || CV_STAGES[0];
+        ctx.save();
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = c.isLight ? 'rgba(180, 118, 35, 0.38)' : 'rgba(245, 158, 11, 0.25)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(st.start.x * sx, st.start.y * sy);
+        for (const s of cv.scrolls) {
+          ctx.lineTo(s.x * sx, s.y * sy);
+        }
+        ctx.lineTo(cv.goal.x * sx, cv.goal.y * sy);
+        ctx.stroke();
+        ctx.restore();
+
+        // Walls (caravanserai / mountain pass stones)
+        for (const w of cv.walls) {
+          ctx.fillStyle = c.isLight ? '#b49a78' : '#334155';
+          ctx.strokeStyle = c.isLight ? '#8a6f4d' : '#475569';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(w.x * sx, w.y * sy, w.w * sx, w.h * sy, 6);
+          else ctx.rect(w.x * sx, w.y * sy, w.w * sx, w.h * sy);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // City Gate (Goal)
+        const collectedCount = cv.scrolls.filter(s => s.done).length;
+        const gateOpen = collectedCount === cv.scrolls.length;
+        const gx = cv.goal.x * sx;
+        const gy = cv.goal.y * sy;
+        const gr = cv.goal.r * Math.min(sx, sy);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(gx, gy, gr + (gateOpen ? Math.sin(cv.time * 5) * 3 : 0), 0, Math.PI * 2);
+        ctx.fillStyle = gateOpen
+          ? (c.isLight ? 'rgba(22, 163, 74, 0.2)' : 'rgba(34, 197, 94, 0.22)')
+          : (c.isLight ? 'rgba(148, 163, 184, 0.2)' : 'rgba(148, 163, 184, 0.14)');
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = gateOpen ? c.success : c.muted;
+        ctx.stroke();
+
+        // Oriental arch silhouette inside gate
+        ctx.fillStyle = gateOpen ? c.success : c.muted;
+        ctx.font = `bold ${Math.max(14, Math.round(18 * Math.min(sx, sy)))}px system-ui`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(gateOpen ? '🕌' : '🔒', gx, gy);
+
+        ctx.fillStyle = c.fg;
+        ctx.font = `bold ${Math.max(10, Math.round(11 * Math.min(sx, sy)))}px system-ui`;
+        ctx.fillText(cv.goal.label, gx, gy + gr + 12);
+        if (!gateOpen) {
+          ctx.fillStyle = c.muted;
+          ctx.font = `${Math.max(9, Math.round(10 * Math.min(sx, sy)))}px system-ui`;
+          ctx.fillText(`Свитки: ${collectedCount}/3`, gx, gy - gr - 9);
+        }
+        ctx.restore();
+
+        // Scrolls (manuscripts)
+        for (const s of cv.scrolls) {
+          if (s.done) continue;
+          const bob = Math.sin(cv.time * 4 + s.x) * 3;
+          const x = s.x * sx;
+          const y = (s.y + bob) * sy;
+          const r = 15 * Math.min(sx, sy);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = c.isLight ? 'rgba(245, 158, 11, 0.22)' : 'rgba(245, 158, 11, 0.28)';
+          ctx.fill();
+          ctx.strokeStyle = c.warning;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = `${Math.max(14, Math.round(16 * Math.min(sx, sy)))}px system-ui`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('📜', x, y + 1);
+          ctx.restore();
+        }
+
+        // Hazards (sandstorms & bandits)
+        for (const h of cv.hazards) {
+          const hx = h.x * sx;
+          const hy = h.y * sy;
+          const hr = h.r * Math.min(sx, sy);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+          ctx.fillStyle = h.kind === 'storm'
+            ? (c.isLight ? 'rgba(217, 119, 6, 0.22)' : 'rgba(245, 158, 11, 0.22)')
+            : (c.isLight ? 'rgba(220, 38, 38, 0.2)' : 'rgba(239, 68, 68, 0.24)');
+          ctx.fill();
+          ctx.strokeStyle = h.kind === 'storm' ? c.warning : c.error;
+          ctx.lineWidth = 2;
+          if (h.kind === 'storm') {
+            ctx.setLineDash([5, 4]);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.font = `${Math.max(14, Math.round(17 * Math.min(sx, sy)))}px system-ui`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(h.kind === 'storm' ? '🌪️' : '⚔️', hx, hy + 1);
+          ctx.restore();
+        }
+
+        // Pointer target indicator
+        if (cv.target) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cv.target.x * sx, cv.target.y * sy, 9, 0, Math.PI * 2);
+          ctx.strokeStyle = c.primary;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([3, 3]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Particles
+        for (const pt of cv.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x * sx, pt.y * sy, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Player (Scholar's Caravan)
+        const p = cv.player;
+        const blink = p.invuln > 0 && Math.floor(p.invuln * 12) % 2 === 0;
+        if (!blink) {
+          const px = p.x * sx;
+          const py = p.y * sy;
+          const pr = p.r * Math.min(sx, sy);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px, py, pr + 3, 0, Math.PI * 2);
+          ctx.fillStyle = c.primary;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          ctx.font = `${Math.max(13, Math.round(16 * Math.min(sx, sy)))}px system-ui`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🐪', px, py + 1);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function cvLoop(now) {
+        if (!cv.running) return;
+        const dt = Math.min(0.05, (now - cv.lastTime) / 1000);
+        cv.lastTime = now;
+        updateCv(dt);
+        drawCv();
+        if (cv.running) {
+          cv.rafId = requestAnimationFrame(cvLoop);
+        }
+      }
+
+      function setPointerTarget(e) {
+        if (!cv.running) return;
+        const rect = cvCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * WORLD_W;
+        const y = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+        cv.target = { x, y };
+      }
+
+      let cvPointerDown = false;
+      cvCanvas.addEventListener('pointerdown', (e) => {
+        cvPointerDown = true;
+        setPointerTarget(e);
+      });
+      cvCanvas.addEventListener('pointermove', (e) => {
+        if (cvPointerDown) setPointerTarget(e);
+      });
+      window.addEventListener('pointerup', () => { cvPointerDown = false; });
+
+      window.addEventListener('keydown', (e) => {
+        if (activeTab === 'm1' && cv.running) {
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
+            if (e.code.startsWith('Arrow')) e.preventDefault();
+            cv.keys[e.code] = true;
+          }
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        cv.keys[e.code] = false;
+      });
+      window.addEventListener('resize', () => {
+        if (activeTab === 'm1') {
+          resizeCvCanvas();
+          drawCv();
+        }
+      });
+      window.addEventListener('themechange', () => {
+        if (activeTab === 'm1') drawCv();
+      });
+
+      document.getElementById('cv-restart-btn').addEventListener('click', () => {
+        sfx.click();
+        cvInitScreen();
+      });
+
+      // ============================================================
+      // 5. MISSION 2: HOUSE OF WISDOM COUNCIL + CLASSROOM MODE
+      // ============================================================
+      const COUNCIL_FIGURES = [
+        {
+          id: 'khwarizmi',
+          icon: '🔢',
+          name: 'Аль-Хорезми',
+          role: 'Математик · родом из Хорезма',
+          intro: '«О великий халиф! Я прибыл из Хорезма, чтобы представить книгу о решении уравнений и удобные индийские цифры.»',
+          q1: 'Вопрос 1 (базовый): Что аль-Хорезми дал людям?',
+          q1Opts: [
+            { text: 'Книгу об алгебре (ок. 830 г.), индийские («арабские») цифры и слово «алгоритм»', ok: true },
+            { text: '«Канон врачебной науки» — главный справочник врачей Европы и Азии', ok: false },
+            { text: 'Поэму «Кутадгу билиг» о мудром правлении в Баласагуне', ok: false }
+          ],
+          q2: 'Вопрос 2* (связь с современностью): Как его открытия связаны с нашей жизнью сегодня?',
+          q2Opts: [
+            { text: 'Мы каждый день пишем цифрами 1, 2, 3, учим алгебру, а в телефонах и компьютерах работают алгоритмы', ok: true },
+            { text: 'По его рецептам врачи сегодня готовят лекарства в аптеках', ok: false },
+            { text: 'Его узоры используют для украшения стен современных мечетей', ok: false }
+          ],
+          teacherKey: 'Алгебра, «арабские» цифры, слово «алгоритм» (компьютеры, телефоны).'
+        },
+        {
+          id: 'ibnsina',
+          icon: '🩺',
+          name: 'Ибн Сина',
+          role: 'Врач и учёный · родился близ Бухары',
+          intro: '«Приветствую Дом мудрости! Моё призвание — изучать болезни, помогать людям сохранять здоровье и собирать знания врачей.»',
+          q1: 'Вопрос 1 (базовый): Что Ибн Сина дал людям?',
+          q1Opts: [
+            { text: '«Канон врачебной науки» (ок. 1025 г.) — главную книгу врачей Европы и Азии на сотни лет', ok: true },
+            { text: 'Вычисление размера Земли и первые географические атласы', ok: false },
+            { text: 'Производство дешёвой бумаги в Самарканде после Таласской битвы', ok: false }
+          ],
+          q2: 'Вопрос 2* (связь с современностью): Как его труд связан с нашей жизнью сегодня?',
+          q2Opts: [
+            { text: 'Заложил основы современной медицины, наблюдения за больными и лечения', ok: true },
+            { text: 'Дал названия компьютерным программам и уравнениям', ok: false },
+            { text: 'Научил людей строить высокие башни-минареты', ok: false }
+          ],
+          teacherKey: '«Канон врачебной науки» (медицина, лечение).'
+        },
+        {
+          id: 'farabi',
+          icon: '🎼',
+          name: 'Аль-Фараби',
+          role: 'Философ · из города Фараб на Сырдарье',
+          intro: '«Мир этому собранию! Я изучал труды Аристотеля, размышлял о разуме, справедливом обществе и гармонии музыки.»',
+          q1: 'Вопрос 1 (базовый): Что аль-Фараби дал людям?',
+          q1Opts: [
+            { text: 'Труды по философии, логике и музыке; почётное звание «Второй учитель» после Аристотеля', ok: true },
+            { text: 'Сказки «Тысячи и одной ночи» для библиотеки халифа', ok: false },
+            { text: 'Новые индийские цифры и правила решения уравнений', ok: false }
+          ],
+          q2: 'Вопрос 2* (связь с современностью): Как его идеи связаны с нашей жизнью сегодня?',
+          q2Opts: [
+            { text: 'Развивал науку о том, как логически мыслить, учиться и жить в обществе, а также теорию музыки', ok: true },
+            { text: 'По его способу до сих пор изготавливают школьные тетради и учебники', ok: false },
+            { text: 'По его расчётам запускают спутники вокруг Земли', ok: false }
+          ],
+          teacherKey: 'Философия, музыка, «Второй учитель» (наука о том, как думать и жить в обществе).'
+        },
+        {
+          id: 'biruni',
+          icon: '🌍',
+          name: 'Аль-Бируни',
+          role: 'Учёный-географ · из Хорезма',
+          intro: '«Великий правитель! С помощью точных измерений и наблюдений за звёздами я сумел рассчитать размеры нашей планеты.»',
+          q1: 'Вопрос 1 (базовый): Что аль-Бируни дал людям?',
+          q1Opts: [
+            { text: 'С поразительной точностью вычислил размер Земли и написал труды по географии и астрономии', ok: true },
+            { text: 'Построил первую мечеть с куполом и минаретом в Багдаде', ok: false },
+            { text: 'Переписал Коран красивым почерком — каллиграфией', ok: false }
+          ],
+          q2: 'Вопрос 2* (связь с современностью): Как его открытия связаны с нашей жизнью сегодня?',
+          q2Opts: [
+            { text: 'Точные измерения Земли лежат в основе современных географических карт, глобусов и навигации', ok: true },
+            { text: 'Его книги до сих пор используются как главный учебник хирургии', ok: false },
+            { text: 'Благодаря ему появились красивые шрифты для печати книг', ok: false }
+          ],
+          teacherKey: 'Размер Земли, география (карты).'
+        },
+        {
+          id: 'papermaker',
+          icon: '📄',
+          name: 'Мастер бумаги из Самарканда',
+          role: 'Ремесленник · Самарканд (после 751 г.)',
+          intro: '«О халиф! После Таласской битвы 751 года мы в Самарканде освоили китайский секрет — и теперь создаём тонкую и прочную бумагу.»',
+          q1: 'Вопрос 1 (базовый): Что мастер бумаги дал людям?',
+          q1Opts: [
+            { text: 'Производство бумаги дешевле пергамента — благодаря этому книг стало намного больше', ok: true },
+            { text: 'Переводы сочинений древнегреческого математика Евклида', ok: false },
+            { text: 'Сборник медицинских рецептов для больниц Багдада', ok: false }
+          ],
+          q2: 'Вопрос 2* (связь с современностью): Как его дело связано с нашей жизнью сегодня?',
+          q2Opts: [
+            { text: 'Сделал книги доступными для всех — сегодня мы пользуемся тетрадями, учебниками и библиотеками', ok: true },
+            { text: 'Подарил современным смартфонам слово «алгоритм»', ok: false },
+            { text: 'Придумал способ измерять окружность Земли', ok: false }
+          ],
+          teacherKey: 'Дешёвые книги (тетради и учебники).'
+        },
+        {
+          id: 'calligrapher',
+          icon: '✒️',
+          name: 'Каллиграф',
+          role: 'Мастер письма и орнамента',
+          intro: '«Повелитель правоверных! Я переписываю научные свитки и Коран прекрасным почерком, а стены украшаю тонким узором.»',
+          q1: 'Вопрос 1 (базовый): Что каллиграф дал людям?',
+          q1Opts: [
+            { text: 'Искусство красивого письма (каллиграфию), украшение книг и сложный орнамент-арабеску', ok: true },
+            { text: 'Точный календарь солнечных и лунных затмений', ok: false },
+            { text: 'Методы лечения болезней, описанные в «Каноне врачебной науки»', ok: false }
+          ],
+          q2: 'Вопрос 2* (связь с современностью): Как его искусство связано с нашей жизнью сегодня?',
+          q2Opts: [
+            { text: 'Вдохновляет современный дизайн, искусство красивых шрифтов, книжное оформление и орнаменты', ok: true },
+            { text: 'Используется при составлении географических карт и навигаторов', ok: false },
+            { text: 'Помогает врачам ставить диагнозы в поликлиниках', ok: false }
+          ],
+          teacherKey: 'Красивые надписи, книги (дизайн, шрифты).'
+        }
+      ];
+
+      let m2State = {
+        idx: 0,
+        score: 0,
+        q1Done: false,
+        q1Correct: false,
+        q2Done: false,
+        q2Correct: false,
+        q1Shuffled: [],
+        q2Shuffled: [],
+        completedIds: new Set(),
+        finished: false
+      };
+
+      function prepareM2Figure(idx) {
+        const fig = COUNCIL_FIGURES[idx];
+        m2State.idx = idx;
+        m2State.q1Done = false;
+        m2State.q1Correct = false;
+        m2State.q2Done = false;
+        m2State.q2Correct = false;
+        m2State.q1Shuffled = shuffle(fig.q1Opts);
+        m2State.q2Shuffled = shuffle(fig.q2Opts);
+      }
+
+      function resetM2() {
+        m2State = {
+          idx: 0,
+          score: 0,
+          q1Done: false,
+          q1Correct: false,
+          q2Done: false,
+          q2Correct: false,
+          q1Shuffled: [],
+          q2Shuffled: [],
+          completedIds: new Set(),
+          finished: false
+        };
+        prepareM2Figure(0);
+        renderM2();
+      }
+
+      function renderM2() {
+        document.getElementById('m2-step-num').textContent = Math.min(m2State.idx + 1, COUNCIL_FIGURES.length);
+        document.getElementById('m2-score').textContent = m2State.score;
+
+        const pillsEl = document.getElementById('m2-pills');
+        pillsEl.innerHTML = COUNCIL_FIGURES.map((f, i) => {
+          const isDone = m2State.completedIds.has(f.id);
+          const isCurr = !m2State.finished && i === m2State.idx;
+          const cls = isCurr
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : isDone
+              ? 'bg-[var(--background)] text-[var(--success)] border-[var(--success)]'
+              : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]';
+          return `<span class="px-2.5 py-1 rounded-full text-xs font-medium border ${cls}">${f.icon} ${i + 1}. ${escapeHtml(f.name)}</span>`;
+        }).join('');
+
+        const stage = document.getElementById('m2-stage');
+        if (m2State.finished) {
+          const earned = m2State.score >= 11 ? 3 : m2State.score >= 8 ? 2 : m2State.score >= 4 ? 1 : 0;
+          if (earned > progress.m2) {
+            progress.m2 = earned;
+            saveProgress();
+          }
+          stage.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">👑</div>
+              <h3 class="text-base sm:text-lg font-bold">Учёный совет завершён!</h3>
+              <div class="text-2xl text-[var(--warning)] tracking-widest">${starsString(earned)}</div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Халиф аль-Мамун оценил твой доклад на <strong>${m2State.score} из 12</strong> баллов. Теперь ты знаешь вклад каждого учёного и мастера!
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left text-xs pt-1">
+                ${COUNCIL_FIGURES.map(f => `
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <div class="font-bold">${f.icon} ${escapeHtml(f.name)}</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">${escapeHtml(f.teacherKey)}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap justify-center gap-2 pt-2">
+                <button id="m2-again" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">
+                  ↺ Пройти совет заново
+                </button>
+                <button id="m2-to-m3" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+                  К Наследию Востока →
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('m2-again').addEventListener('click', () => { sfx.click(); resetM2(); });
+          document.getElementById('m2-to-m3').addEventListener('click', () => switchTab('m3'));
+          return;
+        }
+
+        const fig = COUNCIL_FIGURES[m2State.idx];
+        stage.innerHTML = `
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-center text-2xl shrink-0">${fig.icon}</div>
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-base sm:text-lg font-bold">${escapeHtml(fig.name)}</h3>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(fig.role)}</span>
+                </div>
+                <p class="text-xs sm:text-sm italic text-[var(--muted-foreground)]">${escapeHtml(fig.intro)}</p>
+              </div>
+            </div>
+
+            <!-- Question 1 -->
+            <div class="space-y-2">
+              <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">${escapeHtml(fig.q1)}</div>
+              <div class="space-y-2">
+                ${m2State.q1Shuffled.map((opt, i) => {
+                  let cls = 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]';
+                  if (m2State.q1Done) {
+                    if (opt.ok) cls = 'border-[var(--success)] bg-[var(--card)] font-semibold';
+                    else cls = 'border-[var(--border)] bg-[var(--card)] opacity-60';
+                  }
+                  return `
+                    <button data-q="1" data-i="${i}" type="button" ${m2State.q1Done ? 'disabled' : ''} class="m2-opt w-full text-left p-2.5 sm:p-3 rounded-lg border text-xs sm:text-sm transition ${m2State.q1Done ? '' : 'cursor-pointer'} ${cls}">
+                      ${m2State.q1Done && opt.ok ? '✅ ' : ''}${escapeHtml(opt.text)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${m2State.q1Done ? `
+                <div class="text-xs px-3 py-2 rounded-lg border ${m2State.q1Correct ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--error)] text-[var(--error)]'} bg-[var(--card)]">
+                  ${m2State.q1Correct ? 'Верно! Халиф одобрительно кивает. Теперь ответь на вопрос со звёздочкой!' : 'Не совсем так — запомни верный вариант, отмеченный зелёным! Теперь ответь на вопрос со звёздочкой.'}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Question 2* -->
+            ${m2State.q1Done ? `
+              <div class="space-y-2 pt-3 border-t border-[var(--card-border)] card-pop">
+                <div class="text-xs sm:text-sm font-bold text-[var(--warning)]">${escapeHtml(fig.q2)}</div>
+                <div class="space-y-2">
+                  ${m2State.q2Shuffled.map((opt, i) => {
+                    let cls = 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]';
+                    if (m2State.q2Done) {
+                      if (opt.ok) cls = 'border-[var(--success)] bg-[var(--card)] font-semibold';
+                      else cls = 'border-[var(--border)] bg-[var(--card)] opacity-60';
+                    }
+                    return `
+                      <button data-q="2" data-i="${i}" type="button" ${m2State.q2Done ? 'disabled' : ''} class="m2-opt w-full text-left p-2.5 sm:p-3 rounded-lg border text-xs sm:text-sm transition ${m2State.q2Done ? '' : 'cursor-pointer'} ${cls}">
+                        ${m2State.q2Done && opt.ok ? '✅ ' : ''}${escapeHtml(opt.text)}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${m2State.q2Done ? `
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span class="text-xs font-medium ${m2State.q2Correct ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">
+                      ${m2State.q2Correct ? '🌟 Отличная связь с современностью!' : 'Запомни: ' + escapeHtml(fig.teacherKey)}
+                    </span>
+                    <button id="m2-next-fig" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+                      ${m2State.idx < COUNCIL_FIGURES.length - 1 ? 'Следующий герой →' : 'Подвести итог совета ★'}
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        stage.querySelectorAll('.m2-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qNum = Number(btn.dataset.q);
+            const idx = Number(btn.dataset.i);
+            if (qNum === 1 && !m2State.q1Done) {
+              const opt = m2State.q1Shuffled[idx];
+              m2State.q1Done = true;
+              m2State.q1Correct = opt.ok;
+              if (opt.ok) { m2State.score++; sfx.ok(); } else { sfx.bad(); }
+              renderM2();
+            } else if (qNum === 2 && !m2State.q2Done) {
+              const opt = m2State.q2Shuffled[idx];
+              m2State.q2Done = true;
+              m2State.q2Correct = opt.ok;
+              m2State.completedIds.add(fig.id);
+              if (opt.ok) { m2State.score++; sfx.ok(); } else { sfx.bad(); }
+              renderM2();
+            }
+          });
+        });
+
+        const nextBtn = document.getElementById('m2-next-fig');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            sfx.click();
+            if (m2State.idx < COUNCIL_FIGURES.length - 1) {
+              prepareM2Figure(m2State.idx + 1);
+            } else {
+              m2State.finished = true;
+              sfx.win();
+            }
+            renderM2();
+          });
+        }
+      }
+
+      document.getElementById('m2-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetM2();
+      });
+
+      // Classroom Mode (Timer + 6 Cards + Teacher Key Toggle)
+      let classSeconds = 240;
+      let classPresetSeconds = 240;
+      let classTimerId = null;
+      let showTeacherKey = false;
+      let activeClassCardId = null;
+
+      function renderClassTimer() {
+        const mins = String(Math.floor(classSeconds / 60)).padStart(2, '0');
+        const secs = String(classSeconds % 60).padStart(2, '0');
+        const disp = document.getElementById('class-timer-display');
+        disp.textContent = `${mins}:${secs}`;
+        disp.style.color = classSeconds <= 30 && classSeconds > 0 ? 'var(--error)' : '';
+      }
+
+      function renderClassCards() {
+        const grid = document.getElementById('class-cards-grid');
+        grid.innerHTML = COUNCIL_FIGURES.map((f, i) => {
+          const isHL = activeClassCardId === f.id;
+          return `
+            <div data-card-id="${f.id}" class="class-card p-3 rounded-xl border transition cursor-pointer space-y-1.5 ${isHL ? 'border-[var(--primary)] bg-[var(--secondary)] shadow-sm' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[var(--primary)]">Карточка ${i + 1}</span>
+                <span class="text-lg">${f.icon}</span>
+              </div>
+              <div class="font-bold text-sm">${escapeHtml(f.name)}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(f.role)}</div>
+              ${showTeacherKey ? `
+                <div class="mt-2 pt-2 border-t border-[var(--card-border)] text-xs text-[var(--success)]">
+                  <strong>Ключ:</strong> ${escapeHtml(f.teacherKey)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.class-card').forEach(el => {
+          el.addEventListener('click', () => {
+            sfx.click();
+            activeClassCardId = activeClassCardId === el.dataset.cardId ? null : el.dataset.cardId;
+            renderClassCards();
+          });
+        });
+      }
+
+      document.getElementById('toggle-class-mode').addEventListener('click', (e) => {
+        sfx.click();
+        const body = document.getElementById('class-mode-body');
+        const hidden = body.classList.toggle('hidden');
+        e.currentTarget.textContent = hidden ? 'Развернуть панель класса' : 'Свернуть панель класса';
+      });
+
+      document.querySelectorAll('.class-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.click();
+          if (classTimerId) { clearInterval(classTimerId); classTimerId = null; }
+          classPresetSeconds = Number(btn.dataset.preset) || 240;
+          classSeconds = classPresetSeconds;
+          document.getElementById('class-timer-stage').textContent = btn.dataset.label;
+          renderClassTimer();
+        });
+      });
+
+      document.getElementById('class-timer-start').addEventListener('click', () => {
+        sfx.click();
+        if (classTimerId) {
+          clearInterval(classTimerId);
+          classTimerId = null;
+        } else {
+          if (classSeconds <= 0) classSeconds = classPresetSeconds;
+          classTimerId = setInterval(() => {
+            classSeconds--;
+            renderClassTimer();
+            if (classSeconds <= 0) {
+              clearInterval(classTimerId);
+              classTimerId = null;
+              sfx.bell();
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('class-timer-reset').addEventListener('click', () => {
+        sfx.click();
+        if (classTimerId) { clearInterval(classTimerId); classTimerId = null; }
+        classSeconds = classPresetSeconds;
+        renderClassTimer();
+      });
+
+      document.getElementById('class-key-toggle').addEventListener('click', (e) => {
+        sfx.click();
+        showTeacherKey = !showTeacherKey;
+        e.currentTarget.textContent = showTeacherKey ? '🙈 Скрыть ключ для учителя' : '🔑 Показать ключ для учителя';
+        renderClassCards();
+      });
+
+      document.getElementById('class-random-card').addEventListener('click', () => {
+        sfx.pickup();
+        const pick = COUNCIL_FIGURES[Math.floor(Math.random() * COUNCIL_FIGURES.length)];
+        activeClassCardId = pick.id;
+        renderClassCards();
+      });
+
+      // ============================================================
+      // 6. MISSION 3: HERITAGE OF SCHOLARS & MASTERS (10 CARDS)
+      // ============================================================
+      const M3_CATEGORIES = [
+        { key: 'science', icon: '📐', label: 'Наука и математика', sub: 'цифры, алгебра, Земля' },
+        { key: 'medphil', icon: '🩺', label: 'Медицина и философия', sub: 'врачебное дело, логика' },
+        { key: 'art', icon: '🎨', label: 'Книги и искусство', sub: 'письмо, узор, мечеть' },
+        { key: 'region', icon: '🏔️', label: 'Кыргызстан и Центральная Азия', sub: 'Талас (751), Самарканд, Баласагун' }
+      ];
+
+      const M3_DATA = [
+        {
+          title: 'Алгебра',
+          text: 'Около 830 года Мухаммад аль-Хорезми написал книгу о решении уравнений — от её арабского названия «аль-джабр» пошло название целого раздела математики.',
+          cat: 'science',
+          explain: '«Алгебра» — одно из главных математических достижений арабско-мусульманской науки.'
+        },
+        {
+          title: 'Алгоритм',
+          text: 'Чёткий порядок действий для решения задачи. Это слово произошло от латинского произношения имени математика аль-Хорезми и сегодня используется в каждом смартфоне.',
+          cat: 'science',
+          explain: 'Слово «алгоритм» пришло из математики аль-Хорезми и стало основой современных компьютеров.'
+        },
+        {
+          title: 'Индийские («арабские») цифры',
+          text: 'Удобная запись чисел с цифрами 1, 2, 3… и нулём, переведённая с индийских трактатов и распространённая аль-Хорезми — европейцы узнали их от арабов.',
+          cat: 'science',
+          explain: 'Цифры пришли из Индии, а благодаря арабским математикам ими пользуется весь мир.'
+        },
+        {
+          title: 'Вычисление размера Земли',
+          text: 'Учёный из Хорезма аль-Бируни с помощью наблюдений и точных расчётов вычислил окружность и радиус нашей планеты с поразительной точностью.',
+          cat: 'science',
+          explain: 'Расчёты аль-Бируни — выдающееся открытие средневековой науки, географии и астрономии.'
+        },
+        {
+          title: '«Канон врачебной науки»',
+          text: 'Труд Ибн Сины (ок. 1025 г.), который на протяжении нескольких столетий оставался главным учебником для врачей Европы и Азии.',
+          cat: 'medphil',
+          explain: '«Канон врачебной науки» Ибн Сины — вершина средневековой медицины.'
+        },
+        {
+          title: '«Второй учитель» — аль-Фараби',
+          text: 'Учёный из города Фараб на Сырдарье прославился трудами по философии, логике и теории музыки; его ставили сразу после Аристотеля.',
+          cat: 'medphil',
+          explain: 'Аль-Фараби соединил античную и восточную философию и по праву получил звание «Второго учителя».'
+        },
+        {
+          title: 'Каллиграфия и арабеска',
+          text: 'Искусство красивого письма, которым переписывали Коран и книги, и сложный узор из растений и геометрических фигур на страницах и стенах.',
+          cat: 'art',
+          explain: 'Поскольку в мечетях не изображали людей, именно каллиграфия и арабеска стали вершиной книжного и декоративного искусства.'
+        },
+        {
+          title: 'Мечеть и минарет',
+          text: 'Мусульманский храм с величественным куполом, украшенный изразцами и надписями, и высокая башня рядом, с которой призывают на молитву.',
+          cat: 'art',
+          explain: 'Мечеть и минарет — главные архитектурные символы и шедевры искусства мусульманского мира.'
+        },
+        {
+          title: 'Бумага после Таласской битвы (751 г.)',
+          text: 'После сражения в долине Таласа на землях нашего края мастера в Самарканде наладили производство дешёвой бумаги по китайскому способу.',
+          cat: 'region',
+          explain: 'Таласская битва 751 года напрямую связывает историю Кыргызстана и Центральной Азии с книжной революцией в Халифате!'
+        },
+        {
+          title: 'Поэма «Кутадгу билиг» в Баласагуне',
+          text: 'В 1069 году в городе Баласагун на территории нынешнего Кыргызстана Юсуф Баласагуни написал знаменитую поэму «Знание, дающее счастье».',
+          cat: 'region',
+          explain: '«Кутадгу билиг» (1069 г.) — выдающийся памятник средневековой мусульманской культуры на земле Кыргызстана.'
+        }
+      ];
+
+      let m3Deck = [];
+      let m3Idx = 0;
+      let m3Score = 0;
+      let m3Streak = 0;
+      let m3MaxStreak = 0;
+      let m3Answered = false;
+      let m3LastOk = false;
+
+      function resetM3() {
+        m3Deck = shuffle(M3_DATA);
+        m3Idx = 0;
+        m3Score = 0;
+        m3Streak = 0;
+        m3MaxStreak = 0;
+        m3Answered = false;
+        m3LastOk = false;
+        renderM3();
+      }
+
+      function renderM3() {
+        document.getElementById('m3-index').textContent = Math.min(m3Idx + 1, m3Deck.length);
+        document.getElementById('m3-score').textContent = m3Score;
+        document.getElementById('m3-streak').textContent = m3Streak;
+
+        const stage = document.getElementById('m3-stage');
+        if (m3Idx >= m3Deck.length) {
+          const earned = m3Score >= 9 ? 3 : m3Score >= 7 ? 2 : m3Score >= 4 ? 1 : 0;
+          if (earned > progress.m3) {
+            progress.m3 = earned;
+            saveProgress();
+          }
+          stage.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">📚</div>
+              <h3 class="text-base sm:text-lg font-bold">Сортировка завершена!</h3>
+              <div class="text-2xl text-[var(--warning)] tracking-widest">${starsString(earned)}</div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Верно: <strong>${m3Score} из ${m3Deck.length}</strong> · Лучшая серия: <strong>${m3MaxStreak}🔥</strong>
+              </p>
+              <div class="flex flex-wrap justify-center gap-2 pt-1">
+                <button id="m3-again" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">
+                  ↺ Сыграть ещё раз
+                </button>
+                <button id="m3-to-m4" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+                  К Ленте времени →
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('m3-again').addEventListener('click', () => { sfx.click(); resetM3(); });
+          document.getElementById('m3-to-m4').addEventListener('click', () => switchTab('m4'));
+          return;
+        }
+
+        const item = m3Deck[m3Idx];
+        const correctCat = M3_CATEGORIES.find(c => c.key === item.cat);
+
+        stage.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Факт ${m3Idx + 1} из ${m3Deck.length}</div>
+              <h3 class="text-base sm:text-lg font-bold">${escapeHtml(item.title)}</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(item.text)}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${M3_CATEGORIES.map((cat, i) => {
+                let cls = 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]';
+                if (m3Answered) {
+                  if (cat.key === item.cat) cls = 'border-[var(--success)] bg-[var(--card)] ring-1 ring-[var(--success)]';
+                  else cls = 'border-[var(--border)] bg-[var(--card)] opacity-55';
+                }
+                return `
+                  <button data-cat="${cat.key}" type="button" ${m3Answered ? 'disabled' : ''} class="m3-btn text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${m3Answered ? '' : 'cursor-pointer'} ${cls}">
+                    <span class="text-xl shrink-0">${cat.icon}</span>
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-bold">${i + 1}. ${escapeHtml(cat.label)}</div>
+                      <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(cat.sub)}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${m3Answered ? `
+              <div class="p-3 rounded-xl border ${m3LastOk ? 'border-[var(--success)]' : 'border-[var(--error)]'} bg-[var(--card)] flex flex-wrap items-center justify-between gap-3 card-pop">
+                <div class="text-xs sm:text-sm space-y-0.5 max-w-xl">
+                  <div class="font-bold ${m3LastOk ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+                    ${m3LastOk ? '✅ Верно!' : '❌ Верная сфера: ' + escapeHtml(correctCat.label)}
+                  </div>
+                  <div class="text-[var(--muted-foreground)]">${escapeHtml(item.explain)}</div>
+                </div>
+                <button id="m3-next" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer shrink-0">
+                  ${m3Idx < m3Deck.length - 1 ? 'Дальше →' : 'Показать итог ★'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        stage.querySelectorAll('.m3-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleM3Pick(btn.dataset.cat));
+        });
+
+        const nextBtn = document.getElementById('m3-next');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            sfx.click();
+            m3Idx++;
+            m3Answered = false;
+            if (m3Idx >= m3Deck.length) sfx.win();
+            renderM3();
+          });
+        }
+      }
+
+      function handleM3Pick(catKey) {
+        if (m3Answered || m3Idx >= m3Deck.length) return;
+        const item = m3Deck[m3Idx];
+        m3Answered = true;
+        m3LastOk = catKey === item.cat;
+        if (m3LastOk) {
+          m3Score++;
+          m3Streak++;
+          if (m3Streak > m3MaxStreak) m3MaxStreak = m3Streak;
+          sfx.ok();
+        } else {
+          m3Streak = 0;
+          sfx.bad();
+        }
+        renderM3();
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (activeTab !== 'm3' || m3Idx >= m3Deck.length) return;
+        if (!m3Answered) {
+          const map = { Digit1: 'science', Digit2: 'medphil', Digit3: 'art', Digit4: 'region' };
+          if (map[e.code]) handleM3Pick(map[e.code]);
+        } else if (e.code === 'Enter' || e.code === 'Space') {
+          e.preventDefault();
+          const btn = document.getElementById('m3-next');
+          if (btn) btn.click();
+        }
+      });
+
+      // ============================================================
+      // 7. MISSION 4: TIMELINE (5 DATES) + BONUS "ODD ONE OUT"
+      // ============================================================
+      const TL_SLOTS = [
+        { id: 'd751', date: '751', text: 'Таласская битва; бумага в Самарканде' },
+        { id: 'd9c', date: 'IX век', text: 'Дом мудрости в Багдаде' },
+        { id: 'd830', date: 'ок. 830', text: 'Книга аль-Хорезми об алгебре' },
+        { id: 'd1025', date: 'ок. 1025', text: '«Канон врачебной науки» Ибн Сины' },
+        { id: 'd1069', date: '1069', text: '«Кутадгу билиг» Юсуфа Баласагуни' }
+      ];
+
+      let tlPlaced = {};
+      let tlBankOrder = [];
+      let tlSelectedId = null;
+      let tlChecked = false;
+      let tlLastCorrectCount = 0;
+      let oddBonusSolved = false;
+
+      function updateM4Stars() {
+        let base = tlLastCorrectCount === 5 ? 3 : tlLastCorrectCount === 4 ? 2 : tlLastCorrectCount === 3 ? 1 : 0;
+        if (oddBonusSolved && base > 0 && base < 3) base = Math.min(3, base + 1);
+        if (base > progress.m4) {
+          progress.m4 = base;
+          saveProgress();
+        }
+      }
+
+      function resetTimeline() {
+        tlPlaced = {};
+        tlBankOrder = shuffle(TL_SLOTS.map(s => s.id));
+        tlSelectedId = null;
+        tlChecked = false;
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.add('hidden');
+        renderTimeline();
+      }
+
+      function getSlotItemById(id) {
+        return TL_SLOTS.find(s => s.id === id);
+      }
+
+      function placeCardInSlot(cardId, slotId) {
+        if (!cardId) return;
+        // Remove card from any previous slot
+        for (const k of Object.keys(tlPlaced)) {
+          if (tlPlaced[k] === cardId) delete tlPlaced[k];
+        }
+        tlPlaced[slotId] = cardId;
+        tlSelectedId = null;
+        tlChecked = false;
+        document.getElementById('tl-feedback').classList.add('hidden');
+        sfx.click();
+        renderTimeline();
+      }
+
+      function renderTimeline() {
+        const usedIds = new Set(Object.values(tlPlaced));
+        const bankEl = document.getElementById('tl-bank');
+        const remaining = tlBankOrder.filter(id => !usedIds.has(id));
+
+        if (remaining.length === 0) {
+          bankEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)] py-1">Все карточки расставлены — нажми «Проверить»!</span>`;
+        } else {
+          bankEl.innerHTML = remaining.map(id => {
+            const item = getSlotItemById(id);
+            const isSel = tlSelectedId === id;
+            return `
+              <button type="button" draggable="true" data-card="${id}" class="tl-card px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium transition cursor-pointer ${isSel ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}">
+                ${escapeHtml(item.text)}
+              </button>
+            `;
+          }).join('');
+        }
+
+        const slotsEl = document.getElementById('tl-slots');
+        slotsEl.innerHTML = TL_SLOTS.map((slot, idx) => {
+          const placedId = tlPlaced[slot.id];
+          const placedItem = placedId ? getSlotItemById(placedId) : null;
+          let borderCls = 'border-[var(--border)]';
+          let badge = '';
+          if (tlChecked && placedItem) {
+            if (placedId === slot.id) {
+              borderCls = 'border-[var(--success)]';
+              badge = '<span class="text-xs font-bold text-[var(--success)] shrink-0">✓ Верно</span>';
+            } else {
+              borderCls = 'border-[var(--error)]';
+              badge = '<span class="text-xs font-bold text-[var(--error)] shrink-0">✗ Не туда</span>';
+            }
+          }
+          return `
+            <div data-slot="${slot.id}" class="tl-slot flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-xl border-2 bg-[var(--background)] transition cursor-pointer ${borderCls}">
+              <div class="flex items-center gap-2 sm:w-28 shrink-0">
+                <span class="w-6 h-6 rounded-full bg-[var(--secondary)] text-[var(--primary)] text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                <span class="font-bold text-sm tabular-nums">${escapeHtml(slot.date)}</span>
+              </div>
+              <div class="flex-1 min-w-0 flex items-center justify-between gap-2">
+                ${placedItem
+                  ? `<span class="text-xs sm:text-sm font-medium">${escapeHtml(placedItem.text)}</span>`
+                  : `<span class="text-xs text-[var(--muted-foreground)] italic">${tlSelectedId ? 'Нажми сюда, чтобы поставить выбранное событие' : 'Перетащи или выбери событие для этой даты'}</span>`
+                }
+                ${badge}
+              </div>
+              ${placedItem ? `<button type="button" data-remove="${slot.id}" class="tl-remove text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] text-[var(--muted-foreground)] cursor-pointer self-end sm:self-center shrink-0" title="Убрать обратно">✕</button>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        // Wire bank cards
+        bankEl.querySelectorAll('.tl-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfx.click();
+            const id = btn.dataset.card;
+            tlSelectedId = tlSelectedId === id ? null : id;
+            renderTimeline();
+          });
+          btn.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', btn.dataset.card);
+            tlSelectedId = btn.dataset.card;
+          });
+        });
+
+        // Wire slots
+        slotsEl.querySelectorAll('.tl-slot').forEach(slotEl => {
+          const slotId = slotEl.dataset.slot;
+          slotEl.addEventListener('click', (e) => {
+            if (e.target.closest('.tl-remove')) return;
+            if (tlSelectedId) {
+              placeCardInSlot(tlSelectedId, slotId);
+            } else if (tlPlaced[slotId]) {
+              // Return to bank on click if nothing selected
+              delete tlPlaced[slotId];
+              tlChecked = false;
+              sfx.click();
+              renderTimeline();
+            }
+          });
+          slotEl.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slotEl.classList.add('drag-over');
+          });
+          slotEl.addEventListener('dragleave', () => {
+            slotEl.classList.remove('drag-over');
+          });
+          slotEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slotEl.classList.remove('drag-over');
+            const cardId = e.dataTransfer.getData('text/plain') || tlSelectedId;
+            placeCardInSlot(cardId, slotId);
+          });
+        });
+
+        slotsEl.querySelectorAll('.tl-remove').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            delete tlPlaced[btn.dataset.remove];
+            tlChecked = false;
+            sfx.click();
+            renderTimeline();
+          });
+        });
+      }
+
+      document.getElementById('tl-check-btn').addEventListener('click', () => {
+        tlChecked = true;
+        let correct = 0;
+        for (const slot of TL_SLOTS) {
+          if (tlPlaced[slot.id] === slot.id) correct++;
+        }
+        tlLastCorrectCount = correct;
+        updateM4Stars();
+        renderTimeline();
+
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.remove('hidden');
+        if (correct === TL_SLOTS.length) {
+          sfx.win();
+          fb.className = 'p-3 rounded-xl border border-[var(--success)] bg-[var(--background)] text-xs sm:text-sm';
+          fb.innerHTML = `<strong class="text-[var(--success)]">🏆 Безупречно! 5 из 5!</strong> Ты отлично знаешь хронологию арабско-мусульманской культуры от 751 до 1069 года!`;
+        } else {
+          sfx.bad();
+          fb.className = 'p-3 rounded-xl border border-[var(--warning)] bg-[var(--background)] text-xs sm:text-sm';
+          fb.innerHTML = `<strong>Верно расставлено: ${correct} из 5.</strong> Нажми на неверные карточки, чтобы вернуть их в банк и попробовать снова.`;
+        }
+      });
+
+      document.getElementById('tl-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetTimeline();
+      });
+
+      // Bonus: Odd One Out (аль-Хорезми, Ибн Сина, аль-Фараби, Карл Великий)
+      const ODD_NAMES = [
+        { id: 'khwarizmi', name: 'Аль-Хорезми', hint: 'Математик из Хорезма (IX в.)', odd: false },
+        { id: 'ibnsina', name: 'Ибн Сина', hint: 'Врач и учёный, родился близ Бухары', odd: false },
+        { id: 'farabi', name: 'Аль-Фараби', hint: 'Философ из Фараба на Сырдарье', odd: false },
+        { id: 'charlemagne', name: 'Карл Великий', hint: 'Король франков и император (Западная Европа)', odd: true }
+      ];
+
+      const ODD_REASONS = [
+        { text: 'Карл Великий — правитель Франкского государства в Западной Европе, а остальные трое — выдающиеся учёные арабско-мусульманского мира из Центральной Азии.', ok: true },
+        { text: 'Карл Великий был архитектором мечетей в Багдаде, а остальные писали только стихи.', ok: false },
+        { text: 'Карл Великий жил в XXI веке, а остальные трое — в Древней Греции.', ok: false }
+      ];
+
+      let oddState = { pickedOdd: false, wrongName: null, reasonSolved: false, reasonsShuffled: [] };
+
+      function resetOddOneOut() {
+        oddState = { pickedOdd: false, wrongName: null, reasonSolved: false, reasonsShuffled: shuffle(ODD_REASONS) };
+        renderOddOneOut();
+      }
+
+      function renderOddOneOut() {
+        const stage = document.getElementById('odd-stage');
+        stage.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${ODD_NAMES.map(item => {
+              let cls = 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]';
+              if (oddState.pickedOdd && item.odd) cls = 'border-[var(--success)] bg-[var(--background)] ring-1 ring-[var(--success)]';
+              else if (oddState.wrongName === item.id) cls = 'border-[var(--error)] bg-[var(--background)] shake';
+              return `
+                <button data-odd-id="${item.id}" type="button" ${oddState.pickedOdd ? 'disabled' : ''} class="odd-name-btn p-3 rounded-xl border text-left transition ${oddState.pickedOdd ? '' : 'cursor-pointer'} ${cls}">
+                  <div class="font-bold text-xs sm:text-sm">${escapeHtml(item.name)}</div>
+                  ${oddState.pickedOdd ? `<div class="text-[11px] text-[var(--muted-foreground)] mt-1">${escapeHtml(item.hint)}</div>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${oddState.wrongName && !oddState.pickedOdd ? `
+            <div class="text-xs text-[var(--error)]">Этот учёный относится к арабско-мусульманской культуре Центральной Азии. Попробуй найти правителя из другого региона!</div>
+          ` : ''}
+
+          ${oddState.pickedOdd ? `
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2 card-pop">
+              <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">Верно, лишний — Карл Великий! А почему именно он?</div>
+              <div class="space-y-1.5">
+                ${oddState.reasonsShuffled.map((r, i) => {
+                  let cls = 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]';
+                  if (oddState.reasonSolved && r.ok) cls = 'border-[var(--success)] bg-[var(--card)] font-semibold';
+                  return `
+                    <button data-r-idx="${i}" type="button" ${oddState.reasonSolved ? 'disabled' : ''} class="odd-reason-btn w-full text-left p-2.5 rounded-lg border text-xs sm:text-sm transition ${oddState.reasonSolved ? '' : 'cursor-pointer'} ${cls}">
+                      ${oddState.reasonSolved && r.ok ? '✅ ' : ''}${escapeHtml(r.text)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${oddState.reasonSolved ? `
+                <div class="text-xs font-semibold text-[var(--success)] pt-1">
+                  🌟 Бонус выполнен! Все трое остальных учёных прославили Центральную Азию и арабско-мусульманскую науку.
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        `;
+
+        stage.querySelectorAll('.odd-name-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = ODD_NAMES.find(x => x.id === btn.dataset.oddId);
+            if (item.odd) {
+              oddState.pickedOdd = true;
+              oddState.wrongName = null;
+              sfx.ok();
+            } else {
+              oddState.wrongName = item.id;
+              sfx.bad();
+            }
+            renderOddOneOut();
+          });
+        });
+
+        stage.querySelectorAll('.odd-reason-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = oddState.reasonsShuffled[Number(btn.dataset.rIdx)];
+            if (r.ok) {
+              oddState.reasonSolved = true;
+              oddBonusSolved = true;
+              updateM4Stars();
+              sfx.win();
+              renderOddOneOut();
+            } else {
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => { btn.style.borderColor = ''; btn.classList.remove('shake'); }, 350);
+            }
+          });
+        });
+      }
+
+      document.getElementById('odd-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetOddOneOut();
+      });
+
+      // ============================================================
+      // 8. MISSION 5: BLITZ (TRUE/FALSE 8 + TERMS 6)
+      // ============================================================
+      const TF_DATA = [
+        {
+          q: 'Дом мудрости находился в Багдаде.',
+          ans: true,
+          explain: 'Верю! В IX веке столица халифата Багдад стала центром науки, где халиф аль-Мамун собрал учёных в Доме мудрости.'
+        },
+        {
+          q: 'Бумагу в Самарканде начали делать после Таласской битвы.',
+          ans: true,
+          explain: 'Верю! После Таласской битвы 751 года в Самарканде переняли китайский способ изготовления бумаги.'
+        },
+        {
+          q: 'Ибн Сина был архитектором.',
+          ans: false,
+          explain: 'Не верю! Ибн Сина был великим врачом и учёным, автором знаменитого «Канона врачебной науки».'
+        },
+        {
+          q: 'Слово «алгебра» связано с книгой аль-Хорезми.',
+          ans: true,
+          explain: 'Верю! Около 830 года аль-Хорезми написал книгу о решении уравнений, от названия которой пошло слово «алгебра».'
+        },
+        {
+          q: '«Арабские» цифры придумали в Европе.',
+          ans: false,
+          explain: 'Не верю! Эти цифры пришли из Индии, а в Европу попали через арабских учёных, поэтому их стали называть «арабскими».'
+        },
+        {
+          q: 'Аль-Фараби называли «Вторым учителем».',
+          ans: true,
+          explain: 'Верю! Философа аль-Фараби из города Фараб на Сырдарье называли «Вторым учителем» — после Аристотеля.'
+        },
+        {
+          q: 'Минарет — это вид бумаги.',
+          ans: false,
+          explain: 'Не верю! Минарет — это высокая башня при мечети, с которой верующих призывают на молитву.'
+        },
+        {
+          q: '«Кутадгу билиг» написан в Баласагуне.',
+          ans: true,
+          explain: 'Верю! В 1069 году в Баласагуне (на территории нынешнего Кыргызстана) Юсуф Баласагуни написал поэму «Кутадгу билиг».'
+        }
+      ];
+
+      const TERMS_DATA = [
+        { term: 'Мечеть', def: 'Мусульманский храм' },
+        { term: 'Минарет', def: 'Башня при мечети, с которой призывают на молитву' },
+        { term: 'Каллиграфия', def: 'Искусство красивого письма' },
+        { term: 'Арабеска', def: 'Сложный узор из растений и геометрических фигур' },
+        { term: 'Алгебра', def: 'Раздел математики; слово из книги аль-Хорезми' },
+        { term: 'Алгоритм', def: 'Порядок действий; слово от имени аль-Хорезми' }
+      ];
+
+      let blitzSub = 'tf';
+
+      function switchBlitzSub(sub) {
+        blitzSub = sub;
+        const tfBtn = document.getElementById('sub-tf-btn');
+        const termsBtn = document.getElementById('sub-terms-btn');
+        const tfPanel = document.getElementById('blitz-tf-panel');
+        const termsPanel = document.getElementById('blitz-terms-panel');
+
+        const isTF = sub === 'tf';
+        tfPanel.classList.toggle('hidden', !isTF);
+        termsPanel.classList.toggle('hidden', isTF);
+
+        tfBtn.classList.toggle('bg-[var(--primary)]', isTF);
+        tfBtn.classList.toggle('text-[var(--primary-foreground)]', isTF);
+        termsBtn.classList.toggle('bg-[var(--primary)]', !isTF);
+        termsBtn.classList.toggle('text-[var(--primary-foreground)]', !isTF);
+      }
+
+      document.getElementById('sub-tf-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('tf'); });
+      document.getElementById('sub-terms-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+
+      // True / False State
+      let tfIdx = 0;
+      let tfScore = 0;
+      let tfAnswered = false;
+      let tfLastOk = false;
+
+      function resetBlitzTF() {
+        tfIdx = 0;
+        tfScore = 0;
+        tfAnswered = false;
+        tfLastOk = false;
+        renderBlitzTF();
+      }
+
+      function renderBlitzTF() {
+        const panel = document.getElementById('blitz-tf-panel');
+        if (tfIdx >= TF_DATA.length) {
+          const earned = tfScore >= 7 ? 2 : tfScore >= 4 ? 1 : 0;
+          if (earned > progress.blitzTF) {
+            progress.blitzTF = earned;
+            saveProgress();
+          }
+          panel.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">⚡</div>
+              <h3 class="text-base sm:text-lg font-bold">Блиц «Верю — не верю» завершён!</h3>
+              <div class="text-xl text-[var(--warning)] font-bold">
+                ${'★'.repeat(earned)}${'☆'.repeat(2 - earned)} (${earned} из 2 звёзд за блиц)
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Верных ответов: <strong>${tfScore} из ${TF_DATA.length}</strong>.
+              </p>
+              <div class="flex flex-wrap justify-center gap-2 pt-1">
+                <button id="tf-again" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">
+                  ↺ Пройти ещё раз
+                </button>
+                <button id="tf-to-terms" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+                  Перейти к словарю (6 понятий) →
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('tf-again').addEventListener('click', () => { sfx.click(); resetBlitzTF(); });
+          document.getElementById('tf-to-terms').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+          return;
+        }
+
+        const item = TF_DATA[tfIdx];
+        panel.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+            <div class="flex items-center justify-between text-xs font-semibold tabular-nums">
+              <span class="text-[var(--primary)]">Утверждение ${tfIdx + 1} из ${TF_DATA.length}</span>
+              <span class="text-[var(--success)]">Верно: ${tfScore}</span>
+            </div>
+
+            <div class="text-base sm:text-lg font-bold leading-snug py-2">
+              «${escapeHtml(item.q)}»
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button data-val="true" type="button" ${tfAnswered ? 'disabled' : ''} class="tf-btn py-3 px-4 rounded-xl border text-sm font-bold transition ${tfAnswered ? (item.ans ? 'border-[var(--success)] bg-[var(--card)] text-[var(--success)]' : 'border-[var(--border)] bg-[var(--card)] opacity-50') : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)] cursor-pointer'}">
+                👍 Верю
+              </button>
+              <button data-val="false" type="button" ${tfAnswered ? 'disabled' : ''} class="tf-btn py-3 px-4 rounded-xl border text-sm font-bold transition ${tfAnswered ? (!item.ans ? 'border-[var(--success)] bg-[var(--card)] text-[var(--success)]' : 'border-[var(--border)] bg-[var(--card)] opacity-50') : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] cursor-pointer'}">
+                👎 Не верю
+              </button>
+            </div>
+
+            ${tfAnswered ? `
+              <div class="p-3 rounded-xl border ${tfLastOk ? 'border-[var(--success)]' : 'border-[var(--error)]'} bg-[var(--card)] flex flex-wrap items-center justify-between gap-3 card-pop">
+                <div class="text-xs sm:text-sm space-y-0.5 max-w-xl">
+                  <div class="font-bold ${tfLastOk ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+                    ${tfLastOk ? '✅ Правильно!' : '❌ Ошибка!'}
+                  </div>
+                  <div class="text-[var(--muted-foreground)]">${escapeHtml(item.explain)}</div>
+                </div>
+                <button id="tf-next" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer shrink-0">
+                  ${tfIdx < TF_DATA.length - 1 ? 'Дальше →' : 'Итог блица ★'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        panel.querySelectorAll('.tf-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (tfAnswered) return;
+            const val = btn.dataset.val === 'true';
+            tfAnswered = true;
+            tfLastOk = val === item.ans;
+            if (tfLastOk) { tfScore++; sfx.ok(); } else { sfx.bad(); }
+            renderBlitzTF();
+          });
+        });
+
+        const nextBtn = document.getElementById('tf-next');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            sfx.click();
+            tfIdx++;
+            tfAnswered = false;
+            if (tfIdx >= TF_DATA.length) sfx.win();
+            renderBlitzTF();
+          });
+        }
+      }
+
+      // Terms Matching (6 concepts -> 1 star)
+      let shuffledDefs = [];
+      let selectedTerm = null;
+      let matchedTerms = new Set();
+      let termsMistakes = 0;
+
+      function resetBlitzTerms() {
+        shuffledDefs = shuffle(TERMS_DATA);
+        selectedTerm = null;
+        matchedTerms = new Set();
+        termsMistakes = 0;
+        renderBlitzTerms();
+      }
+
+      function renderBlitzTerms() {
+        const panel = document.getElementById('blitz-terms-panel');
+        const allDone = matchedTerms.size === TERMS_DATA.length;
+        if (allDone && progress.blitzTerms < 1) {
+          progress.blitzTerms = 1;
+          saveProgress();
+        }
+
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">Нажми на понятие слева, а затем на его объяснение справа.</span>
+            <div class="flex items-center gap-2 tabular-nums">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold">
+                Совпадений: <span class="text-[var(--success)]">${matchedTerms.size}</span> / ${TERMS_DATA.length}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold">
+                Ошибок: <span class="text-[var(--error)]">${termsMistakes}</span>
+              </span>
+              <button id="terms-reset" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">↺</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Понятия</div>
+              ${TERMS_DATA.map(item => {
+                const done = matchedTerms.has(item.term);
+                const sel = selectedTerm === item.term;
+                const cls = done
+                  ? 'border-[var(--success)] bg-[var(--background)] text-[var(--success)] opacity-75'
+                  : sel
+                    ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold shadow-sm'
+                    : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]';
+                return `
+                  <button data-term="${escapeHtml(item.term)}" type="button" ${done ? 'disabled' : ''} class="term-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition ${done ? '' : 'cursor-pointer'} ${cls}">
+                    ${done ? '✓ ' : ''}${escapeHtml(item.term)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Определения</div>
+              ${shuffledDefs.map(item => {
+                const done = matchedTerms.has(item.term);
+                const cls = done
+                  ? 'border-[var(--success)] bg-[var(--background)] text-[var(--success)] opacity-75'
+                  : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]';
+                return `
+                  <button data-def-term="${escapeHtml(item.term)}" type="button" ${done ? 'disabled' : ''} class="def-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${done ? '' : 'cursor-pointer'} ${cls}">
+                    ${done ? '✓ ' : ''}${escapeHtml(item.def)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${allDone ? `
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--success)] text-center space-y-2 card-pop">
+              <div class="text-lg font-bold text-[var(--success)]">★ Отлично! Все 6 понятий собраны!</div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Звезда за словарь получена (ошибок: ${termsMistakes}). Все 6 терминов теперь легко вспомнить на уроке!
+              </p>
+            </div>
+          ` : ''}
+        `;
+
+        panel.querySelectorAll('.term-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTerm = btn.dataset.term;
+            sfx.click();
+            renderBlitzTerms();
+          });
+        });
+
+        panel.querySelectorAll('.def-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!selectedTerm) {
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+              return;
+            }
+            if (btn.dataset.defTerm === selectedTerm) {
+              matchedTerms.add(selectedTerm);
+              selectedTerm = null;
+              if (matchedTerms.size === TERMS_DATA.length) sfx.win();
+              else sfx.ok();
+              renderBlitzTerms();
+            } else {
+              termsMistakes++;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => {
+                btn.style.borderColor = '';
+                btn.classList.remove('shake');
+              }, 400);
+            }
+          });
+        });
+
+        const resetBtn = document.getElementById('terms-reset');
+        if (resetBtn) resetBtn.addEventListener('click', () => { sfx.click(); resetBlitzTerms(); });
+      }
+
+      // ============================================================
+      // 9. INIT & STANDALONE THEME TOGGLE
+      // ============================================================
+      loadProgress();
+      renderProgressUI();
+      switchTab('hub');
+      cvInitScreen();
+      resetM2();
+      renderClassTimer();
+      renderClassCards();
+      resetM3();
+      resetTimeline();
+      resetOddOneOut();
+      switchBlitzSub('tf');
+      resetBlitzTF();
+      resetBlitzTerms();
+
+      (function () {
+        const root = document.documentElement;
+        const stored = (() => { try { return localStorage.getItem('hist_theme'); } catch (e) { return null; } })();
+        if (stored === 'dark' || stored === 'light') {
+          root.classList.add(stored);
+        } else if (window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('light');
+        } else {
+          root.classList.add('dark');
+        }
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const isDark = root.classList.contains('dark');
+            root.classList.toggle('dark', !isDark);
+            root.classList.toggle('light', isDark);
+            try { localStorage.setItem('hist_theme', isDark ? 'light' : 'dark'); } catch (e) {}
+            window.dispatchEvent(new Event('themechange'));
+          });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

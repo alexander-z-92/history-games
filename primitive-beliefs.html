@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тайны духов и скал — Первобытные религиозные верования (5Б)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f6fa;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e6ef;
+      --border: #d5dbe7;
+      --foreground: #171a22;
+      --muted-foreground: #5c6475;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2fb;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --background: #111319;
+        --content: #181b23;
+        --card: #1b1f29;
+        --card-border: #2a3040;
+        --border: #2f3647;
+        --foreground: #f1f4f9;
+        --muted-foreground: #9ca5b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #232837;
+        --secondary-foreground: #e5eaf3;
+        --accent: #1e3a5f;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    :root.dark {
+      --background: #111319;
+      --content: #181b23;
+      --card: #1b1f29;
+      --card-border: #2a3040;
+      --border: #2f3647;
+      --foreground: #f1f4f9;
+      --muted-foreground: #9ca5b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #232837;
+      --secondary-foreground: #e5eaf3;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+
+    * { box-sizing: border-box; }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .card-pop { animation: cardPop 0.22s ease-out; }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .shake { animation: shakeAnim 0.32s ease-in-out; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card)) !important;
+    }
+    canvas { touch-action: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-4">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <!-- Sun-headed Petroglyph Symbol (Saimaa-Tash) SVG -->
+          <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="12" r="4.2"/>
+            <path d="M18 4.5v2M12.5 6.5l1.4 1.4M23.5 6.5l-1.4 1.4M10 12h2M24 12h2"/>
+            <path d="M18 16.5v9.5"/>
+            <path d="M11 20l7-2.5 7 2.5"/>
+            <path d="M13 31.5l5-5.5 5 5.5"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Тайны духов и скал</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">5Б · Первобытные религиозные верования</span>
+          </div>
+          <p id="rank-label" class="text-xs text-[var(--muted-foreground)] truncate">Звание: Юный следопыт племени</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold tabular-nums" title="Собранные звёзды">
+          <span class="text-[var(--warning)]" aria-hidden="true">★</span>
+          <span id="total-stars">0</span>
+          <span class="text-[var(--muted-foreground)]">/ 15</span>
+        </div>
+        <a href="./index.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition no-underline text-[var(--foreground)]">← Игры</a>
+        <button id="theme-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer" title="Переключить светлую/тёмную тему">🌓</button>
+        <button id="sound-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5" title="Включить или выключить звук">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hidden sm:inline" id="sound-text">Звук</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1" aria-label="Разделы игры">
+      <button data-tab="hub" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🏔️</span><span>Главная</span>
+      </button>
+      <button data-tab="m1" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🧭</span><span>Экспедиция к Саймалуу-Ташу</span>
+      </button>
+      <button data-tab="m2" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🔥</span><span>Совет старейшин</span>
+      </button>
+      <button data-tab="m3" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🌿</span><span>Четыре корня веры</span>
+      </button>
+      <button data-tab="m4" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>📜</span><span>Лента времени</span>
+      </button>
+      <button data-tab="blitz" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>⚡</span><span>Блиц и словарь</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB: HUB ==================== -->
+    <section id="tab-hub" class="tab-panel space-y-4 card-pop">
+      <!-- Problem Question Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Главный вопрос урока</div>
+            <h2 class="text-base sm:text-xl font-bold leading-snug">
+              Почему древние люди верили в духов природы и как эти верования помогали им жить?
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Отправься в путешествие от пещеры Ласко до высокогорных скал Саймалуу-Таша, собери 15 звёзд и узнай, во что верили люди древности!
+            </p>
+          </div>
+          <button id="toggle-answer-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+            💡 Подсказка к ответу
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">Общий прогресс экспедиции</span>
+            <span id="hub-progress-text" class="font-semibold tabular-nums">0% · 0 из 5 испытаний</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div id="hub-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Synthesis Answer -->
+        <div id="problem-answer-box" class="hidden pt-3 border-t border-[var(--card-border)] space-y-2">
+          <div class="text-xs font-semibold text-[var(--success)]">Ответ на главный вопрос (проверь себя!):</div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">1. Объяснение неизвестного:</strong> древние люди не знали законов природы — почему гремит гром, откуда приходят болезни и смерть. Вера в духов помогала объяснить пугающий мир.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">2. Уверенность и защита:</strong> магические обряды перед охотой и амулеты-обереги прогоняли страх и придавали людям смелость.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">3. Единство рода:</strong> общий зверь-тотем, почитание предков и общие обряды сплачивали родовую общину — вместе было легче выжить.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">4. Уважение к природе и памяти:</strong> люди берегли священные места и передавали традиции детям — как память о предках и вера в Умай-эне.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5 Mission Cards + Notes Card -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Mission 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🧭</span>
+              <span id="stars-m1" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">1. Экспедиция к Саймалуу-Ташу</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Пройди 4 древних края — от Священного леса и пещеры Ласко через Курган предков до перевала Саймалуу-Таш, собирай артефакты и обходи опасности!
+            </p>
+          </div>
+          <button data-goto="m1" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+            Отправиться в путь!
+          </button>
+        </div>
+
+        <!-- Mission 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🔥</span>
+              <span id="stars-m2" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">2. Совет старейшин рода</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Разбери 6 загадочных событий: объясни их сначала как старейшина древнего рода, а затем с точки зрения науки. Внутри — таймер и карточки для работы в парах!
+            </p>
+          </div>
+          <button data-goto="m2" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Открыть совет
+          </button>
+        </div>
+
+        <!-- Mission 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🌿</span>
+              <span id="stars-m3" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">3. Четыре корня веры</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Распредели 10 историй из жизни первобытных людей по 4 видам верований: анимизм, тотемизм, магия и амулеты, культ предков.
+            </p>
+          </div>
+          <button data-goto="m3" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Разобрать верования
+          </button>
+        </div>
+
+        <!-- Mission 4 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📜</span>
+              <span id="stars-m4" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">4. Лента времени</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Расставь 4 главные даты урока от первых погребений до Саймалуу-Таша и реши бонусную загадку «Найди лишнее»!
+            </p>
+          </div>
+          <button data-goto="m4" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Собрать даты
+          </button>
+        </div>
+
+        <!-- Mission 5 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">⚡</span>
+              <span id="stars-blitz" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">5. Блиц и словарь</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Игра «Верю — не верю» (8 утверждений урока) + сопоставление всех 7 ключевых понятий в тетрадь.
+            </p>
+          </div>
+          <button data-goto="blitz" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Пройти блиц
+          </button>
+        </div>
+
+        <!-- Study Notes Card -->
+        <div class="bg-[var(--card)] border border-dashed border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📖</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Памятка</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">Краткий конспект урока</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Все 4 даты, 7 понятий, пещера Ласко и сокровища Кыргызстана: Саймалуу-Таш, Чолпон-Ата и Умай-эне.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="open-notes-btn" type="button" class="flex-1 py-2 px-3 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition cursor-pointer">
+              Открыть памятку
+            </button>
+            <button id="reset-progress-btn" type="button" class="py-2 px-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--error)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] transition cursor-pointer" title="Сбросить весь прогресс">
+              ↺
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Study Notes -->
+      <div id="study-notes-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 card-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">📖 Краткий конспект урока: Первобытные религиозные верования</h3>
+          <button id="close-notes-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Скрыть</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Лента времени (4 главные даты)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">около 100 тыс. лет назад</strong> — первые погребения умерших (клали орудия, украшения, посыпали красной охрой — цветом крови и жизни)</li>
+              <li><strong class="text-[var(--foreground)]">около 40 тыс. лет назад</strong> — первые рисунки на стенах пещер</li>
+              <li><strong class="text-[var(--foreground)]">около 17 тыс. лет назад</strong> — рисунки быков, оленей и лошадей в пещере Ласко (Франция)</li>
+              <li><strong class="text-[var(--foreground)]">II–I тыс. до н. э.</strong> — большинство петроглифов урочища Саймалуу-Таш</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые понятия (7 терминов)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Религия</strong> — вера в сверхъестественные силы — богов, духов.</li>
+              <li><strong class="text-[var(--foreground)]">Анимизм</strong> — вера в то, что у всего вокруг есть душа (от лат. <em>анима</em> — душа).</li>
+              <li><strong class="text-[var(--foreground)]">Тотем</strong> — животное или растение, которое род считал своим предком.</li>
+              <li><strong class="text-[var(--foreground)]">Магия</strong> — попытка повлиять на мир особыми действиями и словами.</li>
+              <li><strong class="text-[var(--foreground)]">Амулет</strong> — предмет-оберег от злых сил (зуб зверя, раковина, камень с дыркой).</li>
+              <li><strong class="text-[var(--foreground)]">Культ предков</strong> — почитание умерших родственников.</li>
+              <li><strong class="text-[var(--foreground)]">Петроглиф</strong> — рисунок, выбитый на камне.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-[var(--muted-foreground)]">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <strong class="text-[var(--foreground)]">🎨 Пещера Ласко и шаманы:</strong>
+            <p>Во Франции в пещере Ласко (ок. 17 тыс. лет назад) древние художники изображали быков, оленей и лошадей. Посредниками между людьми и миром духов считали <strong>шаманов</strong>.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <strong class="text-[var(--foreground)]">🏔️ Древние памятники и традиции Кыргызстана:</strong>
+            <p><strong>Саймалуу-Таш</strong> («узорчатые камни», горы Джалал-Абадской области, высота ~3000 м) — свыше 10 тысяч петроглифов: горные козлы, охотники, солнцеголовые люди. Петроглифы под открытым небом есть и в <strong>Чолпон-Ате</strong> на Иссык-Куле. До нас дошли почитание священных мест и вера в <strong>Умай-эне</strong> — покровительницу детей и домашнего очага.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: M1 (CANVAS EXPEDITION) ==================== -->
+    <section id="tab-m1" class="tab-panel hidden space-y-3 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <!-- Top HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">🧭 Экспедиция к Саймалуу-Ташу</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Нажимай/веди пальцем по карте (или клавиши WASD / стрелки), собери 3 древних артефакта и дойди до святилища!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Этап: <span id="m1-stage" class="text-[var(--primary)]">1</span> / 4
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Находки: <span id="m1-relics" class="text-[var(--warning)]">0</span> / 3
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Оберег: <span id="m1-hearts" class="text-[var(--error)]">♥♥♥</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="m1-canvas" class="block w-full h-[340px] sm:h-[420px] cursor-pointer"></canvas>
+
+          <!-- Overlay -->
+          <div id="m1-overlay" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-[2px]">
+            <div id="m1-overlay-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 max-w-md w-full space-y-3 shadow-xl max-h-full overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <button id="m1-restart-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">
+              ↺ Начать путь заново
+            </button>
+            <span id="m1-route-name" class="font-semibold text-[var(--primary)]">Этап 1: Священный лес духов</span>
+          </div>
+          <span class="text-[var(--muted-foreground)]">Управление: клик/палец по карте или стрелки</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: M2 (COUNCIL OF ELDERS) ==================== -->
+    <section id="tab-m2" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Практикум по 6 карточкам урока</div>
+            <h2 class="text-base sm:text-lg font-bold">🔥 Совет старейшин рода</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Представь, что ты — старейшина древнего рода! Для каждого из <strong>6 загадочных событий</strong> выбери сначала древнее объяснение и обряд, а затем — современное научное объяснение.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Решено: <span id="m2-solved-count" class="text-[var(--success)]">0</span> / 6
+            </span>
+            <button id="m2-reset-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" title="Пройти все 6 карточек заново">
+              ↺ Сброс
+            </button>
+          </div>
+        </div>
+
+        <!-- Case selector pills -->
+        <div id="m2-pills" class="flex flex-wrap gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Case Card -->
+        <div id="m2-case-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Summary banner when all 6 done -->
+        <div id="m2-summary" class="hidden p-4 rounded-xl border space-y-2 card-pop"></div>
+      </div>
+
+      <!-- Collapsible Classroom Mode Panel -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">🎓 Режим для урока: «Совет старейшин рода» (8 мин)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">4 мин — работа в парах с карточками; 4 мин — ответы 3–4 пар перед классом.</p>
+          </div>
+          <button id="toggle-class-mode" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+            Развернуть панель класса
+          </button>
+        </div>
+
+        <div id="class-mode-body" class="hidden pt-3 border-t border-[var(--card-border)] grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Timer -->
+          <div class="lg:col-span-5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Таймер этапа</span>
+              <span id="class-timer-stage" class="text-xs font-semibold text-[var(--primary)]">Работа в парах (4 мин)</span>
+            </div>
+            <div id="class-timer-display" class="text-3xl font-bold font-mono tabular-nums text-center py-1">04:00</div>
+            <div class="flex flex-wrap gap-1.5 justify-center">
+              <button data-preset="240" data-label="Работа в парах (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · В парах</button>
+              <button data-preset="240" data-label="Ответы пар (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · Ответы</button>
+            </div>
+            <div class="flex gap-2">
+              <button id="class-timer-start" type="button" class="flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Старт / Пауза</button>
+              <button id="class-timer-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">Сброс</button>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+              <div><strong class="text-[var(--foreground)]">Вопрос 1 (базовый):</strong> Как древние люди объяснили бы это событие и что бы они сделали? (2 предложения)</div>
+              <div><strong class="text-[var(--foreground)]">Вопрос 2* (быстрым):</strong> Как мы объясняем это событие сегодня? Чем наше объяснение отличается от древнего?</div>
+            </div>
+          </div>
+
+          <!-- Clickable Classroom Role Cards -->
+          <div class="lg:col-span-7 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки для пар (нажми на карточку, чтобы открыть)</span>
+              <button id="teacher-key-toggle" type="button" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-medium cursor-pointer">
+                🔑 Показать ключ учителя
+              </button>
+            </div>
+            <div id="class-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <!-- Populated by JS -->
+            </div>
+            <div id="class-card-detail" class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs sm:text-sm">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: M3 (FOUR ROOTS OF BELIEF) ==================== -->
+    <section id="tab-m3" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🌿 Четыре корня первобытной веры</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Определи, к какому виду верований относится каждая ситуация из древности. Можно нажимать клавиши 1, 2, 3, 4.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Карточка <span id="m3-index">1</span> / 10
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Верно: <span id="m3-score" class="text-[var(--success)]">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Серия: <span id="m3-streak" class="text-[var(--warning)]">0</span>🔥
+            </span>
+          </div>
+        </div>
+
+        <div id="m3-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: M4 (TIMELINE + ODD ONE OUT) ==================== -->
+    <section id="tab-m4" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📜 Лента времени (от 100 тыс. лет назад до I тыс. до н. э.)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Перетащи события в нужные даты — или нажми на карточку события, а затем на дату.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="tl-check-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+              Проверить
+            </button>
+            <button id="tl-reset-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+              ↺ Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки событий (выбери или перетащи):</div>
+          <div id="tl-bank" class="flex flex-wrap gap-2 min-h-[48px] p-2.5 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="tl-slots" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="tl-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- Mini Bonus: Find the Odd One Out -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">Бонус для 3-й звезды</div>
+            <h3 class="text-sm sm:text-base font-bold">🔍 Найди лишнее слово!</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Три из этих слов связаны с первобытными верованиями, а одно — лишнее. Нажми на лишнее слово!</p>
+          </div>
+          <span id="odd-status-badge" class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold text-[var(--muted-foreground)]">Не решено</span>
+        </div>
+
+        <div id="odd-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+        <div id="odd-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: BLITZ & TERMS ==================== -->
+    <section id="tab-blitz" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">⚡ Блиц и ключевые понятия</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Пройди оба режима: «Верю — не верю» (до 2★) и словарь из 7 понятий (1★)!</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+            <button id="sub-tf-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Верю — не верю (8)
+            </button>
+            <button id="sub-terms-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Словарь (7 понятий)
+            </button>
+          </div>
+        </div>
+
+        <div id="blitz-tf-panel" class="space-y-4"></div>
+        <div id="blitz-terms-panel" class="hidden space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. AUDIO SYNTH (Web Audio API)
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.08, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        ok: () => { playTone(523.25, 0.1, 'triangle', 0.08, 0); playTone(659.25, 0.15, 'triangle', 0.08, 0.08); },
+        bad: () => { playTone(220, 0.14, 'sawtooth', 0.05, 0); playTone(185, 0.18, 'sawtooth', 0.05, 0.1); },
+        pickup: () => { playTone(660, 0.08, 'sine', 0.07, 0); playTone(880, 0.12, 'sine', 0.07, 0.06); },
+        win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.08, i * 0.09)); },
+        click: () => playTone(420, 0.05, 'sine', 0.04, 0),
+        bell: () => { playTone(784, 0.25, 'sine', 0.09, 0); playTone(1046.5, 0.35, 'sine', 0.09, 0.22); }
+      };
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // ============================================================
+      // 2. PROGRESS & RANKS
+      // ============================================================
+      const STORAGE_KEY = 'primitive_beliefs_5b_v1';
+      let progress = {
+        m1: 0,
+        m2: 0,
+        m3: 0,
+        m4: 0,
+        blitzTF: 0,
+        blitzTerms: 0
+      };
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            ['m1', 'm2', 'm3', 'm4', 'blitzTF', 'blitzTerms'].forEach(k => {
+              if (typeof parsed[k] === 'number' && !Number.isNaN(parsed[k])) {
+                progress[k] = parsed[k];
+              }
+            });
+          }
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+        renderProgressUI();
+      }
+
+      function getBlitzStars() {
+        return Math.min(3, (progress.blitzTF || 0) + (progress.blitzTerms || 0));
+      }
+
+      function starsString(n) {
+        return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+      }
+
+      function getRank(total) {
+        if (total >= 13) return 'Хранитель скал Саймалуу-Таша';
+        if (total >= 10) return 'Мудрый шаман рода';
+        if (total >= 7) return 'Мастер пещерных рисунков';
+        if (total >= 4) return 'Хранитель огня очага';
+        return 'Юный следопыт племени';
+      }
+
+      function renderProgressUI() {
+        const bStars = getBlitzStars();
+        const total = progress.m1 + progress.m2 + progress.m3 + progress.m4 + bStars;
+        const completed = [progress.m1, progress.m2, progress.m3, progress.m4, bStars].filter(x => x > 0).length;
+
+        document.getElementById('total-stars').textContent = total;
+        document.getElementById('rank-label').textContent = 'Звание: ' + getRank(total);
+
+        const pct = Math.round((total / 15) * 100);
+        document.getElementById('hub-progress-bar').style.width = pct + '%';
+        document.getElementById('hub-progress-text').textContent = `${pct}% · ${completed} из 5 испытаний`;
+
+        const map = {
+          'stars-m1': progress.m1,
+          'stars-m2': progress.m2,
+          'stars-m3': progress.m3,
+          'stars-m4': progress.m4,
+          'stars-blitz': bStars
+        };
+        for (const [id, val] of Object.entries(map)) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = starsString(val);
+            el.style.color = val > 0 ? 'var(--warning)' : 'var(--muted-foreground)';
+          }
+        }
+      }
+
+      // ============================================================
+      // 3. TAB NAVIGATION & HUB CONTROLS
+      // ============================================================
+      let activeTab = 'hub';
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        sfx.click();
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isAct = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-[var(--primary)]', isAct);
+          btn.classList.toggle('text-[var(--primary-foreground)]', isAct);
+          btn.classList.toggle('border-[var(--primary)]', isAct);
+          btn.classList.toggle('bg-[var(--card)]', !isAct);
+          btn.classList.toggle('text-[var(--foreground)]', !isAct);
+          btn.classList.toggle('border-[var(--border)]', !isAct);
+        });
+
+        if (tabName === 'm1') {
+          resizeM1Canvas();
+          drawM1();
+        } else {
+          m1Pause();
+        }
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? 'Звук' : 'Без звука';
+        if (soundEnabled) sfx.click();
+      });
+
+      document.getElementById('toggle-answer-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('problem-answer-box').classList.toggle('hidden');
+      });
+      document.getElementById('open-notes-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('study-notes-panel').classList.toggle('hidden');
+      });
+      document.getElementById('close-notes-btn').addEventListener('click', () => {
+        document.getElementById('study-notes-panel').classList.add('hidden');
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        if (!confirm('Сбросить все звёзды и пройти испытания заново?')) return;
+        progress = { m1: 0, m2: 0, m3: 0, m4: 0, blitzTF: 0, blitzTerms: 0 };
+        saveProgress();
+        m1InitScreen();
+        resetM2();
+        resetM3();
+        resetM4();
+        resetBlitzTF();
+        resetBlitzTerms();
+      });
+
+      // ============================================================
+      // 4. MISSION 1: EXPEDITION TO SAIMAA-TASH (CANVAS GAME)
+      // ============================================================
+      const m1Canvas = document.getElementById('m1-canvas');
+      const m1Ctx = m1Canvas.getContext('2d');
+      const m1Overlay = document.getElementById('m1-overlay');
+      const m1OverlayCard = document.getElementById('m1-overlay-card');
+
+      const WORLD_W = 700;
+      const WORLD_H = 400;
+
+      const M1_STAGES = [
+        {
+          id: 'forest',
+          name: 'Этап 1: Священный лес духов',
+          goalLabel: 'СВЯТИЛИЩЕ',
+          start: { x: 80, y: 200 },
+          goal: { x: 615, y: 195 },
+          relics: [
+            { x: 230, y: 105, icon: '🐺', label: 'Тотем' },
+            { x: 355, y: 295, icon: '🦷', label: 'Амулет' },
+            { x: 490, y: 115, icon: '🌿', label: 'Дух леса' }
+          ],
+          hazards: [
+            { x: 310, y: 190, vx: 0, vy: 82, r: 22, kind: 'lightning', icon: '⚡' },
+            { x: 470, y: 240, vx: 0, vy: -78, r: 22, kind: 'lightning', icon: '⚡' }
+          ],
+          walls: [
+            { x: 180, y: 230, w: 26, h: 90, label: 'Дуб' }
+          ],
+          subtitle: 'Древние верили, что у леса, реки и неба есть души. Собери 3 оберега и избегай ударов молнии!'
+        },
+        {
+          id: 'lascaux',
+          name: 'Этап 2: Пещера Ласко (ок. 17 тыс. лет назад)',
+          goalLabel: 'ГАЛЕРЕЯ ЛАСКО',
+          start: { x: 75, y: 315 },
+          goal: { x: 615, y: 95 },
+          relics: [
+            { x: 210, y: 100, icon: '🐂', label: 'Бык' },
+            { x: 365, y: 205, icon: '🦌', label: 'Олень' },
+            { x: 515, y: 300, icon: '🔥', label: 'Факел' }
+          ],
+          hazards: [
+            { x: 265, y: 200, vx: 0, vy: 95, r: 22, kind: 'shadow', icon: '👤' },
+            { x: 455, y: 200, vx: 0, vy: -98, r: 22, kind: 'shadow', icon: '👤' }
+          ],
+          walls: [
+            { x: 330, y: 55, w: 24, h: 105, label: 'Скала' },
+            { x: 330, y: 250, w: 24, h: 105, label: 'Скала' }
+          ],
+          subtitle: 'В глубине пещеры Ласко охотники рисовали зверей перед охотой. Опасайся блуждающих теней пещеры!'
+        },
+        {
+          id: 'kurgan',
+          name: 'Этап 3: Курган предков (ок. 100 тыс. лет назад)',
+          goalLabel: 'КУРГАН',
+          start: { x: 75, y: 195 },
+          goal: { x: 615, y: 205 },
+          relics: [
+            { x: 205, y: 85, icon: '🪨', label: 'Орудие' },
+            { x: 355, y: 315, icon: '🔴', label: 'Охра' },
+            { x: 500, y: 95, icon: '📿', label: 'Бусы' }
+          ],
+          hazards: [
+            { x: 235, y: 200, vx: 0, vy: 105, r: 23, kind: 'boar', icon: '🐗' },
+            { x: 360, y: 120, vx: 0, vy: 110, r: 23, kind: 'boar', icon: '🐗' },
+            { x: 495, y: 275, vx: 0, vy: -102, r: 23, kind: 'boar', icon: '🐗' }
+          ],
+          walls: [
+            { x: 155, y: 255, w: 24, h: 85, label: 'Камень' },
+            { x: 525, y: 65, w: 24, h: 85, label: 'Камень' }
+          ],
+          subtitle: 'Собери дары для предков (красную охру, орудие, украшения) и не столкнись с дикими кабанами!'
+        },
+        {
+          id: 'saimaa',
+          name: 'Этап 4: Перевал Саймалуу-Таш (3000 м)',
+          goalLabel: 'САЙМАЛУУ-ТАШ',
+          start: { x: 75, y: 95 },
+          goal: { x: 610, y: 305 },
+          relics: [
+            { x: 200, y: 310, icon: '🐐', label: 'Козёл' },
+            { x: 360, y: 85, icon: '☀️', label: 'Солнцеголовый' },
+            { x: 520, y: 125, icon: '🏹', label: 'Охотник' }
+          ],
+          hazards: [
+            { x: 265, y: 200, vx: 0, vy: 105, r: 22, kind: 'rock', icon: '🪨' },
+            { x: 455, y: 200, vx: 0, vy: -108, r: 22, kind: 'rock', icon: '🪨' },
+            { x: 360, y: 205, vx: 98, vy: 0, r: 20, kind: 'rock', icon: '🪨' }
+          ],
+          walls: [
+            { x: 155, y: 155, w: 24, h: 95, label: 'Утёс' },
+            { x: 520, y: 175, w: 24, h: 95, label: 'Утёс' }
+          ],
+          subtitle: 'Высоко в горах Джалал-Абада — больше 10 тысяч петроглифов! Обойди камнепад и найди 3 рисунка!'
+        }
+      ];
+
+      const M1_QUESTIONS = [
+        {
+          q: 'Как называется вера древних людей в то, что у реки, горы, дерева и ветра есть душа?',
+          options: ['Тотемизм', 'Анимизм', 'Петроглиф'],
+          correct: 1,
+          explain: 'Анимизм — от латинского слова «анима» (душа): вера в то, что у всего вокруг есть живая душа.'
+        },
+        {
+          q: 'Зачем древние охотники рисовали зверей в пещерах (как в Ласко) и «поражали» рисунок копьём?',
+          options: [
+            'Верили, что это магический обряд, который принесёт удачу на настоящей охоте',
+            'Учились писать буквы алфавита',
+            'Продавали картины соседним племенам'
+          ],
+          correct: 0,
+          explain: 'Это охотничья магия — попытка повлиять на мир особыми действиями и словами!'
+        },
+        {
+          q: 'О чём говорит то, что около 100 тысяч лет назад рядом с умершим клали орудия, украшения и красную охру?',
+          options: [
+            'Люди выбрасывали сломанные вещи',
+            'Люди верили, что после смерти жизнь продолжается и предок может помогать роду',
+            'Орудия прятали от диких зверей'
+          ],
+          correct: 1,
+          explain: 'Так возник культ предков: красная охра символизировала кровь и жизнь, а вещи должны были пригодиться в загробном мире.'
+        }
+      ];
+
+      const m1 = {
+        running: false,
+        stageIdx: 0,
+        hearts: 3,
+        player: { x: 80, y: 200, r: 14, invuln: 0, speed: 190 },
+        target: null,
+        keys: {},
+        relics: [],
+        hazards: [],
+        walls: [],
+        goal: { x: 615, y: 195, r: 28, label: 'СВЯТИЛИЩЕ' },
+        particles: [],
+        lastTime: 0,
+        rafId: null,
+        viewW: 700,
+        viewH: 400,
+        scaleX: 1,
+        scaleY: 1,
+        time: 0
+      };
+
+      function getThemeColors() {
+        const cs = getComputedStyle(document.documentElement);
+        const pick = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
+        const isLight = document.documentElement.classList.contains('light');
+        return {
+          bg: pick('--background', isLight ? '#f4f5f7' : '#121318'),
+          card: pick('--card', isLight ? '#ffffff' : '#1d1f27'),
+          border: pick('--border', isLight ? '#d4d7de' : '#2f3340'),
+          fg: pick('--foreground', isLight ? '#181a20' : '#f1f3f8'),
+          muted: pick('--muted-foreground', isLight ? '#616775' : '#9ca3af'),
+          primary: pick('--primary', '#2563eb'),
+          success: pick('--success', '#16a34a'),
+          warning: pick('--warning', '#d97706'),
+          error: pick('--error', '#dc2626'),
+          isLight
+        };
+      }
+
+      function resizeM1Canvas() {
+        const rect = m1Canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        m1Canvas.width = Math.round(rect.width * dpr);
+        m1Canvas.height = Math.round(rect.height * dpr);
+        m1Ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        m1.viewW = rect.width;
+        m1.viewH = rect.height;
+        m1.scaleX = rect.width / WORLD_W;
+        m1.scaleY = rect.height / WORLD_H;
+      }
+
+      function updateM1Hud() {
+        const st = M1_STAGES[m1.stageIdx] || M1_STAGES[0];
+        document.getElementById('m1-stage').textContent = m1.stageIdx + 1;
+        const collected = m1.relics.filter(r => r.done).length;
+        document.getElementById('m1-relics').textContent = collected;
+        document.getElementById('m1-hearts').textContent = '♥'.repeat(Math.max(0, m1.hearts)) + '♡'.repeat(Math.max(0, 3 - m1.hearts));
+        document.getElementById('m1-route-name').textContent = st.name;
+      }
+
+      function loadM1Stage(idx) {
+        const st = M1_STAGES[idx];
+        m1.stageIdx = idx;
+        m1.player.x = st.start.x;
+        m1.player.y = st.start.y;
+        m1.player.invuln = 0.85;
+        m1.target = null;
+        m1.relics = st.relics.map(r => ({ ...r, done: false }));
+        m1.hazards = st.hazards.map(h => ({ ...h }));
+        m1.walls = st.walls.map(w => ({ ...w }));
+        m1.goal = { x: st.goal.x, y: st.goal.y, r: 29, label: st.goalLabel };
+        m1.particles = [];
+        updateM1Hud();
+      }
+
+      function m1InitScreen() {
+        m1Pause();
+        m1.hearts = 3;
+        loadM1Stage(0);
+        drawM1();
+        m1Overlay.classList.remove('hidden');
+        m1OverlayCard.innerHTML = `
+          <div class="text-center space-y-2.5">
+            <div class="text-3xl">🧭</div>
+            <h3 class="text-base sm:text-lg font-bold">Экспедиция к Саймалуу-Ташу</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Пройди <strong>4 древних края</strong>: Священный лес духов → Пещера Ласко → Курган предков → Перевал Саймалуу-Таш!
+            </p>
+            <div class="text-xs text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div>• <strong>Нажимай или веди пальцем по карте</strong> (или клавиши WASD / стрелки), чтобы идти.</div>
+              <div>• Собери <strong>3 древние находки</strong> на каждом этапе и дойди до костра-святилища.</div>
+              <div>• Обходи опасности: <strong>⚡ молнии, 👤 тени, 🐗 кабанов и 🪨 камнепад</strong>!</div>
+            </div>
+            <button id="m1-start-btn" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 cursor-pointer">
+              Начать 1-й этап (Священный лес)
+            </button>
+          </div>
+        `;
+        document.getElementById('m1-start-btn').addEventListener('click', () => {
+          sfx.click();
+          startM1Loop();
+        });
+      }
+
+      function startM1Loop() {
+        m1Overlay.classList.add('hidden');
+        m1.running = true;
+        m1.lastTime = performance.now();
+        if (m1.rafId) cancelAnimationFrame(m1.rafId);
+        m1.rafId = requestAnimationFrame(m1Loop);
+      }
+
+      function m1Pause() {
+        m1.running = false;
+        if (m1.rafId) {
+          cancelAnimationFrame(m1.rafId);
+          m1.rafId = null;
+        }
+      }
+
+      function m1Burst(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 40 + Math.random() * 85;
+          m1.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45, color, size: 3.2 });
+        }
+      }
+
+      function rectCircleHit(rx, ry, rw, rh, cx, cy, cr) {
+        const nearX = Math.max(rx, Math.min(cx, rx + rw));
+        const nearY = Math.max(ry, Math.min(cy, ry + rh));
+        return Math.hypot(cx - nearX, cy - nearY) < cr;
+      }
+
+      function showM1Question(stageDoneIdx) {
+        m1Pause();
+        const qObj = M1_QUESTIONS[stageDoneIdx];
+        const nextSt = M1_STAGES[stageDoneIdx + 1];
+        m1Overlay.classList.remove('hidden');
+        m1OverlayCard.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[var(--success)]">✓ Этап ${stageDoneIdx + 1} пройден!</span>
+              <span class="text-[var(--muted-foreground)]">Вопрос шамана</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold leading-snug">${qObj.q}</h3>
+            <div class="space-y-2" id="m1-q-opts">
+              ${qObj.options.map((o, i) => `
+                <button data-qopt="${i}" type="button" class="w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                  ${o}
+                </button>
+              `).join('')}
+            </div>
+            <div id="m1-q-fb" class="hidden p-2.5 rounded-lg border text-xs leading-relaxed"></div>
+            <button id="m1-next-stage-btn" type="button" class="hidden w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+              Дальше → ${nextSt.name}
+            </button>
+          </div>
+        `;
+
+        let answered = false;
+        m1OverlayCard.querySelectorAll('[data-qopt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            const pick = Number(btn.dataset.qopt);
+            const fb = document.getElementById('m1-q-fb');
+            const isOk = pick === qObj.correct;
+
+            m1OverlayCard.querySelectorAll('[data-qopt]').forEach(b => {
+              const idx = Number(b.dataset.qopt);
+              if (idx === qObj.correct) {
+                b.style.borderColor = 'var(--success)';
+                b.style.backgroundColor = 'color-mix(in srgb, var(--success) 14%, var(--card))';
+              } else if (idx === pick && !isOk) {
+                b.style.borderColor = 'var(--error)';
+                b.style.backgroundColor = 'color-mix(in srgb, var(--error) 14%, var(--card))';
+              }
+            });
+
+            if (isOk) {
+              sfx.ok();
+              let healNote = '';
+              if (m1.hearts < 3) {
+                m1.hearts++;
+                updateM1Hud();
+                healNote = ' (+1 ♥ к силе оберега!)';
+              }
+              fb.style.borderColor = 'var(--success)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--success) 10%, var(--card))';
+              fb.innerHTML = `<strong class="text-[var(--success)]">Верно!${healNote}</strong> ${qObj.explain}`;
+            } else {
+              sfx.bad();
+              fb.style.borderColor = 'var(--error)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--error) 10%, var(--card))';
+              fb.innerHTML = `<strong class="text-[var(--error)]">Почти!</strong> ${qObj.explain}`;
+            }
+            fb.classList.remove('hidden');
+            document.getElementById('m1-next-stage-btn').classList.remove('hidden');
+          });
+        });
+
+        document.getElementById('m1-next-stage-btn').addEventListener('click', () => {
+          sfx.click();
+          loadM1Stage(stageDoneIdx + 1);
+          drawM1();
+          startM1Loop();
+        });
+      }
+
+      function showM1Victory() {
+        m1Pause();
+        sfx.win();
+        const earned = m1.hearts >= 3 ? 3 : m1.hearts === 2 ? 2 : 1;
+        if (earned > progress.m1) {
+          progress.m1 = earned;
+          saveProgress();
+        }
+        m1Overlay.classList.remove('hidden');
+        m1OverlayCard.innerHTML = `
+          <div class="text-center space-y-3">
+            <div class="text-3xl">🏔️✨</div>
+            <h3 class="text-base sm:text-lg font-bold">Ты достиг Саймалуу-Таша!</h3>
+            <div class="text-2xl text-[var(--warning)] tracking-widest">${starsString(earned)}</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Ты прошёл путь от первых верований в духов природы и пещеры Ласко до высокогорной галереи петроглифов Кыргызстана на высоте 3000 метров!
+            </p>
+            <div class="flex gap-2">
+              <button id="m1-replay-win" type="button" class="flex-1 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">
+                ↺ Сыграть ещё
+              </button>
+              <button id="m1-to-m2" type="button" class="flex-1 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">
+                К Совету старейшин →
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('m1-replay-win').addEventListener('click', () => { sfx.click(); m1InitScreen(); });
+        document.getElementById('m1-to-m2').addEventListener('click', () => switchTab('m2'));
+      }
+
+      function showM1GameOver() {
+        m1Pause();
+        sfx.bad();
+        m1Overlay.classList.remove('hidden');
+        m1OverlayCard.innerHTML = `
+          <div class="text-center space-y-3">
+            <div class="text-3xl">🛡️</div>
+            <h3 class="text-base sm:text-lg font-bold">Оберег ослаб!</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Опасности древнего мира застали в пути. Попробуй пройти этот этап снова — сила амулета восстановится!
+            </p>
+            <button id="m1-retry-stage" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer hover:opacity-90">
+              ↺ Попробовать этап ещё раз
+            </button>
+          </div>
+        `;
+        document.getElementById('m1-retry-stage').addEventListener('click', () => {
+          sfx.click();
+          m1.hearts = 2;
+          loadM1Stage(m1.stageIdx);
+          startM1Loop();
+        });
+      }
+
+      function updateM1(dt) {
+        m1.time += dt;
+        const p = m1.player;
+        if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
+
+        // Movement via keyboard or pointer target
+        let dx = 0, dy = 0;
+        if (m1.keys['ArrowLeft'] || m1.keys['KeyA']) dx -= 1;
+        if (m1.keys['ArrowRight'] || m1.keys['KeyD']) dx += 1;
+        if (m1.keys['ArrowUp'] || m1.keys['KeyW']) dy -= 1;
+        if (m1.keys['ArrowDown'] || m1.keys['KeyS']) dy += 1;
+
+        if (dx !== 0 || dy !== 0) {
+          const len = Math.hypot(dx, dy);
+          dx /= len; dy /= len;
+          m1.target = null;
+        } else if (m1.target) {
+          const tx = m1.target.x - p.x;
+          const ty = m1.target.y - p.y;
+          const dist = Math.hypot(tx, ty);
+          if (dist > 6) {
+            dx = tx / dist;
+            dy = ty / dist;
+          } else {
+            m1.target = null;
+          }
+        }
+
+        const nx = Math.max(22, Math.min(WORLD_W - 22, p.x + dx * p.speed * dt));
+        const ny = Math.max(22, Math.min(WORLD_H - 22, p.y + dy * p.speed * dt));
+
+        let hitX = false, hitY = false;
+        for (const w of m1.walls) {
+          if (rectCircleHit(w.x, w.y, w.w, w.h, nx, p.y, p.r)) hitX = true;
+          if (rectCircleHit(w.x, w.y, w.w, w.h, p.x, ny, p.r)) hitY = true;
+        }
+        if (!hitX) p.x = nx;
+        if (!hitY) p.y = ny;
+
+        // Relics collection
+        let changed = false;
+        for (const r of m1.relics) {
+          if (!r.done && Math.hypot(p.x - r.x, p.y - r.y) < p.r + 18) {
+            r.done = true;
+            changed = true;
+            sfx.pickup();
+            m1Burst(r.x, r.y, '#f59e0b', 14);
+          }
+        }
+        if (changed) updateM1Hud();
+
+        // Hazards movement & collision
+        for (const h of m1.hazards) {
+          h.x += h.vx * dt;
+          h.y += h.vy * dt;
+          if (h.x < 40 || h.x > WORLD_W - 40) h.vx *= -1;
+          if (h.y < 42 || h.y > WORLD_H - 42) h.vy *= -1;
+
+          if (p.invuln <= 0 && Math.hypot(p.x - h.x, p.y - h.y) < p.r + h.r - 4) {
+            m1.hearts--;
+            p.invuln = 1.3;
+            sfx.bad();
+            m1Burst(p.x, p.y, '#ef4444', 16);
+            updateM1Hud();
+            if (m1.hearts <= 0) {
+              showM1GameOver();
+              return;
+            }
+          }
+        }
+
+        // Particles
+        for (let i = m1.particles.length - 1; i >= 0; i--) {
+          const pt = m1.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) m1.particles.splice(i, 1);
+        }
+
+        // Goal check
+        const allCollected = m1.relics.every(r => r.done);
+        if (allCollected && Math.hypot(p.x - m1.goal.x, p.y - m1.goal.y) < p.r + m1.goal.r) {
+          m1Burst(m1.goal.x, m1.goal.y, '#22c55e', 20);
+          if (m1.stageIdx < M1_STAGES.length - 1) {
+            sfx.ok();
+            showM1Question(m1.stageIdx);
+          } else {
+            showM1Victory();
+          }
+        }
+      }
+
+      function drawM1Backdrop(ctx, st, c) {
+        // Stage-specific atmospheric palette respecting light/dark theme
+        if (st.id === 'forest') {
+          ctx.fillStyle = c.isLight ? '#e9f3eb' : '#132019';
+          ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Winding river
+          ctx.strokeStyle = c.isLight ? 'rgba(59,130,246,0.22)' : 'rgba(96,165,250,0.22)';
+          ctx.lineWidth = 28;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(150, 0);
+          ctx.bezierCurveTo(210, 140, 410, 220, 450, 400);
+          ctx.stroke();
+          // Decorative forest silhouettes
+          const trees = [[70, 65], [130, 340], [295, 55], [420, 345], [565, 68], [645, 330]];
+          ctx.fillStyle = c.isLight ? 'rgba(22,101,52,0.16)' : 'rgba(34,197,94,0.14)';
+          for (const [tx, ty] of trees) {
+            ctx.beginPath();
+            ctx.moveTo(tx, ty - 20);
+            ctx.lineTo(tx - 16, ty + 14);
+            ctx.lineTo(tx + 16, ty + 14);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else if (st.id === 'lascaux') {
+          ctx.fillStyle = c.isLight ? '#f4eadc' : '#211914';
+          ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Cave rock vignette border
+          ctx.strokeStyle = c.isLight ? 'rgba(120,53,15,0.16)' : 'rgba(217,119,6,0.16)';
+          ctx.lineWidth = 14;
+          ctx.strokeRect(7, 7, WORLD_W - 14, WORLD_H - 14);
+          // Subtle cave wall ochre etchings
+          ctx.strokeStyle = c.isLight ? 'rgba(154,52,18,0.14)' : 'rgba(245,158,11,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(160, 195, 38, 0, Math.PI * 2);
+          ctx.moveTo(520, 155);
+          ctx.lineTo(560, 130);
+          ctx.lineTo(590, 165);
+          ctx.stroke();
+        } else if (st.id === 'kurgan') {
+          ctx.fillStyle = c.isLight ? '#f4efe6' : '#1c1822';
+          ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Kurgan concentric mound circles
+          ctx.strokeStyle = c.isLight ? 'rgba(180,83,9,0.14)' : 'rgba(251,191,36,0.12)';
+          ctx.lineWidth = 2;
+          [55, 95, 135].forEach(r => {
+            ctx.beginPath();
+            ctx.arc(615, 205, r, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+          // Ochre dust trail
+          ctx.strokeStyle = c.isLight ? 'rgba(220,38,38,0.14)' : 'rgba(248,113,113,0.14)';
+          ctx.setLineDash([7, 7]);
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(75, 195);
+          ctx.quadraticCurveTo(350, 120, 615, 205);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          // Saimaa-Tash high mountain pass
+          ctx.fillStyle = c.isLight ? '#e8eef7' : '#141a26';
+          ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+          // Mountain peak silhouettes in background
+          ctx.fillStyle = c.isLight ? 'rgba(71,85,105,0.12)' : 'rgba(148,163,184,0.11)';
+          ctx.beginPath();
+          ctx.moveTo(0, 140);
+          ctx.lineTo(130, 35);
+          ctx.lineTo(255, 125);
+          ctx.lineTo(395, 25);
+          ctx.lineTo(530, 115);
+          ctx.lineTo(650, 45);
+          ctx.lineTo(700, 120);
+          ctx.lineTo(700, 0);
+          ctx.lineTo(0, 0);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      function drawM1() {
+        const ctx = m1Ctx;
+        const c = getThemeColors();
+        const st = M1_STAGES[m1.stageIdx] || M1_STAGES[0];
+        ctx.save();
+        ctx.scale(m1.scaleX, m1.scaleY);
+
+        // Stage atmospheric backdrop
+        drawM1Backdrop(ctx, st, c);
+
+        // Subtle path guide
+        ctx.strokeStyle = c.isLight ? 'rgba(15,23,42,0.08)' : 'rgba(248,250,252,0.08)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 8]);
+        ctx.beginPath();
+        ctx.moveTo(st.start.x, st.start.y);
+        for (const r of m1.relics) ctx.lineTo(r.x, r.y);
+        ctx.lineTo(m1.goal.x, m1.goal.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Walls (rocks / ancient trees)
+        for (const w of m1.walls) {
+          ctx.fillStyle = c.isLight ? '#8b7e74' : '#3a4255';
+          ctx.strokeStyle = c.border;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(w.x, w.y, w.w, w.h, 8);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Goal Shrine / Camp
+        const allCollected = m1.relics.every(r => r.done);
+        const pulse = Math.sin(m1.time * 4) * 3;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(m1.goal.x, m1.goal.y, m1.goal.r + (allCollected ? pulse : 0), 0, Math.PI * 2);
+        ctx.fillStyle = allCollected
+          ? 'rgba(34, 197, 94, 0.25)'
+          : (c.isLight ? 'rgba(100,116,139,0.15)' : 'rgba(148,163,184,0.12)');
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = allCollected ? c.success : c.muted;
+        ctx.stroke();
+        ctx.font = '20px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(allCollected ? '🔥' : '🏕️', m1.goal.x, m1.goal.y - 2);
+        ctx.font = 'bold 10px system-ui';
+        ctx.fillStyle = allCollected ? c.success : c.muted;
+        ctx.fillText(m1.goal.label, m1.goal.x, m1.goal.y + m1.goal.r + 13);
+        ctx.restore();
+
+        // Relics
+        for (const r of m1.relics) {
+          if (r.done) continue;
+          const bob = Math.sin(m1.time * 3.5 + r.x) * 3;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(r.x, r.y + bob, 17, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = c.warning;
+          ctx.stroke();
+          ctx.font = '16px system-ui';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(r.icon, r.x, r.y + bob);
+          ctx.font = '600 10px system-ui';
+          ctx.fillStyle = c.fg;
+          ctx.fillText(r.label, r.x, r.y + bob + 25);
+          ctx.restore();
+        }
+
+        // Hazards
+        for (const h of m1.hazards) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = c.error;
+          ctx.stroke();
+          ctx.font = '18px system-ui';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(h.icon, h.x, h.y);
+          ctx.restore();
+        }
+
+        // Pointer target marker
+        if (m1.target) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(m1.target.x, m1.target.y, 6, 0, Math.PI * 2);
+          ctx.strokeStyle = c.primary;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Player
+        const p = m1.player;
+        const blink = p.invuln > 0 && Math.floor(p.invuln * 12) % 2 === 0;
+        if (!blink) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r + 3, 0, Math.PI * 2);
+          ctx.fillStyle = c.primary;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          ctx.font = '15px system-ui';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🧭', p.x, p.y + 1);
+          ctx.restore();
+        }
+
+        // Particles
+        for (const pt of m1.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life / 0.45);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Bottom caption bar on canvas
+        ctx.save();
+        ctx.fillStyle = c.isLight ? 'rgba(255,255,255,0.82)' : 'rgba(17,19,25,0.78)';
+        ctx.fillRect(10, WORLD_H - 30, WORLD_W - 20, 22);
+        ctx.font = '11px system-ui';
+        ctx.fillStyle = c.fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(allCollected ? 'Все 3 находки собраны! Иди к горящему святилищу 🔥' : st.subtitle, WORLD_W / 2, WORLD_H - 19);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function m1Loop(now) {
+        if (!m1.running) return;
+        const dt = Math.min(0.05, (now - m1.lastTime) / 1000);
+        m1.lastTime = now;
+        updateM1(dt);
+        drawM1();
+        if (m1.running) m1.rafId = requestAnimationFrame(m1Loop);
+      }
+
+      // Canvas pointer & touch controls
+      let m1PointerDown = false;
+      function setM1TargetFromEvent(e) {
+        const rect = m1Canvas.getBoundingClientRect();
+        const cx = (e.clientX - rect.left) / m1.scaleX;
+        const cy = (e.clientY - rect.top) / m1.scaleY;
+        m1.target = {
+          x: Math.max(20, Math.min(WORLD_W - 20, cx)),
+          y: Math.max(20, Math.min(WORLD_H - 20, cy))
+        };
+      }
+
+      m1Canvas.addEventListener('pointerdown', e => {
+        if (!m1.running) return;
+        m1PointerDown = true;
+        m1Canvas.setPointerCapture(e.pointerId);
+        setM1TargetFromEvent(e);
+      });
+      m1Canvas.addEventListener('pointermove', e => {
+        if (!m1.running || !m1PointerDown) return;
+        setM1TargetFromEvent(e);
+      });
+      m1Canvas.addEventListener('pointerup', () => { m1PointerDown = false; });
+      m1Canvas.addEventListener('pointercancel', () => { m1PointerDown = false; });
+
+      document.getElementById('m1-restart-btn').addEventListener('click', () => {
+        sfx.click();
+        m1InitScreen();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (activeTab === 'm1' && m1.running) {
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+            e.preventDefault();
+          }
+          m1.keys[e.code] = true;
+        }
+        if (activeTab === 'm3' && ['Digit1', 'Digit2', 'Digit3', 'Digit4'].includes(e.code)) {
+          const idx = Number(e.code.replace('Digit', '')) - 1;
+          const btns = document.querySelectorAll('.m3-cat-btn');
+          if (btns[idx]) btns[idx].click();
+        }
+      });
+      window.addEventListener('keyup', e => { m1.keys[e.code] = false; });
+      window.addEventListener('resize', () => {
+        if (activeTab === 'm1') { resizeM1Canvas(); drawM1(); }
+      });
+      window.addEventListener('themechange', () => {
+        if (activeTab === 'm1') drawM1();
+      });
+
+      // ============================================================
+      // 5. MISSION 2: COUNCIL OF ELDERS (6 CASES + CLASSROOM MODE)
+      // ============================================================
+      const COUNCIL_CASES = [
+        {
+          id: 1,
+          icon: '⛈️',
+          shortTitle: 'Гроза и молния',
+          event: 'Сильная гроза и молния ударила в дерево',
+          ancientQ: 'Как это объяснил бы древний род и что сделал?',
+          ancientOpts: [
+            'Рассердился дух неба — нужно принести ему дар и попросить прощения',
+            'Это знак, что нужно срочно сломать все каменные орудия',
+            'Речной дух приглашает всех пойти купаться в дождь'
+          ],
+          ancientCorrect: 0,
+          modernQ: 'Как это объясняет современная наука?',
+          modernOpts: [
+            'Деревья сами загораются от ветра',
+            'Это электрический разряд в грозовом облаке (атмосферное электричество)',
+            'Это падение маленького метеорита'
+          ],
+          modernCorrect: 1,
+          teacherKey: 'Древние: рассердился дух неба, надо принести дар. Сегодня: электричество в атмосфере.'
+        },
+        {
+          id: 2,
+          icon: '🏹',
+          shortTitle: 'Богатая добыча',
+          event: 'Охотники вернулись с богатой добычей',
+          ancientQ: 'Как это объяснил бы древний род и что сделал?',
+          ancientOpts: [
+            'Помог дух-тотем и удачная магия рисунка — нужно поблагодарить духов',
+            'Звери просто заблудились в лесу сами по себе',
+            'Нужно выбросить амулеты, потому что они больше не нужны'
+          ],
+          ancientCorrect: 0,
+          modernQ: 'Как это объясняет современная наука?',
+          modernOpts: [
+            'Животные не умеют бегать быстро',
+            'Помогло умение, опыт и слаженная работа охотников',
+            'Охотникам помогло заклинание шамана'
+          ],
+          modernCorrect: 1,
+          teacherKey: 'Древние: помог дух-тотем, магия рисунка, благодарят духов. Сегодня: умение и слаженность охотников.'
+        },
+        {
+          id: 3,
+          icon: '🤒',
+          shortTitle: 'Заболел ребёнок',
+          event: 'Заболел ребёнок',
+          ancientQ: 'Как это объяснил бы древний род и что сделал?',
+          ancientOpts: [
+            'Вселился злой дух — позвать шамана прогнать его и надеть амулет-оберег',
+            'Ребёнок просто мало рисовал на стенах пещеры',
+            'Нужно перестать разводить костёр в стоянке'
+          ],
+          ancientCorrect: 0,
+          modernQ: 'Как это объясняет современная наука?',
+          modernOpts: [
+            'Болезнь вызвали невидимые духи ветра',
+            'Болезнь вызывают микробы или вирусы — нужен врач и лекарства',
+            'Нужно просто постучать по дереву три раза'
+          ],
+          modernCorrect: 1,
+          teacherKey: 'Древние: злой дух, шаман прогоняет его, амулет. Сегодня: микробы, врач.'
+        },
+        {
+          id: 4,
+          icon: '🪶',
+          shortTitle: 'Умер старейшина',
+          event: 'Умер старейшина рода',
+          ancientQ: 'Как это объяснил бы древний род и что сделал?',
+          ancientOpts: [
+            'Ушёл к предкам — похоронить с орудиями и красной охрой, просить о помощи',
+            'Забыть о нём навсегда и никогда не вспоминать его имя',
+            'Оставить его вещи на берегу, чтобы их унесла река'
+          ],
+          ancientCorrect: 0,
+          modernQ: 'Как это объясняет современная наука?',
+          modernOpts: [
+            'Жизнь человека закончилась из-за старости или болезни',
+            'Старейшина превратился в грозовую тучу',
+            'Дух горы забрал его на охоту'
+          ],
+          modernCorrect: 0,
+          teacherKey: 'Древние: ушёл к предкам, похороны с орудиями, просят о помощи. Сегодня: старость, болезнь.'
+        },
+        {
+          id: 5,
+          icon: '🐐',
+          shortTitle: 'Рисунок козла',
+          event: 'На скале нашли рисунок горного козла',
+          ancientQ: 'Как это объяснил бы древний род и что сделал?',
+          ancientOpts: [
+            'Это магия охоты или священный знак рода (тотем) — к скале относятся с почтением',
+            'Это просто случайные царапины от дождя',
+            'Нужно немедленно стереть рисунок водой'
+          ],
+          ancientCorrect: 0,
+          modernQ: 'Как это объясняет современная наука?',
+          modernOpts: [
+            'Это петроглиф — древний наскальный рисунок и ценный памятник истории',
+            'Это карта сокровищ пиратов',
+            'Рисунок появился сам из-за землетрясения'
+          ],
+          modernCorrect: 0,
+          teacherKey: 'Древние: магия охоты или знак рода. Сегодня: петроглиф, памятник истории.'
+        },
+        {
+          id: 6,
+          icon: '🌑',
+          shortTitle: 'Солнечное затмение',
+          event: 'Днём вдруг стало темно — пропало солнце (затмение)',
+          ancientQ: 'Как это объяснил бы древний род и что сделал?',
+          ancientOpts: [
+            'Злое существо «съедает» солнце — надо громко шуметь, кричать и стучать, чтобы прогнать его',
+            'Солнце решило лечь спать пораньше, надо всем замолчать',
+            'Наступила зима за одну минуту'
+          ],
+          ancientCorrect: 0,
+          modernQ: 'Как это объясняет современная наука?',
+          modernOpts: [
+            'Солнце на несколько минут погасло',
+            'Луна оказалась между Землёй и Солнцем и временно закрыла его',
+            'Облака закрыли всю планету сразу'
+          ],
+          modernCorrect: 1,
+          teacherKey: 'Древние: злое существо «съедает» солнце, шумят, чтобы прогнать. Сегодня: Луна закрыла Солнце.'
+        }
+      ];
+
+      let m2ActiveIdx = 0;
+      let m2State = []; // per case: { ancientPick, modernPick, checked, firstTryPoints }
+
+      function resetM2() {
+        m2ActiveIdx = 0;
+        m2State = COUNCIL_CASES.map(() => ({
+          ancientPick: null,
+          modernPick: null,
+          solved: false,
+          mistakes: 0
+        }));
+        renderM2();
+      }
+
+      function renderM2() {
+        const solvedCount = m2State.filter(s => s.solved).length;
+        document.getElementById('m2-solved-count').textContent = solvedCount;
+
+        // Pills
+        const pillsEl = document.getElementById('m2-pills');
+        pillsEl.innerHTML = COUNCIL_CASES.map((c, idx) => {
+          const st = m2State[idx];
+          const isCur = idx === m2ActiveIdx;
+          const cls = isCur
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : st.solved
+              ? 'bg-[var(--background)] text-[var(--success)] border-[var(--success)]'
+              : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
+          return `
+            <button data-m2-pill="${idx}" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer flex items-center gap-1.5 ${cls}">
+              <span>${c.icon}</span>
+              <span>${idx + 1}. ${c.shortTitle}</span>
+              ${st.solved ? '<span>✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        pillsEl.querySelectorAll('[data-m2-pill]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            m2ActiveIdx = Number(btn.dataset.m2Pill);
+            sfx.click();
+            renderM2();
+          });
+        });
+
+        // Active Case Stage
+        const cur = COUNCIL_CASES[m2ActiveIdx];
+        const st = m2State[m2ActiveIdx];
+        const stageEl = document.getElementById('m2-case-stage');
+
+        stageEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-2xl shrink-0">${cur.icon}</div>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Карточка ${cur.id} из 6</div>
+                <h3 class="text-sm sm:text-base font-bold">${cur.event}</h3>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Part 1: Ancient -->
+              <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="text-xs font-bold text-[var(--warning)]">🔥 1. Древнее объяснение и обряд</div>
+                <p class="text-xs text-[var(--muted-foreground)]">${cur.ancientQ}</p>
+                <div class="space-y-1.5">
+                  ${cur.ancientOpts.map((opt, i) => {
+                    const selected = st.ancientPick === i;
+                    let style = '';
+                    if (st.solved && i === cur.ancientCorrect) {
+                      style = 'border-color: var(--success); background: color-mix(in srgb, var(--success) 13%, var(--card));';
+                    } else if (selected) {
+                      style = 'border-color: var(--primary); background: color-mix(in srgb, var(--primary) 13%, var(--card));';
+                    }
+                    return `
+                      <button data-m2-anc="${i}" type="button" ${st.solved ? 'disabled' : ''} style="${style}" class="w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs leading-relaxed transition cursor-pointer">
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Part 2: Modern -->
+              <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="text-xs font-bold text-[var(--primary)]">🔬 2. Современная наука</div>
+                <p class="text-xs text-[var(--muted-foreground)]">${cur.modernQ}</p>
+                <div class="space-y-1.5">
+                  ${cur.modernOpts.map((opt, i) => {
+                    const selected = st.modernPick === i;
+                    let style = '';
+                    if (st.solved && i === cur.modernCorrect) {
+                      style = 'border-color: var(--success); background: color-mix(in srgb, var(--success) 13%, var(--card));';
+                    } else if (selected) {
+                      style = 'border-color: var(--primary); background: color-mix(in srgb, var(--primary) 13%, var(--card));';
+                    }
+                    return `
+                      <button data-m2-mod="${i}" type="button" ${st.solved ? 'disabled' : ''} style="${style}" class="w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs leading-relaxed transition cursor-pointer">
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div id="m2-case-fb" class="${st.solved ? '' : 'hidden'} p-3 rounded-lg border text-xs leading-relaxed" style="${st.solved ? 'border-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--card));' : ''}">
+              ${st.solved ? `<strong class="text-[var(--success)]">✓ Отлично разобрано!</strong> ${cur.teacherKey}` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="text-xs text-[var(--muted-foreground)]">
+                ${st.solved ? 'Карточка засчитана!' : 'Выбери по одному ответу в обоих столбцах и нажми «Проверить».'}
+              </div>
+              <div class="flex items-center gap-2">
+                ${!st.solved ? `
+                  <button id="m2-check-case" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                    Проверить ответ
+                  </button>
+                ` : (m2ActiveIdx < COUNCIL_CASES.length - 1 ? `
+                  <button id="m2-next-case" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                    Следующая карточка →
+                  </button>
+                ` : '')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        stageEl.querySelectorAll('[data-m2-anc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (st.solved) return;
+            st.ancientPick = Number(btn.dataset.m2Anc);
+            sfx.click();
+            renderM2();
+          });
+        });
+
+        stageEl.querySelectorAll('[data-m2-mod]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (st.solved) return;
+            st.modernPick = Number(btn.dataset.m2Mod);
+            sfx.click();
+            renderM2();
+          });
+        });
+
+        const checkBtn = document.getElementById('m2-check-case');
+        if (checkBtn) {
+          checkBtn.addEventListener('click', () => {
+            const fb = document.getElementById('m2-case-fb');
+            if (st.ancientPick === null || st.modernPick === null) {
+              sfx.bad();
+              fb.classList.remove('hidden');
+              fb.style.borderColor = 'var(--warning)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--warning) 10%, var(--card))';
+              fb.innerHTML = 'Выбери ответ и для <strong>древних людей</strong>, и для <strong>современной науки</strong>!';
+              return;
+            }
+            const ancOk = st.ancientPick === cur.ancientCorrect;
+            const modOk = st.modernPick === cur.modernCorrect;
+            if (ancOk && modOk) {
+              st.solved = true;
+              const doneNow = m2State.filter(x => x.solved).length;
+              if (doneNow === COUNCIL_CASES.length) {
+                sfx.win();
+                const totalMistakes = m2State.reduce((acc, x) => acc + x.mistakes, 0);
+                const earned = totalMistakes <= 1 ? 3 : totalMistakes <= 4 ? 2 : 1;
+                if (earned > progress.m2) {
+                  progress.m2 = earned;
+                  saveProgress();
+                }
+              } else {
+                sfx.ok();
+              }
+              renderM2();
+            } else {
+              st.mistakes++;
+              sfx.bad();
+              fb.classList.remove('hidden');
+              fb.style.borderColor = 'var(--error)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--error) 10%, var(--card))';
+              const hint = !ancOk && !modOk
+                ? 'Проверь оба столбца: как верили древние люди в духов и что говорит наука сегодня?'
+                : !ancOk
+                  ? 'Современное объяснение верное, а вот древнее объяснение проверь ещё раз!'
+                  : 'Древнее объяснение верное, а вот научное объяснение проверь ещё раз!';
+              fb.innerHTML = `<strong class="text-[var(--error)]">Есть ошибка!</strong> ${hint}`;
+            }
+          });
+        }
+
+        const nextBtn = document.getElementById('m2-next-case');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            sfx.click();
+            m2ActiveIdx = Math.min(COUNCIL_CASES.length - 1, m2ActiveIdx + 1);
+            renderM2();
+          });
+        }
+
+        // Summary if all 6 solved
+        const summaryEl = document.getElementById('m2-summary');
+        if (solvedCount === COUNCIL_CASES.length) {
+          const totalMistakes = m2State.reduce((acc, x) => acc + x.mistakes, 0);
+          const earned = totalMistakes <= 1 ? 3 : totalMistakes <= 4 ? 2 : 1;
+          summaryEl.classList.remove('hidden');
+          summaryEl.style.borderColor = 'var(--success)';
+          summaryEl.style.backgroundColor = 'color-mix(in srgb, var(--success) 10%, var(--card))';
+          summaryEl.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-[var(--success)]">✓ Совет старейшин завершён! Все 6 карточек разобраны.</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Ошибок при проверке: ${totalMistakes}. ${earned < 3 ? 'Пройди с 0–1 ошибкой, чтобы получить все 3 звезды!' : 'Превосходный результат!'}</div>
+              </div>
+              <div class="text-lg text-[var(--warning)] font-bold">${starsString(earned)}</div>
+            </div>
+          `;
+        } else {
+          summaryEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('m2-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetM2();
+      });
+
+      // Classroom Mode Panel (Timer + Role Cards + Teacher Key)
+      let classTimerSec = 240;
+      let classTimerInitial = 240;
+      let classTimerInterval = null;
+      let selectedClassCard = 0;
+      let showTeacherKey = false;
+
+      function formatMMSS(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function renderClassTimer() {
+        document.getElementById('class-timer-display').textContent = formatMMSS(classTimerSec);
+      }
+
+      function renderClassroomCards() {
+        const grid = document.getElementById('class-cards-grid');
+        grid.innerHTML = COUNCIL_CASES.map((c, i) => {
+          const act = i === selectedClassCard;
+          return `
+            <button data-cc="${i}" type="button" class="p-2 rounded-lg border text-left text-xs font-semibold transition cursor-pointer ${act ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'}">
+              <span>${c.icon} №${c.id}</span>
+              <div class="truncate font-normal opacity-90">${c.shortTitle}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-cc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedClassCard = Number(btn.dataset.cc);
+            sfx.click();
+            renderClassroomCards();
+          });
+        });
+
+        const cur = COUNCIL_CASES[selectedClassCard];
+        document.getElementById('class-card-detail').innerHTML = `
+          <div class="flex items-center gap-2 font-bold text-sm">
+            <span>${cur.icon}</span>
+            <span>Карточка ${cur.id}: ${cur.event}</span>
+          </div>
+          <div class="space-y-1 text-xs text-[var(--muted-foreground)]">
+            <div><strong class="text-[var(--foreground)]">Вопрос 1 (базовый):</strong> Как древние люди объяснили бы это событие и что бы они сделали? (2 предложения)</div>
+            <div><strong class="text-[var(--foreground)]">Вопрос 2*:</strong> Как мы объясняем это событие сегодня? Чем наше объяснение отличается от древнего?</div>
+          </div>
+          ${showTeacherKey ? `
+            <div class="p-2.5 rounded-lg border text-xs" style="border-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--card));">
+              <strong class="text-[var(--success)]">🔑 Ключ для учителя:</strong> ${cur.teacherKey}
+            </div>
+          ` : ''}
+        `;
+
+        document.getElementById('teacher-key-toggle').textContent = showTeacherKey ? '🙈 Скрыть ключ учителя' : '🔑 Показать ключ учителя';
+      }
+
+      document.getElementById('toggle-class-mode').addEventListener('click', () => {
+        sfx.click();
+        const body = document.getElementById('class-mode-body');
+        const hidden = body.classList.toggle('hidden');
+        document.getElementById('toggle-class-mode').textContent = hidden ? 'Развернуть панель класса' : 'Свернуть панель класса';
+      });
+
+      document.querySelectorAll('.class-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.click();
+          if (classTimerInterval) { clearInterval(classTimerInterval); classTimerInterval = null; }
+          classTimerInitial = Number(btn.dataset.preset);
+          classTimerSec = classTimerInitial;
+          document.getElementById('class-timer-stage').textContent = btn.dataset.label;
+          renderClassTimer();
+        });
+      });
+
+      document.getElementById('class-timer-start').addEventListener('click', () => {
+        sfx.click();
+        if (classTimerInterval) {
+          clearInterval(classTimerInterval);
+          classTimerInterval = null;
+        } else {
+          if (classTimerSec <= 0) classTimerSec = classTimerInitial;
+          classTimerInterval = setInterval(() => {
+            classTimerSec--;
+            renderClassTimer();
+            if (classTimerSec <= 0) {
+              clearInterval(classTimerInterval);
+              classTimerInterval = null;
+              sfx.bell();
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('class-timer-reset').addEventListener('click', () => {
+        sfx.click();
+        if (classTimerInterval) { clearInterval(classTimerInterval); classTimerInterval = null; }
+        classTimerSec = classTimerInitial;
+        renderClassTimer();
+      });
+
+      document.getElementById('teacher-key-toggle').addEventListener('click', () => {
+        sfx.click();
+        showTeacherKey = !showTeacherKey;
+        renderClassroomCards();
+      });
+
+      // ============================================================
+      // 6. MISSION 3: FOUR ROOTS OF BELIEF (10 ITEMS CLASSIFICATION)
+      // ============================================================
+      const M3_CATS = [
+        { id: 'animism', icon: '🌊', name: 'Анимизм', hint: 'Душа у природы' },
+        { id: 'totemism', icon: '🐺', name: 'Тотемизм', hint: 'Животное-предок' },
+        { id: 'magic', icon: '🧿', name: 'Магия и амулеты', hint: 'Обряды и обереги' },
+        { id: 'ancestors', icon: '🪶', name: 'Культ предков', hint: 'Почитание умерших' }
+      ];
+
+      const M3_ITEMS = [
+        {
+          text: 'Охотник кланяется высокой горе и просит дух бурной реки не посылать наводнение на стоянку.',
+          cat: 'animism',
+          explain: 'Анимизм — вера в то, что у горы, реки, дерева и ветра есть живая душа.'
+        },
+        {
+          text: 'Племя называет себя «люди волка» и строго запрещает обижать волков, считая зверя своим предком.',
+          cat: 'totemism',
+          explain: 'Тотемизм — вера в животное или растение-предка (тотем), которого род бережёт.'
+        },
+        {
+          text: 'Перед охотой люди рисуют на стене пещеры быка и «поражают» рисунок копьём, чтобы охота удалась.',
+          cat: 'magic',
+          explain: 'Магия — попытка повлиять на мир с помощью особых действий и слов.'
+        },
+        {
+          text: 'Рядом с умершим сородичем кладут каменные орудия, украшения и посыпают тело красной охрой.',
+          cat: 'ancestors',
+          explain: 'Культ предков — люди верили, что после смерти жизнь продолжается и предки помогают роду.'
+        },
+        {
+          text: 'Мать вешает ребёнку на шею зуб хищного зверя и камень с дыркой, чтобы защитить от злых духов.',
+          cat: 'magic',
+          explain: 'Это амулет — предмет-оберег, защищающий от злых сил.'
+        },
+        {
+          text: 'После сильного урагана сородичи решили, что рассердились дух ветра и дух священного дерева.',
+          cat: 'animism',
+          explain: 'Анимизм: явления природы объясняли настроением живущих в них духов.'
+        },
+        {
+          text: 'В голодную зиму старейшины приходят к могиле умершего вождя и просят его помочь роду.',
+          cat: 'ancestors',
+          explain: 'Культ предков — почитание умерших родственников и обращение к ним за защитой.'
+        },
+        {
+          text: 'Род считает бурого медведя своим прародителем и хранителем, рассказывая детям легенды о нём.',
+          cat: 'totemism',
+          explain: 'Медведь здесь выступает тотемом — священным предком всего рода.'
+        },
+        {
+          text: 'Во время солнечного затмения люди громко стучат и кричат особые слова, чтобы прогнать тьму.',
+          cat: 'magic',
+          explain: 'Особые действия и заклинания, которыми пытаются изменить события, — это магия.'
+        },
+        {
+          text: 'Древние люди берегут горный родник, веря, что у чистой воды есть добрая душа.',
+          cat: 'animism',
+          explain: 'Анимизм — одушевление всей природы вокруг: воды, огня, леса и неба.'
+        }
+      ];
+
+      let m3Deck = [];
+      let m3Idx = 0;
+      let m3Score = 0;
+      let m3Streak = 0;
+      let m3Locked = false;
+
+      function resetM3() {
+        m3Deck = shuffle(M3_ITEMS);
+        m3Idx = 0;
+        m3Score = 0;
+        m3Streak = 0;
+        m3Locked = false;
+        renderM3();
+      }
+
+      function renderM3() {
+        document.getElementById('m3-index').textContent = Math.min(m3Idx + 1, m3Deck.length);
+        document.getElementById('m3-score').textContent = m3Score;
+        document.getElementById('m3-streak').textContent = m3Streak;
+
+        const stage = document.getElementById('m3-stage');
+
+        if (m3Idx >= m3Deck.length) {
+          const earned = m3Score >= 9 ? 3 : m3Score >= 7 ? 2 : m3Score >= 5 ? 1 : 0;
+          if (earned > progress.m3) {
+            progress.m3 = earned;
+            saveProgress();
+          }
+          if (earned >= 2) sfx.win();
+          stage.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">${earned >= 2 ? '🌿🏆' : '🌿'}</div>
+              <h3 class="text-base sm:text-lg font-bold">Испытание завершено: ${m3Score} из ${m3Deck.length}!</h3>
+              <div class="text-2xl text-[var(--warning)] tracking-widest">${starsString(earned)}</div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md mx-auto">
+                ${earned === 3 ? 'Прекрасно! Ты без труда различаешь анимизм, тотемизм, магию и культ предков!' : 'Хорошая попытка! Набери 9–10 верных ответов, чтобы собрать все 3 звезды.'}
+              </p>
+              <div class="flex justify-center gap-2 pt-1">
+                <button id="m3-restart" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">
+                  ↺ Пройти ещё раз
+                </button>
+                <button id="m3-next-tab" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                  К Ленте времени →
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('m3-restart').addEventListener('click', () => { sfx.click(); resetM3(); });
+          document.getElementById('m3-next-tab').addEventListener('click', () => switchTab('m4'));
+          return;
+        }
+
+        const item = m3Deck[m3Idx];
+        stage.innerHTML = `
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Ситуация ${m3Idx + 1} из ${m3Deck.length}</div>
+            <p class="text-sm sm:text-base font-bold leading-relaxed">${item.text}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${M3_CATS.map((cat, idx) => `
+                <button data-cat="${cat.id}" type="button" class="m3-cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-left transition cursor-pointer flex items-center gap-3">
+                  <span class="text-2xl shrink-0">${cat.icon}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-bold">${idx + 1}. ${cat.name}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${cat.hint}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+            <div id="m3-fb" class="hidden p-3 rounded-lg border text-xs sm:text-sm leading-relaxed"></div>
+            <div class="flex justify-end">
+              <button id="m3-next-btn" type="button" class="hidden px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                Следующая карточка →
+              </button>
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.m3-cat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (m3Locked) return;
+            m3Locked = true;
+            const pick = btn.dataset.cat;
+            const isOk = pick === item.cat;
+            const fb = document.getElementById('m3-fb');
+
+            stage.querySelectorAll('.m3-cat-btn').forEach(b => {
+              if (b.dataset.cat === item.cat) {
+                b.style.borderColor = 'var(--success)';
+                b.style.backgroundColor = 'color-mix(in srgb, var(--success) 13%, var(--card))';
+              } else if (b.dataset.cat === pick && !isOk) {
+                b.style.borderColor = 'var(--error)';
+                b.style.backgroundColor = 'color-mix(in srgb, var(--error) 13%, var(--card))';
+              }
+            });
+
+            if (isOk) {
+              m3Score++;
+              m3Streak++;
+              sfx.ok();
+              fb.style.borderColor = 'var(--success)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--success) 10%, var(--card))';
+              fb.innerHTML = `<strong class="text-[var(--success)]">✓ Верно!</strong> ${item.explain}`;
+            } else {
+              m3Streak = 0;
+              sfx.bad();
+              fb.style.borderColor = 'var(--error)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--error) 10%, var(--card))';
+              fb.innerHTML = `<strong class="text-[var(--error)]">✗ Не совсем!</strong> ${item.explain}`;
+            }
+
+            document.getElementById('m3-score').textContent = m3Score;
+            document.getElementById('m3-streak').textContent = m3Streak;
+            fb.classList.remove('hidden');
+            document.getElementById('m3-next-btn').classList.remove('hidden');
+          });
+        });
+
+        document.getElementById('m3-next-btn').addEventListener('click', () => {
+          sfx.click();
+          m3Idx++;
+          m3Locked = false;
+          renderM3();
+        });
+      }
+
+      // ============================================================
+      // 7. MISSION 4: TIMELINE (4 DATES) + BONUS ODD ONE OUT
+      // ============================================================
+      const TL_EVENTS = [
+        { id: 'burials', date: 'около 100 тыс. лет назад', label: 'Первые погребения умерших' },
+        { id: 'caves', date: 'около 40 тыс. лет назад', label: 'Первые рисунки на стенах пещер' },
+        { id: 'lascaux', date: 'около 17 тыс. лет назад', label: 'Рисунки в пещере Ласко (Франция)' },
+        { id: 'saimaa', date: 'II–I тыс. до н. э.', label: 'Большинство петроглифов Саймалуу-Таша' }
+      ];
+
+      const ODD_WORDS = [
+        { id: 'totem', icon: '🐺', word: 'Тотем', odd: false },
+        { id: 'amulet', icon: '🧿', word: 'Амулет', odd: false },
+        { id: 'magic', icon: '✨', word: 'Магия', odd: false },
+        { id: 'handaxe', icon: '🪨', word: 'Рубило', odd: true }
+      ];
+
+      let tlBankOrder = [];
+      let tlPlaced = {}; // slotId -> eventId
+      let tlSelectedEvent = null;
+      let tlLastCorrect = 0;
+      let oddSolved = false;
+
+      function updateM4Stars() {
+        let earned = 0;
+        if (tlLastCorrect === TL_EVENTS.length && oddSolved) earned = 3;
+        else if (tlLastCorrect === TL_EVENTS.length || (tlLastCorrect >= 3 && oddSolved)) earned = 2;
+        else if (tlLastCorrect >= 2) earned = 1;
+        if (earned > progress.m4) {
+          progress.m4 = earned;
+          saveProgress();
+        }
+      }
+
+      function resetM4() {
+        tlBankOrder = shuffle(TL_EVENTS.map(e => e.id));
+        tlPlaced = {};
+        tlSelectedEvent = null;
+        tlLastCorrect = 0;
+        oddSolved = false;
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.add('hidden');
+        fb.innerHTML = '';
+        renderTimeline();
+        renderOddChallenge();
+      }
+
+      function renderTimeline() {
+        const bankEl = document.getElementById('tl-bank');
+        const placedIds = new Set(Object.values(tlPlaced));
+        const unplaced = tlBankOrder.filter(id => !placedIds.has(id));
+
+        if (unplaced.length === 0) {
+          bankEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)] py-1">Все карточки расставлены! Нажми «Проверить».</span>`;
+        } else {
+          bankEl.innerHTML = unplaced.map(id => {
+            const ev = TL_EVENTS.find(e => e.id === id);
+            const sel = tlSelectedEvent === id;
+            return `
+              <button draggable="true" data-tl-card="${id}" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-grab active:cursor-grabbing ${sel ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                ${ev.label}
+              </button>
+            `;
+          }).join('');
+        }
+
+        const slotsEl = document.getElementById('tl-slots');
+        slotsEl.innerHTML = TL_EVENTS.map(slot => {
+          const assignedId = tlPlaced[slot.id];
+          const assignedEv = assignedId ? TL_EVENTS.find(e => e.id === assignedId) : null;
+          return `
+            <div data-tl-slot="${slot.id}" class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] transition cursor-pointer hover:border-[var(--primary)]">
+              <div class="sm:w-56 shrink-0 font-bold text-xs sm:text-sm text-[var(--primary)] tabular-nums">${slot.date}</div>
+              <div class="flex-1 min-h-[36px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border ${assignedEv ? 'bg-[var(--card)] border-[var(--border)]' : 'border-dashed border-[var(--border)] text-[var(--muted-foreground)]'} text-xs sm:text-sm">
+                <span>${assignedEv ? assignedEv.label : 'Нажми или перетащи сюда событие…'}</span>
+                ${assignedEv ? `<button data-tl-clear="${slot.id}" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 cursor-pointer" title="Убрать">✕</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Card clicks & dragstart
+        bankEl.querySelectorAll('[data-tl-card]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.tlCard;
+            tlSelectedEvent = tlSelectedEvent === id ? null : id;
+            sfx.click();
+            renderTimeline();
+          });
+          btn.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', btn.dataset.tlCard);
+            tlSelectedEvent = btn.dataset.tlCard;
+          });
+        });
+
+        // Slot clicks & drop
+        slotsEl.querySelectorAll('[data-tl-slot]').forEach(slotEl => {
+          const slotId = slotEl.dataset.tlSlot;
+          slotEl.addEventListener('click', e => {
+            if (e.target.closest('[data-tl-clear]')) return;
+            if (!tlSelectedEvent) return;
+            for (const k of Object.keys(tlPlaced)) {
+              if (tlPlaced[k] === tlSelectedEvent) delete tlPlaced[k];
+            }
+            tlPlaced[slotId] = tlSelectedEvent;
+            tlSelectedEvent = null;
+            sfx.click();
+            renderTimeline();
+          });
+          slotEl.addEventListener('dragover', e => {
+            e.preventDefault();
+            slotEl.classList.add('drag-over');
+          });
+          slotEl.addEventListener('dragleave', () => slotEl.classList.remove('drag-over'));
+          slotEl.addEventListener('drop', e => {
+            e.preventDefault();
+            slotEl.classList.remove('drag-over');
+            const evId = e.dataTransfer.getData('text/plain') || tlSelectedEvent;
+            if (!evId) return;
+            for (const k of Object.keys(tlPlaced)) {
+              if (tlPlaced[k] === evId) delete tlPlaced[k];
+            }
+            tlPlaced[slotId] = evId;
+            tlSelectedEvent = null;
+            sfx.click();
+            renderTimeline();
+          });
+        });
+
+        slotsEl.querySelectorAll('[data-tl-clear]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            delete tlPlaced[btn.dataset.tlClear];
+            sfx.click();
+            renderTimeline();
+          });
+        });
+      }
+
+      document.getElementById('tl-check-btn').addEventListener('click', () => {
+        let correct = 0;
+        const slotsEl = document.getElementById('tl-slots');
+        TL_EVENTS.forEach(slot => {
+          const row = slotsEl.querySelector(`[data-tl-slot="${slot.id}"]`);
+          const isOk = tlPlaced[slot.id] === slot.id;
+          if (isOk) correct++;
+          if (row) {
+            row.style.borderColor = isOk ? 'var(--success)' : 'var(--error)';
+          }
+        });
+
+        tlLastCorrect = correct;
+        updateM4Stars();
+
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.remove('hidden');
+        if (correct === TL_EVENTS.length) {
+          sfx.win();
+          fb.style.borderColor = 'var(--success)';
+          fb.style.backgroundColor = 'color-mix(in srgb, var(--success) 10%, var(--card))';
+          fb.innerHTML = `<strong class="text-[var(--success)]">✓ Все 4 даты расставлены идеально!</strong> ${oddSolved ? 'И бонус «Найди лишнее» решён — ты заработал 3 звезды!' : 'Реши ещё мини-задание «Найди лишнее» ниже, чтобы получить 3-ю звезду!'}`;
+        } else {
+          sfx.bad();
+          fb.style.borderColor = 'var(--warning)';
+          fb.style.backgroundColor = 'color-mix(in srgb, var(--warning) 10%, var(--card))';
+          fb.innerHTML = `<strong class="text-[var(--warning)]">Верно: ${correct} из ${TL_EVENTS.length}.</strong> Подсказка: сначала появились погребения (100 тыс.), затем первые пещерные рисунки (40 тыс.), потом Ласко (17 тыс.), а позже всего — петроглифы Саймалуу-Таша (II–I тыс. до н. э.).`;
+        }
+      });
+
+      document.getElementById('tl-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        tlBankOrder = shuffle(TL_EVENTS.map(e => e.id));
+        tlPlaced = {};
+        tlSelectedEvent = null;
+        tlLastCorrect = 0;
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.add('hidden');
+        renderTimeline();
+      });
+
+      function renderOddChallenge() {
+        const grid = document.getElementById('odd-grid');
+        const badge = document.getElementById('odd-status-badge');
+        const fb = document.getElementById('odd-feedback');
+
+        badge.textContent = oddSolved ? '✓ Решено (+бонус)' : 'Не решено';
+        badge.style.color = oddSolved ? 'var(--success)' : 'var(--muted-foreground)';
+        badge.style.borderColor = oddSolved ? 'var(--success)' : 'var(--border)';
+
+        grid.innerHTML = ODD_WORDS.map(w => {
+          const style = oddSolved && w.odd
+            ? 'border-color: var(--success); background: color-mix(in srgb, var(--success) 14%, var(--card));'
+            : '';
+          return `
+            <button data-odd="${w.id}" type="button" style="${style}" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-center space-y-1 transition cursor-pointer">
+              <div class="text-2xl">${w.icon}</div>
+              <div class="text-xs sm:text-sm font-bold">${w.word}</div>
+            </button>
+          `;
+        }).join('');
+
+        if (!oddSolved) {
+          fb.classList.add('hidden');
+        }
+
+        grid.querySelectorAll('[data-odd]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (oddSolved) return;
+            const w = ODD_WORDS.find(x => x.id === btn.dataset.odd);
+            fb.classList.remove('hidden');
+            if (w.odd) {
+              oddSolved = true;
+              sfx.win();
+              updateM4Stars();
+              fb.style.borderColor = 'var(--success)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--success) 10%, var(--card))';
+              fb.innerHTML = `<strong class="text-[var(--success)]">✓ Точно! Лишнее — «Рубило»!</strong> Рубило — это каменное орудие труда, а тотем, амулет и магия относятся к первобытным религиозным верованиям.`;
+              renderOddChallenge();
+            } else {
+              sfx.bad();
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 340);
+              fb.style.borderColor = 'var(--error)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--error) 10%, var(--card))';
+              fb.innerHTML = `<strong class="text-[var(--error)]">Не-а!</strong> «${w.word}» связано с древними верованиями. Ищи предмет из темы про орудия труда!`;
+            }
+          });
+        });
+      }
+
+      // ============================================================
+      // 8. MISSION 5: BLITZ (8 TRUE/FALSE) & TERMS (7 CONCEPTS)
+      // ============================================================
+      const BLITZ_TF = [
+        {
+          q: 'Древние люди считали, что у реки и горы есть душа.',
+          ans: true,
+          explain: 'Верю! Такая вера в то, что у всего вокруг есть душа, называется анимизм.'
+        },
+        {
+          q: 'Тотем — это каменное орудие труда.',
+          ans: false,
+          explain: 'Не верю! Тотем — это животное или растение, которое род считал своим предком.'
+        },
+        {
+          q: 'Перед охотой люди рисовали зверя и «поражали» рисунок.',
+          ans: true,
+          explain: 'Верю! Это охотничья магия: люди верили, что так настоящая охота будет удачной.'
+        },
+        {
+          q: 'Первые погребения появились 100 лет назад.',
+          ans: false,
+          explain: 'Не верю! Первые погребения умерших появились около 100 тысяч лет назад.'
+        },
+        {
+          q: 'В Саймалуу-Таше больше 10 тысяч петроглифов.',
+          ans: true,
+          explain: 'Верю! В горах Джалал-Абадской области на высоте около 3000 м сохранилось свыше 10 тысяч рисунков на камнях.'
+        },
+        {
+          q: 'Амулет должен был приносить беду.',
+          ans: false,
+          explain: 'Не верю! Наоборот, амулет — это предмет-оберег, который защищал человека от злых сил.'
+        },
+        {
+          q: 'Рисунки пещеры Ласко находятся во Франции.',
+          ans: true,
+          explain: 'Верю! Знаменитые пещерные рисунки быков, оленей и лошадей в Ласко находятся во Франции (ок. 17 тыс. лет назад).'
+        },
+        {
+          q: 'Шаман — это охотник на мамонтов.',
+          ans: false,
+          explain: 'Не верю! Шаман — это человек, которого считали посредником между людьми и миром духов.'
+        }
+      ];
+
+      const TERMS_DATA = [
+        { term: 'Религия', def: 'вера в сверхъестественные силы — богов, духов' },
+        { term: 'Анимизм', def: 'вера в то, что у всего вокруг есть душа' },
+        { term: 'Тотем', def: 'животное или растение, которое род считал своим предком' },
+        { term: 'Магия', def: 'попытка повлиять на мир особыми действиями и словами' },
+        { term: 'Амулет', def: 'предмет-оберег от злых сил' },
+        { term: 'Культ предков', def: 'почитание умерших родственников' },
+        { term: 'Петроглиф', def: 'рисунок, выбитый на камне' }
+      ];
+
+      function switchBlitzSub(sub) {
+        const isTF = sub === 'tf';
+        document.getElementById('blitz-tf-panel').classList.toggle('hidden', !isTF);
+        document.getElementById('blitz-terms-panel').classList.toggle('hidden', isTF);
+
+        const tfBtn = document.getElementById('sub-tf-btn');
+        const trBtn = document.getElementById('sub-terms-btn');
+
+        tfBtn.className = `px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ${isTF ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+        trBtn.className = `px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ${!isTF ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      }
+
+      document.getElementById('sub-tf-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('tf'); });
+      document.getElementById('sub-terms-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+
+      // Sub-tab 1: True/False
+      let tfIdx = 0;
+      let tfScore = 0;
+      let tfLocked = false;
+
+      function resetBlitzTF() {
+        tfIdx = 0;
+        tfScore = 0;
+        tfLocked = false;
+        renderBlitzTF();
+      }
+
+      function renderBlitzTF() {
+        const panel = document.getElementById('blitz-tf-panel');
+        if (tfIdx >= BLITZ_TF.length) {
+          const earned = tfScore >= 7 ? 2 : tfScore >= 5 ? 1 : 0;
+          if (earned > progress.blitzTF) {
+            progress.blitzTF = earned;
+            saveProgress();
+          }
+          if (earned > 0) sfx.win();
+          panel.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">${earned === 2 ? '⚡🏆' : '⚡'}</div>
+              <h3 class="text-base sm:text-lg font-bold">Блиц «Верю — не верю»: ${tfScore} из ${BLITZ_TF.length}!</h3>
+              <div class="text-xl text-[var(--warning)] font-bold">${'★'.repeat(earned)}${'☆'.repeat(2 - earned)} (до 2★ за блиц)</div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                ${progress.blitzTerms === 0 ? 'Теперь перейди в «Словарь (7 понятий)», чтобы заработать 3-ю звезду этого раздела!' : 'Отличная работа! Все знания урока закреплены.'}
+              </p>
+              <div class="flex justify-center gap-2">
+                <button id="tf-restart" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">↺ Ещё раз</button>
+                <button id="tf-to-terms" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">Словарь (7 понятий) →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('tf-restart').addEventListener('click', () => { sfx.click(); resetBlitzTF(); });
+          document.getElementById('tf-to-terms').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+          return;
+        }
+
+        const item = BLITZ_TF[tfIdx];
+        panel.innerHTML = `
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] font-semibold tabular-nums">
+              <span>Утверждение ${tfIdx + 1} из ${BLITZ_TF.length}</span>
+              <span>Верно: <strong class="text-[var(--success)]">${tfScore}</strong></span>
+            </div>
+            <p class="text-base sm:text-lg font-bold leading-snug">«${item.q}»</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button data-tf="true" type="button" class="py-3 px-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)] font-bold text-sm transition cursor-pointer">
+                👍 Верю
+              </button>
+              <button data-tf="false" type="button" class="py-3 px-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] font-bold text-sm transition cursor-pointer">
+                👎 Не верю
+              </button>
+            </div>
+            <div id="tf-fb" class="hidden p-3 rounded-lg border text-xs sm:text-sm leading-relaxed"></div>
+            <div class="flex justify-end">
+              <button id="tf-next" type="button" class="hidden px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                Дальше →
+              </button>
+            </div>
+          </div>
+        `;
+
+        panel.querySelectorAll('[data-tf]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (tfLocked) return;
+            tfLocked = true;
+            const pick = btn.dataset.tf === 'true';
+            const isOk = pick === item.ans;
+            const fb = document.getElementById('tf-fb');
+
+            if (isOk) {
+              tfScore++;
+              sfx.ok();
+              btn.style.borderColor = 'var(--success)';
+              btn.style.backgroundColor = 'color-mix(in srgb, var(--success) 14%, var(--card))';
+              fb.style.borderColor = 'var(--success)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--success) 10%, var(--card))';
+              fb.innerHTML = `<strong class="text-[var(--success)]">✓ Правильно!</strong> ${item.explain}`;
+            } else {
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.style.backgroundColor = 'color-mix(in srgb, var(--error) 14%, var(--card))';
+              fb.style.borderColor = 'var(--error)';
+              fb.style.backgroundColor = 'color-mix(in srgb, var(--error) 10%, var(--card))';
+              fb.innerHTML = `<strong class="text-[var(--error)]">✗ Ошибка!</strong> ${item.explain}`;
+            }
+
+            fb.classList.remove('hidden');
+            document.getElementById('tf-next').classList.remove('hidden');
+          });
+        });
+
+        document.getElementById('tf-next').addEventListener('click', () => {
+          sfx.click();
+          tfIdx++;
+          tfLocked = false;
+          renderBlitzTF();
+        });
+      }
+
+      // Sub-tab 2: Terms Matching (7 concepts)
+      let shuffledTerms = [];
+      let shuffledDefs = [];
+      let selectedTerm = null;
+      let matchedTerms = new Set();
+      let termsMistakes = 0;
+
+      function resetBlitzTerms() {
+        shuffledTerms = shuffle(TERMS_DATA);
+        shuffledDefs = shuffle(TERMS_DATA);
+        selectedTerm = null;
+        matchedTerms = new Set();
+        termsMistakes = 0;
+        renderBlitzTerms();
+      }
+
+      function renderBlitzTerms() {
+        const panel = document.getElementById('blitz-terms-panel');
+        const allDone = matchedTerms.size === TERMS_DATA.length;
+        if (allDone && progress.blitzTerms < 1) {
+          progress.blitzTerms = 1;
+          saveProgress();
+        }
+
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">Сначала нажми на <strong>понятие слева</strong>, затем на подходящее <strong>объяснение справа</strong>.</span>
+            <div class="flex items-center gap-2 font-semibold tabular-nums">
+              <span>Найдено: <strong class="text-[var(--success)]">${matchedTerms.size} / ${TERMS_DATA.length}</strong></span>
+              <button id="terms-reset" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">↺ Заново</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Понятия</div>
+              ${shuffledTerms.map(t => {
+                const done = matchedTerms.has(t.term);
+                const sel = selectedTerm === t.term;
+                let style = '';
+                if (done) style = 'border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--card)); opacity: 0.75;';
+                else if (sel) style = 'border-color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, var(--card));';
+                return `
+                  <button data-term="${t.term}" type="button" ${done ? 'disabled' : ''} style="${style}" class="term-btn w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm font-bold transition cursor-pointer flex items-center justify-between">
+                    <span>${t.term}</span>
+                    ${done ? '<span class="text-[var(--success)]">✓</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Значения</div>
+              ${shuffledDefs.map(t => {
+                const done = matchedTerms.has(t.term);
+                const style = done ? 'border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--card)); opacity: 0.75;' : '';
+                return `
+                  <button data-def-term="${t.term}" type="button" ${done ? 'disabled' : ''} style="${style}" class="def-btn w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer leading-snug">
+                    ${done ? `<strong class="text-[var(--success)]">${t.term}:</strong> ` : ''}${t.def}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${allDone ? `
+            <div class="p-4 rounded-xl border text-center space-y-1 card-pop" style="border-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--card));">
+              <div class="text-sm sm:text-base font-bold text-[var(--success)]">★ Все 7 понятий собраны верно!</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Ошибок: ${termsMistakes}. Ты получил звезду за словарь урока!</div>
+            </div>
+          ` : ''}
+        `;
+
+        panel.querySelectorAll('.term-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTerm = btn.dataset.term;
+            sfx.click();
+            renderBlitzTerms();
+          });
+        });
+
+        panel.querySelectorAll('.def-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!selectedTerm) {
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+              return;
+            }
+            if (btn.dataset.defTerm === selectedTerm) {
+              matchedTerms.add(selectedTerm);
+              selectedTerm = null;
+              if (matchedTerms.size === TERMS_DATA.length) sfx.win();
+              else sfx.ok();
+              renderBlitzTerms();
+            } else {
+              termsMistakes++;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => {
+                btn.style.borderColor = '';
+                btn.classList.remove('shake');
+              }, 400);
+            }
+          });
+        });
+
+        const resetBtn = document.getElementById('terms-reset');
+        if (resetBtn) resetBtn.addEventListener('click', () => { sfx.click(); resetBlitzTerms(); });
+      }
+
+      // ============================================================
+      // 9. INIT & STANDALONE THEME TOGGLE
+      // ============================================================
+      loadProgress();
+      renderProgressUI();
+      switchTab('hub');
+      m1InitScreen();
+      resetM2();
+      renderClassTimer();
+      renderClassroomCards();
+      resetM3();
+      resetM4();
+      switchBlitzSub('tf');
+      resetBlitzTF();
+      resetBlitzTerms();
+
+      // Standalone theme toggle synced via localStorage key 'hist_theme'
+      (function () {
+        const root = document.documentElement;
+        const stored = (() => { try { return localStorage.getItem('hist_theme'); } catch (e) { return null; } })();
+        if (stored === 'dark' || stored === 'light') {
+          root.classList.add(stored);
+        } else if (window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('light');
+        } else {
+          root.classList.add('dark');
+        }
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const isDark = root.classList.contains('dark');
+            root.classList.toggle('dark', !isDark);
+            root.classList.toggle('light', isDark);
+            try { localStorage.setItem('hist_theme', isDark ? 'light' : 'dark'); } catch (e) {}
+            window.dispatchEvent(new Event('themechange'));
+          });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

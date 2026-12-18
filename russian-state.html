@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Собирание земель — Централизованное Русское государство (7Б)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f6fa;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e6ef;
+      --border: #d5dbe7;
+      --foreground: #171a22;
+      --muted-foreground: #5c6475;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2fb;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --background: #111319;
+        --content: #181b23;
+        --card: #1b1f29;
+        --card-border: #2a3040;
+        --border: #2f3647;
+        --foreground: #f1f4f9;
+        --muted-foreground: #9ca5b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #232837;
+        --secondary-foreground: #e5eaf3;
+        --accent: #1e3a5f;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    :root.dark {
+      --background: #111319;
+      --content: #181b23;
+      --card: #1b1f29;
+      --card-border: #2a3040;
+      --border: #2f3647;
+      --foreground: #f1f4f9;
+      --muted-foreground: #9ca5b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #232837;
+      --secondary-foreground: #e5eaf3;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+
+    * { box-sizing: border-box; }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .card-pop { animation: cardPop 0.22s ease-out; }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .shake { animation: shakeAnim 0.32s ease-in-out; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card)) !important;
+    }
+    canvas { touch-action: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-4">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <!-- Kremlin Tower & Crown Emblem SVG -->
+          <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 5l4 7h-8l4-7z"/>
+            <path d="M13 12h10v6H13z"/>
+            <path d="M9 18h18v12H9z"/>
+            <path d="M15 30v-6a3 3 0 0 1 6 0v6"/>
+            <path d="M6 30h24"/>
+            <path d="M9 15v3M27 15v3"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Собирание земель</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">7Б · Русское государство (XV–XVI вв.)</span>
+          </div>
+          <p id="rank-label" class="text-xs text-[var(--muted-foreground)] truncate">Звание: Гонец княжества</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold tabular-nums" title="Собранные звёзды">
+          <span class="text-[var(--warning)]" aria-hidden="true">★</span>
+          <span id="total-stars">0</span>
+          <span class="text-[var(--muted-foreground)]">/ 15</span>
+        </div>
+        <a href="./index.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition no-underline text-[var(--foreground)]">← Игры</a>
+        <button id="theme-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer" title="Переключить светлую/тёмную тему">🌓</button>
+        <button id="sound-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5" title="Включить или выключить звук">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hidden sm:inline" id="sound-text">Звук</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1" aria-label="Разделы игры">
+      <button data-tab="hub" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🏰</span><span>Главная</span>
+      </button>
+      <button data-tab="m1" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🗺️</span><span>Путь к единой Руси</span>
+      </button>
+      <button data-tab="m2" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>⚖️</span><span>Кто за Москву?</span>
+      </button>
+      <button data-tab="m3" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>💡</span><span>Пять причин</span>
+      </button>
+      <button data-tab="m4" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>📜</span><span>Лента времени</span>
+      </button>
+      <button data-tab="blitz" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>⚡</span><span>Блиц и словарь</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB: HUB ==================== -->
+    <section id="tab-hub" class="tab-panel space-y-4 card-pop">
+      <!-- Problem Question Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Проблемный вопрос урока</div>
+            <h2 class="text-base sm:text-xl font-bold leading-snug">
+              Почему именно Москва смогла объединить русские земли и освободиться от власти Орды?
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Пройди пять испытаний от возвышения Москвы и Куликова поля до Стояния на Угре и Судебника Ивана III, собери 15 звёзд и раскрой секрет единой Руси.
+            </p>
+          </div>
+          <button id="toggle-answer-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+            💡 Подсказка к ответу
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">Общий прогресс собирания земель</span>
+            <span id="hub-progress-text" class="font-semibold tabular-nums">0% · 0 из 5 испытаний</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div id="hub-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Synthesis Answer -->
+        <div id="problem-answer-box" class="hidden pt-3 border-t border-[var(--card-border)] space-y-2">
+          <div class="text-xs font-semibold text-[var(--success)]">Главный вывод урока (проверь себя!):</div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">1. Выгодное место и богатство:</strong> Москва стояла на торговых путях в центре Руси под защитой лесов, собирала дань для Орды и копила средства.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">2. Духовный центр (1325):</strong> в Москву переехал митрополит — глава Русской церкви, что укрепило её авторитет.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">3. Военная слава (1380):</strong> Дмитрий Донской разбил Мамая на Куликовом поле — Москва стала лидером борьбы против Орды.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">4. Политика Ивана III (1462–1505):</strong> присоединил Новгород (1478) и Тверь (1485), добился конца ига на Угре (1480) и издал Судебник (1497).
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] sm:col-span-2 lg:col-span-2">
+              <strong class="text-[var(--foreground)]">5. Завершение объединения (1510–1521):</strong> Василий III присоединил Псков, Смоленск и Рязань — раздробленные княжества стали единым централизованным Русским государством.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5 Mission Cards + Study Notes Card -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Mission 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🗺️</span>
+              <span id="stars-m1" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">1. Путь к единой Руси</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Интерактивная экспедиция на карте: проведи великокняжеского гонца через 4 эпохи, собери грамоты и печати, обходя дозоры и заставы!
+            </p>
+          </div>
+          <button data-goto="m1" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+            Отправиться в путь!
+          </button>
+        </div>
+
+        <!-- Mission 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">⚖️</span>
+              <span id="stars-m2" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">2. Кто за Москву?</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              6 героев XV века — от Ивана III и митрополита до новгородского боярина и хана Ахмата. Реши, кому выгодно объединение, и объясни почему! Внутри — режим для урока.
+            </p>
+          </div>
+          <button data-goto="m2" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Выслушать героев
+          </button>
+        </div>
+
+        <!-- Mission 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">💡</span>
+              <span id="stars-m3" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">3. Пять причин возвышения</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Отдели 5 настоящих причин возвышения Москвы от 5 исторических ловушек и проголосуй, какая причина была самой решающей!
+            </p>
+          </div>
+          <button data-goto="m3" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Найти 5 причин
+          </button>
+        </div>
+
+        <!-- Mission 4 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📜</span>
+              <span id="stars-m4" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">4. Лента времени</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Расставь все 7 дат урока (1325, 1380, 1462–1505, 1478, 1480, 1497, 1510–1521) в верном порядке и реши бонус «Найди лишнее»!
+            </p>
+          </div>
+          <button data-goto="m4" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Собрать даты
+          </button>
+        </div>
+
+        <!-- Mission 5 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">⚡</span>
+              <span id="stars-blitz" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">5. Блиц и словарь</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Игра «Верю — не верю» (8 утверждений урока с разбором) + сопоставление всех 7 ключевых понятий в тетрадь.
+            </p>
+          </div>
+          <button data-goto="blitz" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Пройти блиц
+          </button>
+        </div>
+
+        <!-- Study Notes Card -->
+        <div class="bg-[var(--card)] border border-dashed border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📖</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Памятка</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">Краткий конспект урока</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Все 7 дат, 7 ключевых понятий и главные дела Ивана III и Василия III — удобно повторить перед проверкой.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="open-notes-btn" type="button" class="flex-1 py-2 px-3 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition cursor-pointer">
+              Открыть конспект
+            </button>
+            <button id="reset-progress-btn" type="button" class="py-2 px-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--error)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] transition cursor-pointer" title="Сбросить весь прогресс">
+              ↺
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Study Notes -->
+      <div id="study-notes-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 card-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">📖 Краткий конспект: Централизованное Русское государство (XV–XVI вв.)</h3>
+          <button id="close-notes-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Скрыть</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые даты (7 дат)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">1325</strong> — митрополит переезжает в Москву (духовный центр).</li>
+              <li><strong class="text-[var(--foreground)]">1380</strong> — Куликовская битва (Дмитрий Донской разбил Мамая).</li>
+              <li><strong class="text-[var(--foreground)]">1462–1505</strong> — правление Ивана III («государь всея Руси»).</li>
+              <li><strong class="text-[var(--foreground)]">1478</strong> — присоединение Новгорода (вечевой колокол увезли в Москву).</li>
+              <li><strong class="text-[var(--foreground)]">1480</strong> — Стояние на реке Угре, конец ордынского ига.</li>
+              <li><strong class="text-[var(--foreground)]">1497</strong> — Судебник Ивана III (первый общий свод законов, Юрьев день).</li>
+              <li><strong class="text-[var(--foreground)]">1510–1521</strong> — Василий III присоединяет Псков (1510), Смоленск (1514), Рязань (1521).</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые понятия (7 терминов)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Централизованное государство</strong> — единая страна с одной властью и общими законами.</li>
+              <li><strong class="text-[var(--foreground)]">Иго</strong> — зависимость от завоевателей, обязанность платить им дань.</li>
+              <li><strong class="text-[var(--foreground)]">Ярлык</strong> — ханская грамота на право княжить.</li>
+              <li><strong class="text-[var(--foreground)]">Судебник</strong> — свод законов.</li>
+              <li><strong class="text-[var(--foreground)]">Юрьев день</strong> — 26 ноября — время, когда крестьянин мог уйти к другому владельцу (неделю до и неделю после).</li>
+              <li><strong class="text-[var(--foreground)]">Поместье</strong> — земля, которую давали дворянину за службу.</li>
+              <li><strong class="text-[var(--foreground)]">Боярская дума</strong> — совет знати при государе.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">👑 Иван III (1462–1505):</strong> присоединил Ярославль, Ростов, Новгород (1478) и Тверь (1485). В 1480 г. положил конец ордынскому игу на реке Угре без кровопролитной битвы. Женился на византийской царевне Софье Палеолог, утвердил герб — двуглавого орла — и титул «государь всея Руси». Итальянские мастера возвели новый кирпичный Кремль и Успенский собор.
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">🏰 Василий III (1505–1533):</strong> сын Ивана III, довёл объединение русских земель до конца — присоединил Псков (1510), Смоленск (1514) и Рязань (1521). Управление страной опиралось на единые законы Судебника, Боярскую думу и служилых дворян с поместьями.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: M1 CANVAS EXPEDITION ==================== -->
+    <section id="tab-m1" class="tab-panel hidden space-y-3 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <!-- Top HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">🗺️ Путь к единой Руси (XIV–XVI вв.)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Нажимай/удерживай точку на карте (или WASD / стрелки), собери 3 грамоты и дойди до крепостных ворот!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Этап: <span id="m1-stage" class="text-[var(--primary)]">1</span> / 4
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Грамоты: <span id="m1-seals" class="text-[var(--warning)]">0</span> / 3
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Стойкость: <span id="m1-hearts" class="text-[var(--error)]">♥♥♥</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="m1-canvas" class="block w-full h-[340px] sm:h-[420px] cursor-pointer"></canvas>
+
+          <!-- Overlay -->
+          <div id="m1-overlay" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-[2px]">
+            <div id="m1-overlay-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 max-w-md w-full space-y-3 shadow-xl max-h-[95%] overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="m1-restart-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">
+              ↺ Начать путь заново
+            </button>
+            <span id="m1-route-name" class="font-semibold text-[var(--primary)]">1325–1380 · Возвышение Москвы</span>
+          </div>
+          <span class="text-[var(--muted-foreground)]">Управление: клик/палец по карте или стрелки / WASD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: M2 WHO IS FOR MOSCOW? ==================== -->
+    <section id="tab-m2" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Совет XV века · 6 исторических героев</div>
+            <h2 class="text-base sm:text-lg font-bold">⚖️ Кто за Москву?</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Выслушай всех 6 героев. Для каждого реши: <strong>выгодно (ЗА)</strong> или <strong>невыгодно (ПРОТИВ)</strong> объединение вокруг Москвы, и выбери верную историческую причину!
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Герой <span id="m2-index" class="text-[var(--primary)]">1</span> / 6
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Баллы: <span id="m2-score" class="text-[var(--success)]">0</span> / 12
+            </span>
+            <button id="m2-reset-btn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" title="Пройти заново">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Character Progress Strip -->
+        <div id="m2-strip" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Interactive Stage -->
+        <div id="m2-stage" class="space-y-4"></div>
+      </div>
+
+      <!-- Classroom Mode Panel -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">🎓 Режим для урока: «Кто за Москву?» (8 мин)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">4 мин — работа в парах по карточкам (вопрос 1 базовый + вопрос 2* со звёздочкой); 4 мин — выступления и живая доска «ЗА / ПРОТИВ».</p>
+          </div>
+          <button id="toggle-class-mode" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+            Развернуть панель урока
+          </button>
+        </div>
+
+        <div id="class-mode-body" class="hidden pt-3 border-t border-[var(--card-border)] space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- 4-Min Timer -->
+            <div class="lg:col-span-5 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Таймер работы в парах</span>
+                <span id="class-timer-stage" class="text-xs font-semibold text-[var(--primary)]">Работа в парах (4 мин)</span>
+              </div>
+              <div id="class-timer-display" class="text-3xl font-bold font-mono tabular-nums text-center py-1">04:00</div>
+              <div class="flex flex-wrap gap-1.5 justify-center">
+                <button data-preset="240" data-label="Работа в парах (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · В парах</button>
+                <button data-preset="240" data-label="Выступления у доски (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · У доски</button>
+              </div>
+              <div class="flex gap-2">
+                <button id="class-timer-start" type="button" class="flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Старт / Пауза</button>
+                <button id="class-timer-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">Сброс</button>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+                <div><strong class="text-[var(--foreground)]">Вопрос 1 (базовый):</strong> Выгодно или невыгодно вашему герою объединение вокруг Москвы? Назовите 2 причины.</div>
+                <div><strong class="text-[var(--foreground)]">Вопрос 2* (сложнее):</strong> Что ваш герой мог сделать, чтобы помочь объединению или помешать ему? Чем это могло закончиться?</div>
+              </div>
+            </div>
+
+            <!-- Clickable Cards + Live Board -->
+            <div class="lg:col-span-7 space-y-3">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки героев (нажми, чтобы распределить на доску):</span>
+                  <button id="board-reset-btn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Очистить доску</button>
+                </div>
+                <div id="class-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <div id="class-card-inspector" class="hidden p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs space-y-2"></div>
+              </div>
+
+              <!-- Two-Column Live Board -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--success)]/50 space-y-2 min-h-[120px]">
+                  <div class="flex items-center justify-between text-xs font-bold text-[var(--success)]">
+                    <span>👍 ЗА Москву</span>
+                    <span id="board-for-count" class="tabular-nums">0</span>
+                  </div>
+                  <div id="board-for-list" class="space-y-1.5 text-xs"></div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--error)]/50 space-y-2 min-h-[120px]">
+                  <div class="flex items-center justify-between text-xs font-bold text-[var(--error)]">
+                    <span>👎 ПРОТИВ Москвы</span>
+                    <span id="board-against-count" class="tabular-nums">0</span>
+                  </div>
+                  <div id="board-against-list" class="space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: M3 FIVE REASONS ==================== -->
+    <section id="tab-m3" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Мастерская причин и следствий</div>
+            <h2 class="text-base sm:text-lg font-bold">💡 Пять причин возвышения Москвы</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Почему именно Москва объединила Русь и сбросила ордынское иго? Выбери ровно <strong>5 настоящих причин</strong> из 10 карточек.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] tabular-nums">
+              Выбрано: <span id="m3-count" class="text-[var(--primary)]">0</span> / 5
+            </span>
+            <button id="m3-check-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">
+              Проверить
+            </button>
+            <button id="m3-reset-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" title="Сбросить выбор">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <div id="m3-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <div id="m3-feedback" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm space-y-2"></div>
+
+        <!-- Personal Vote on Most Decisive Reason -->
+        <div id="m3-vote-box" class="hidden p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5 card-pop">
+          <div class="text-xs sm:text-sm font-bold">🗳️ Вопрос для размышления: какая из 5 причин кажется тебе самой решающей для возвышения Москвы?</div>
+          <div id="m3-vote-opts" class="flex flex-wrap gap-2"></div>
+          <div id="m3-vote-note" class="hidden text-xs text-[var(--muted-foreground)] pt-1 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: M4 TIMELINE + BONUS ==================== -->
+    <section id="tab-m4" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📜 Лента времени (1325–1521 гг.)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Перетащи события в нужные даты — или нажми на карточку события, а затем на дату.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="m4-check-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+              Проверить
+            </button>
+            <button id="m4-reset-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+              ↺ Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки событий (выбери или перетащи):</div>
+          <div id="m4-bank" class="flex flex-wrap gap-2 min-h-[48px] p-2.5 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)]"></div>
+        </div>
+
+        <div id="m4-slots" class="space-y-2.5"></div>
+
+        <div id="m4-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- Bonus: Odd One Out -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">Бонус с урока</div>
+            <h3 class="text-sm sm:text-base font-bold">🔎 «Найди лишнее»</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Один из этих четырёх городов не относится к теме объединения русских земель. Какой город лишний?</p>
+          </div>
+          <button id="odd-reset-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">↺ Заново</button>
+        </div>
+        <div id="odd-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        <div id="odd-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: BLITZ & TERMS ==================== -->
+    <section id="tab-blitz" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">⚡ Блиц и словарь урока</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Пройди «Верю — не верю» (до 2 ★) и «Словарь» (1 ★), чтобы получить все 3 звезды!</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+            <button id="sub-tf-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Верю — не верю (8)
+            </button>
+            <button id="sub-terms-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Словарь (7 понятий)
+            </button>
+          </div>
+        </div>
+
+        <div id="blitz-tf-panel" class="space-y-4"></div>
+        <div id="blitz-terms-panel" class="hidden space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. AUDIO SYNTH (WEB AUDIO API)
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.08, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        ok: () => { playTone(523.25, 0.1, 'triangle', 0.08, 0); playTone(659.25, 0.15, 'triangle', 0.08, 0.08); },
+        bad: () => { playTone(220, 0.14, 'sawtooth', 0.05, 0); playTone(185, 0.18, 'sawtooth', 0.05, 0.1); },
+        pickup: () => { playTone(660, 0.08, 'sine', 0.07, 0); playTone(880, 0.12, 'sine', 0.07, 0.06); },
+        win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.08, i * 0.09)); },
+        bell: () => { playTone(587.3, 0.25, 'sine', 0.09, 0); playTone(880, 0.35, 'sine', 0.08, 0.18); },
+        click: () => playTone(420, 0.05, 'sine', 0.04, 0)
+      };
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // ============================================================
+      // 2. PROGRESS & RANKS
+      // ============================================================
+      const STORAGE_KEY = 'russian_state_7b_v1';
+      let progress = {
+        m1: 0,
+        m2: 0,
+        m3: 0,
+        m4: 0,
+        blitzTF: 0,
+        blitzTerms: 0
+      };
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              progress.m1 = Number(parsed.m1) || 0;
+              progress.m2 = Number(parsed.m2) || 0;
+              progress.m3 = Number(parsed.m3) || 0;
+              progress.m4 = Number(parsed.m4) || 0;
+              progress.blitzTF = Number(parsed.blitzTF) || 0;
+              progress.blitzTerms = Number(parsed.blitzTerms) || 0;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+        renderProgressUI();
+      }
+
+      function getBlitzStars() {
+        return Math.min(3, (progress.blitzTF || 0) + (progress.blitzTerms || 0));
+      }
+
+      function starsString(n) {
+        return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+      }
+
+      function getRank(total) {
+        if (total >= 13) return 'Летописец единой Руси';
+        if (total >= 10) return 'Хранитель Судебника';
+        if (total >= 7) return 'Боярин Думы';
+        if (total >= 4) return 'Дружинник Куликова поля';
+        return 'Гонец княжества';
+      }
+
+      function renderProgressUI() {
+        const bStars = getBlitzStars();
+        const total = progress.m1 + progress.m2 + progress.m3 + progress.m4 + bStars;
+        const completed = [progress.m1, progress.m2, progress.m3, progress.m4, bStars].filter(x => x > 0).length;
+
+        document.getElementById('total-stars').textContent = total;
+        document.getElementById('rank-label').textContent = 'Звание: ' + getRank(total);
+
+        const pct = Math.round((total / 15) * 100);
+        document.getElementById('hub-progress-bar').style.width = pct + '%';
+        document.getElementById('hub-progress-text').textContent = `${pct}% · ${completed} из 5 испытаний`;
+
+        const map = {
+          'stars-m1': progress.m1,
+          'stars-m2': progress.m2,
+          'stars-m3': progress.m3,
+          'stars-m4': progress.m4,
+          'stars-blitz': bStars
+        };
+        for (const [id, val] of Object.entries(map)) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = starsString(val);
+            el.style.color = val > 0 ? 'var(--warning)' : 'var(--muted-foreground)';
+          }
+        }
+      }
+
+      // ============================================================
+      // 3. TAB NAVIGATION & HEADER CONTROLS
+      // ============================================================
+      let activeTab = 'hub';
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        sfx.click();
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isAct = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-[var(--primary)]', isAct);
+          btn.classList.toggle('text-[var(--primary-foreground)]', isAct);
+          btn.classList.toggle('border-[var(--primary)]', isAct);
+          btn.classList.toggle('bg-[var(--card)]', !isAct);
+          btn.classList.toggle('text-[var(--foreground)]', !isAct);
+          btn.classList.toggle('border-[var(--border)]', !isAct);
+        });
+
+        if (tabName === 'm1') {
+          resizeM1Canvas();
+          drawM1();
+        } else {
+          m1Pause();
+        }
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? 'Звук' : 'Без звука';
+        if (soundEnabled) sfx.click();
+      });
+
+      document.getElementById('toggle-answer-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('problem-answer-box').classList.toggle('hidden');
+      });
+      document.getElementById('open-notes-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('study-notes-panel').classList.toggle('hidden');
+      });
+      document.getElementById('close-notes-btn').addEventListener('click', () => {
+        document.getElementById('study-notes-panel').classList.add('hidden');
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        if (!confirm('Сбросить все звёзды и пройти испытания заново?')) return;
+        progress = { m1: 0, m2: 0, m3: 0, m4: 0, blitzTF: 0, blitzTerms: 0 };
+        saveProgress();
+        m1InitScreen();
+        resetM2();
+        resetM3();
+        resetM4();
+        resetOddOne();
+        resetBlitzTF();
+        resetBlitzTerms();
+      });
+
+      // ============================================================
+      // 4. MISSION 1: ПУТЬ К ЕДИНОЙ РУСИ (CANVAS MAP EXPEDITION)
+      // ============================================================
+      const m1Canvas = document.getElementById('m1-canvas');
+      const m1Ctx = m1Canvas.getContext('2d');
+      const m1Overlay = document.getElementById('m1-overlay');
+      const m1OverlayCard = document.getElementById('m1-overlay-card');
+
+      const WORLD_W = 700;
+      const WORLD_H = 400;
+
+      const M1_STAGES = [
+        {
+          name: 'Этап 1: 1325–1380 · Возвышение Москвы и Куликово поле',
+          startLabel: 'МОСКВА',
+          goalLabel: 'КУЛИКОВО ПОЛЕ',
+          start: { x: 80, y: 205 },
+          goal: { x: 615, y: 195 },
+          seals: [
+            { x: 225, y: 105, name: 'Грамота митрополита (1325)' },
+            { x: 365, y: 290, name: 'Княжеская казна' },
+            { x: 500, y: 115, name: 'Стяг Дмитрия Донского' }
+          ],
+          patrols: [
+            { x: 295, y: 195, vx: 0, vy: 92, r: 22, label: 'Набег', peaceful: false },
+            { x: 445, y: 205, vx: 0, vy: -96, r: 22, label: 'Мамай', peaceful: false }
+          ],
+          walls: [
+            { x: 170, y: 175, w: 22, h: 90, kind: 'forest' }
+          ],
+          river: false,
+          subtitle: 'Митрополит переехал в Москву, а Дмитрий Донской собирает дружину против Мамая. Собери 3 грамоты и обойди степные дозоры!'
+        },
+        {
+          name: 'Этап 2: 1478–1485 · Новгород и Тверь',
+          startLabel: 'МОСКВА',
+          goalLabel: 'НОВГОРОД · 1478',
+          start: { x: 75, y: 310 },
+          goal: { x: 615, y: 95 },
+          seals: [
+            { x: 215, y: 115, name: 'Тверская грамота' },
+            { x: 365, y: 210, name: 'Торговая печать' },
+            { x: 510, y: 300, name: 'Вечевой колокол' }
+          ],
+          patrols: [
+            { x: 265, y: 200, vx: 0, vy: 105, r: 22, label: 'Застава', peaceful: false },
+            { x: 460, y: 200, vx: 0, vy: -108, r: 22, label: 'Поборы', peaceful: false }
+          ],
+          walls: [
+            { x: 335, y: 55, w: 22, h: 110, kind: 'toll' },
+            { x: 335, y: 245, w: 22, h: 110, kind: 'toll' }
+          ],
+          river: false,
+          subtitle: 'Иван III объединяет русские земли, убирая удельные заставы. Собери печати и войди в Новгород!'
+        },
+        {
+          name: 'Этап 3: 1480 · Стояние на реке Угре',
+          startLabel: 'РУССКИЙ БЕРЕГ',
+          goalLabel: 'РЕКА УГРА · 1480',
+          start: { x: 75, y: 200 },
+          goal: { x: 615, y: 200 },
+          seals: [
+            { x: 205, y: 90 },
+            { x: 360, y: 315 },
+            { x: 510, y: 95 }
+          ],
+          patrols: [
+            { x: 235, y: 200, vx: 0, vy: 112, r: 22, label: 'Дозор', peaceful: false },
+            { x: 365, y: 120, vx: 0, vy: 118, r: 23, label: 'Ахмат', peaceful: false },
+            { x: 495, y: 275, vx: 0, vy: -112, r: 22, label: 'Брод', peaceful: false }
+          ],
+          walls: [
+            { x: 165, y: 160, w: 18, h: 80, kind: 'riverpost' },
+            { x: 540, y: 160, w: 18, h: 80, kind: 'riverpost' }
+          ],
+          river: true,
+          subtitle: 'Войско хана Ахмата подошло к реке Угре! Проведи гонца мимо ордынских разъездов к русским заставам.'
+        },
+        {
+          name: 'Этап 4: 1497–1521 · Судебник и единая Русь',
+          startLabel: 'ЗЕМЛИ РУСИ',
+          goalLabel: 'КРЕМЛЬ · 1521',
+          start: { x: 80, y: 200 },
+          goal: { x: 610, y: 200 },
+          seals: [
+            { x: 225, y: 110, name: 'Судебник (1497)' },
+            { x: 360, y: 290, name: 'Псков и Смоленск' },
+            { x: 490, y: 115, name: 'Рязань (1521)' }
+          ],
+          patrols: [
+            { x: 265, y: 170, vx: 0, vy: 70, r: 22, label: 'Стража', peaceful: true },
+            { x: 450, y: 230, vx: 0, vy: -70, r: 22, label: 'Дружина', peaceful: true }
+          ],
+          walls: [],
+          river: false,
+          subtitle: 'Иго свергнуто! В единой стране действуют общие законы Судебника — дороги безопасны, стража мирно охраняет путь в Кремль.'
+        }
+      ];
+
+      const M1_QUESTIONS = [
+        {
+          q: 'Что произошло в 1380 году и сделало Москву лидером борьбы против Орды?',
+          options: [
+            'Князь Дмитрий Донской разбил войско Мамая на Куликовом поле',
+            'Василий III присоединил Псков и Рязань',
+            'Иван III издал первый Судебник'
+          ],
+          correct: 0,
+          explain: 'Куликовская битва 1380 года стала первой крупной победой над Ордой и показала силу Москвы!'
+        },
+        {
+          q: 'Какой символ вольности увезли в Москву после присоединения Новгорода в 1478 году?',
+          options: [
+            'Золотую ханскую печать',
+            'Новгородский вечевой колокол',
+            'Ключи от Смоленской крепости'
+          ],
+          correct: 1,
+          explain: 'Вечевой колокол был символом самостоятельности Новгорода — его увезли в Москву в знак подчинения государю.'
+        },
+        {
+          q: 'Чем закончилось Стояние на реке Угре в 1480 году?',
+          options: [
+            'Москва снова начала платить двойную дань Орде',
+            'Хан Ахмат не решился на битву и ушёл — ордынское иго закончилось',
+            'Новгород и Тверь отделились от Москвы'
+          ],
+          correct: 1,
+          explain: 'Войска стояли по берегам Угры, и хан Ахмат отступил без битвы. 1480 год — конец ордынского ига!'
+        },
+        {
+          q: 'Какие три земли присоединил сын Ивана III Василий III в 1510–1521 годах, завершив объединение?',
+          options: [
+            'Киев, Чернигов и Полоцк',
+            'Псков, Смоленск и Рязань',
+            'Ярославль, Ростов и Тверь'
+          ],
+          correct: 1,
+          explain: 'Василий III присоединил Псков (1510), Смоленск (1514) и Рязань (1521) — объединение русских земель завершилось!'
+        }
+      ];
+
+      const m1 = {
+        running: false,
+        stageIdx: 0,
+        hearts: 3,
+        correctQs: 0,
+        player: { x: 80, y: 205, r: 14, invuln: 0, speed: 190 },
+        target: null,
+        keys: {},
+        seals: [],
+        patrols: [],
+        walls: [],
+        goal: { x: 615, y: 195, r: 29, label: '' },
+        particles: [],
+        lastTime: 0,
+        rafId: null,
+        scaleX: 1,
+        scaleY: 1,
+        viewW: 700,
+        viewH: 400
+      };
+
+      function getThemeColors() {
+        const cs = getComputedStyle(document.documentElement);
+        const pick = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
+        const isLight = document.documentElement.classList.contains('light');
+        return {
+          bg: pick('--background', isLight ? '#f5f6fa' : '#111319'),
+          card: pick('--card', isLight ? '#ffffff' : '#1b1f29'),
+          border: pick('--border', isLight ? '#d5dbe7' : '#2f3647'),
+          fg: pick('--foreground', isLight ? '#171a22' : '#f1f4f9'),
+          muted: pick('--muted-foreground', isLight ? '#5c6475' : '#9ca5b8'),
+          primary: pick('--primary', '#2563eb'),
+          success: pick('--success', '#16a34a'),
+          warning: pick('--warning', '#d97706'),
+          error: pick('--error', '#dc2626'),
+          isLight
+        };
+      }
+
+      function resizeM1Canvas() {
+        const rect = m1Canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        m1Canvas.width = Math.round(rect.width * dpr);
+        m1Canvas.height = Math.round(rect.height * dpr);
+        m1Ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        m1.viewW = rect.width;
+        m1.viewH = rect.height;
+        m1.scaleX = rect.width / WORLD_W;
+        m1.scaleY = rect.height / WORLD_H;
+      }
+
+      function updateM1Hud() {
+        const st = M1_STAGES[m1.stageIdx] || M1_STAGES[0];
+        document.getElementById('m1-stage').textContent = m1.stageIdx + 1;
+        const collected = m1.seals.filter(s => s.done).length;
+        document.getElementById('m1-seals').textContent = collected;
+        document.getElementById('m1-hearts').textContent = '♥'.repeat(Math.max(0, m1.hearts)) + '♡'.repeat(Math.max(0, 3 - m1.hearts));
+        document.getElementById('m1-route-name').textContent = st.name;
+      }
+
+      function loadM1Stage(idx) {
+        const st = M1_STAGES[idx];
+        m1.stageIdx = idx;
+        m1.player.x = st.start.x;
+        m1.player.y = st.start.y;
+        m1.player.invuln = 0.8;
+        m1.target = null;
+        m1.seals = st.seals.map(s => ({ x: s.x, y: s.y, done: false }));
+        m1.patrols = st.patrols.map(p => ({ ...p }));
+        m1.walls = st.walls.map(w => ({ ...w }));
+        m1.goal = { x: st.goal.x, y: st.goal.y, r: 29, label: st.goalLabel };
+        m1.particles = [];
+        updateM1Hud();
+      }
+
+      function m1InitScreen() {
+        m1Pause();
+        m1.hearts = 3;
+        m1.correctQs = 0;
+        loadM1Stage(0);
+        drawM1();
+        m1Overlay.classList.remove('hidden');
+        m1OverlayCard.innerHTML = `
+          <div class="text-center space-y-2.5">
+            <div class="text-3xl">🗺️</div>
+            <h3 class="text-base sm:text-lg font-bold">Экспедиция: Путь к единой Руси</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Пройди <strong>4 исторических этапа</strong> — от возвышения Москвы (1325) и Куликова поля (1380) до Угры (1480) и Судебника (1497)!
+            </p>
+            <div class="text-xs text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div>• <strong>Нажимай на карту</strong> (или используй WASD / стрелки), чтобы вести гонца.</div>
+              <div>• Собери <strong>3 золотые грамоты</strong> на каждом этапе и дойди до ворот города.</div>
+              <div>• Обходи <strong>красные дозоры и заставы</strong> — а в едином государстве (4-й этап) стража станет мирной!</div>
+            </div>
+            <button id="m1-start-btn" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 cursor-pointer">
+              Начать 1-й этап (1325–1380)
+            </button>
+          </div>
+        `;
+        document.getElementById('m1-start-btn').addEventListener('click', () => {
+          sfx.click();
+          startM1Loop();
+        });
+      }
+
+      function startM1Loop() {
+        m1Overlay.classList.add('hidden');
+        m1.running = true;
+        m1.lastTime = performance.now();
+        if (m1.rafId) cancelAnimationFrame(m1.rafId);
+        m1.rafId = requestAnimationFrame(m1Loop);
+      }
+
+      function m1Pause() {
+        m1.running = false;
+        if (m1.rafId) {
+          cancelAnimationFrame(m1.rafId);
+          m1.rafId = null;
+        }
+      }
+
+      function m1Burst(x, y, color, count = 10) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 40 + Math.random() * 85;
+          m1.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45, color, size: 3 });
+        }
+      }
+
+      function rectCircleHit(rx, ry, rw, rh, cx, cy, cr) {
+        const nearX = Math.max(rx, Math.min(cx, rx + rw));
+        const nearY = Math.max(ry, Math.min(cy, ry + rh));
+        return Math.hypot(cx - nearX, cy - nearY) < cr;
+      }
+
+      function showM1Question(stageDoneIdx) {
+        m1Pause();
+        const qObj = M1_QUESTIONS[stageDoneIdx];
+        const isLast = stageDoneIdx === M1_STAGES.length - 1;
+        const nextSt = M1_STAGES[stageDoneIdx + 1];
+        m1Overlay.classList.remove('hidden');
+        m1OverlayCard.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[var(--success)]">✓ Этап ${stageDoneIdx + 1} пройден!</span>
+              <span class="text-[var(--muted-foreground)]">Проверка на заставе</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold leading-snug">${qObj.q}</h3>
+            <div class="space-y-2" id="m1-q-opts">
+              ${qObj.options.map((o, i) => `
+                <button data-qopt="${i}" type="button" class="w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                  ${o}
+                </button>
+              `).join('')}
+            </div>
+            <div id="m1-q-fb" class="hidden p-2.5 rounded-lg text-xs border"></div>
+            <button id="m1-q-next" type="button" class="hidden w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+              ${isLast ? 'Завершить экспедицию! 🏰' : 'Далее: ' + nextSt.name}
+            </button>
+          </div>
+        `;
+
+        let answered = false;
+        m1OverlayCard.querySelectorAll('[data-qopt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            const pick = Number(btn.dataset.qopt);
+            const fb = document.getElementById('m1-q-fb');
+            const nextBtn = document.getElementById('m1-q-next');
+            fb.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+
+            if (pick === qObj.correct) {
+              m1.correctQs++;
+              sfx.ok();
+              btn.style.borderColor = 'var(--success)';
+              btn.style.background = 'color-mix(in srgb, var(--success) 15%, var(--card))';
+              fb.style.borderColor = 'var(--success)';
+              fb.innerHTML = `<strong style="color:var(--success)">Верно!</strong> ${qObj.explain}`;
+            } else {
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.style.background = 'color-mix(in srgb, var(--error) 15%, var(--card))';
+              const corrBtn = m1OverlayCard.querySelector(`[data-qopt="${qObj.correct}"]`);
+              if (corrBtn) corrBtn.style.borderColor = 'var(--success)';
+              fb.style.borderColor = 'var(--error)';
+              fb.innerHTML = `<strong style="color:var(--error)">Почти!</strong> ${qObj.explain}`;
+            }
+          });
+        });
+
+        document.getElementById('m1-q-next').addEventListener('click', () => {
+          sfx.click();
+          if (isLast) {
+            showM1Victory();
+          } else {
+            loadM1Stage(stageDoneIdx + 1);
+            startM1Loop();
+          }
+        });
+      }
+
+      function showM1Victory() {
+        m1Pause();
+        sfx.win();
+        const earned = m1.hearts >= 3 && m1.correctQs >= 3 ? 3 : (m1.hearts >= 2 ? 2 : 1);
+        if (earned > progress.m1) {
+          progress.m1 = earned;
+          saveProgress();
+        }
+        m1Overlay.classList.remove('hidden');
+        m1OverlayCard.innerHTML = `
+          <div class="text-center space-y-3">
+            <div class="text-4xl">🏰</div>
+            <h3 class="text-base sm:text-lg font-bold">Русь объединена!</h3>
+            <div class="text-2xl tracking-widest text-[var(--warning)]">${starsString(earned)}</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Ты прошёл все 4 этапа от возвышения Москвы до Судебника и завершения объединения при Василии III! Верных ответов на заставах: <strong>${m1.correctQs} / 4</strong>.
+            </p>
+            <div class="flex gap-2">
+              <button id="m1-replay-btn" type="button" class="flex-1 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Пройти снова</button>
+              <button id="m1-tom2-btn" type="button" class="flex-1 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">К совету «Кто за Москву?» →</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('m1-replay-btn').addEventListener('click', () => { sfx.click(); m1InitScreen(); });
+        document.getElementById('m1-tom2-btn').addEventListener('click', () => switchTab('m2'));
+      }
+
+      function showM1Fail() {
+        m1Pause();
+        sfx.bad();
+        m1Overlay.classList.remove('hidden');
+        m1OverlayCard.innerHTML = `
+          <div class="text-center space-y-3">
+            <div class="text-3xl">🛡️</div>
+            <h3 class="text-base sm:text-lg font-bold">Гонец остановлен дозором</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Ничего страшного! Попробуй снова пройти этот этап и обходи красные отряды.
+            </p>
+            <div class="flex gap-2">
+              <button id="m1-retry-stage" type="button" class="flex-1 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">Повторить этап</button>
+              <button id="m1-retry-all" type="button" class="px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium cursor-pointer">С начала</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('m1-retry-stage').addEventListener('click', () => {
+          sfx.click();
+          m1.hearts = 2;
+          loadM1Stage(m1.stageIdx);
+          startM1Loop();
+        });
+        document.getElementById('m1-retry-all').addEventListener('click', () => {
+          sfx.click();
+          m1InitScreen();
+        });
+      }
+
+      function updateM1(dt) {
+        const p = m1.player;
+        if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
+
+        // Input vector
+        let dx = 0, dy = 0;
+        if (m1.keys['ArrowLeft'] || m1.keys['KeyA']) dx -= 1;
+        if (m1.keys['ArrowRight'] || m1.keys['KeyD']) dx += 1;
+        if (m1.keys['ArrowUp'] || m1.keys['KeyW']) dy -= 1;
+        if (m1.keys['ArrowDown'] || m1.keys['KeyS']) dy += 1;
+
+        if (dx !== 0 || dy !== 0) {
+          m1.target = null;
+          const len = Math.hypot(dx, dy);
+          dx /= len; dy /= len;
+        } else if (m1.target) {
+          const tx = m1.target.x - p.x;
+          const ty = m1.target.y - p.y;
+          const dist = Math.hypot(tx, ty);
+          if (dist > 6) {
+            dx = tx / dist;
+            dy = ty / dist;
+          } else {
+            m1.target = null;
+          }
+        }
+
+        // Slide along walls (separate X and Y)
+        const nx = Math.max(22, Math.min(WORLD_W - 22, p.x + dx * p.speed * dt));
+        let blockedX = false;
+        for (const w of m1.walls) {
+          if (rectCircleHit(w.x, w.y, w.w, w.h, nx, p.y, p.r)) { blockedX = true; break; }
+        }
+        if (!blockedX) p.x = nx;
+
+        const ny = Math.max(22, Math.min(WORLD_H - 22, p.y + dy * p.speed * dt));
+        let blockedY = false;
+        for (const w of m1.walls) {
+          if (rectCircleHit(w.x, w.y, w.w, w.h, p.x, ny, p.r)) { blockedY = true; break; }
+        }
+        if (!blockedY) p.y = ny;
+
+        // Patrols
+        for (const pt of m1.patrols) {
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          if (pt.y < 42 || pt.y > WORLD_H - 42) {
+            pt.vy *= -1;
+            pt.y = Math.max(42, Math.min(WORLD_H - 42, pt.y));
+          }
+          if (pt.x < 130 || pt.x > WORLD_W - 130) {
+            pt.vx *= -1;
+            pt.x = Math.max(130, Math.min(WORLD_W - 130, pt.x));
+          }
+
+          if (!pt.peaceful && p.invuln <= 0) {
+            if (Math.hypot(p.x - pt.x, p.y - pt.y) < p.r + pt.r - 4) {
+              m1.hearts--;
+              p.invuln = 1.4;
+              m1Burst(p.x, p.y, '#ef4444', 14);
+              sfx.bad();
+              updateM1Hud();
+              if (m1.hearts <= 0) {
+                showM1Fail();
+                return;
+              }
+            }
+          }
+        }
+
+        // Collect seals/charters
+        for (const s of m1.seals) {
+          if (!s.done && Math.hypot(p.x - s.x, p.y - s.y) < p.r + 16) {
+            s.done = true;
+            m1Burst(s.x, s.y, '#f59e0b', 12);
+            sfx.pickup();
+            updateM1Hud();
+          }
+        }
+
+        // Goal check
+        const allCollected = m1.seals.every(s => s.done);
+        if (allCollected && Math.hypot(p.x - m1.goal.x, p.y - m1.goal.y) < p.r + m1.goal.r - 4) {
+          m1Burst(m1.goal.x, m1.goal.y, '#22c55e', 18);
+          sfx.ok();
+          showM1Question(m1.stageIdx);
+          return;
+        }
+
+        // Particles
+        for (let i = m1.particles.length - 1; i >= 0; i--) {
+          const pt = m1.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) m1.particles.splice(i, 1);
+        }
+      }
+
+      function drawM1() {
+        const c = getThemeColors();
+        const ctx = m1Ctx;
+        const st = M1_STAGES[m1.stageIdx] || M1_STAGES[0];
+        ctx.save();
+        ctx.clearRect(0, 0, m1.viewW, m1.viewH);
+        ctx.scale(m1.scaleX, m1.scaleY);
+
+        // Background map parchment/slate
+        ctx.fillStyle = c.isLight ? '#eef2f9' : '#141824';
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+        // Subtle grid
+        ctx.strokeStyle = c.isLight ? 'rgba(37,99,235,0.06)' : 'rgba(148,163,184,0.07)';
+        ctx.lineWidth = 1;
+        for (let x = 50; x < WORLD_W; x += 50) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); ctx.stroke();
+        }
+        for (let y = 50; y < WORLD_H; y += 50) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
+        }
+
+        // Decorative forest clusters (защита лесов)
+        const trees = [
+          { x: 115, y: 60 }, { x: 145, y: 74 }, { x: 120, y: 340 },
+          { x: 560, y: 60 }, { x: 580, y: 335 }, { x: 420, y: 50 }
+        ];
+        ctx.fillStyle = c.isLight ? 'rgba(22,163,74,0.16)' : 'rgba(34,197,94,0.14)';
+        for (const t of trees) {
+          ctx.beginPath(); ctx.arc(t.x, t.y, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(t.x + 14, t.y + 6, 13, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // River Ugra visual on Stage 3 (or subtle Russian river on others)
+        ctx.save();
+        if (st.river) {
+          ctx.strokeStyle = c.isLight ? 'rgba(37,99,235,0.28)' : 'rgba(59,130,246,0.32)';
+          ctx.lineWidth = 42;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(355, -10);
+          ctx.bezierCurveTo(320, 120, 410, 270, 350, 410);
+          ctx.stroke();
+          ctx.fillStyle = c.isLight ? '#1d4ed8' : '#93c5fd';
+          ctx.font = 'bold 11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('РЕКА УГРА', 362, 28);
+        } else {
+          ctx.strokeStyle = c.isLight ? 'rgba(37,99,235,0.12)' : 'rgba(59,130,246,0.14)';
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          ctx.moveTo(40, 360);
+          ctx.quadraticCurveTo(350, 320, 660, 365);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Dashed trade road from start to goal
+        ctx.save();
+        ctx.setLineDash([8, 8]);
+        ctx.strokeStyle = c.isLight ? 'rgba(100,116,139,0.4)' : 'rgba(148,163,184,0.3)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(st.start.x, st.start.y);
+        ctx.quadraticCurveTo(350, 200, m1.goal.x, m1.goal.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Start marker
+        ctx.fillStyle = c.muted;
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(st.startLabel, st.start.x, st.start.y + 30);
+
+        // Walls (forest / toll barriers)
+        for (const w of m1.walls) {
+          ctx.fillStyle = w.kind === 'forest'
+            ? (c.isLight ? '#15803d' : '#166534')
+            : (c.isLight ? '#92400e' : '#78350f');
+          ctx.strokeStyle = c.border;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(w.x, w.y, w.w, w.h, 6);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Goal City / Kremlin Gate
+        const allCollected = m1.seals.every(s => s.done);
+        const pulse = allCollected ? (Math.sin(performance.now() / 220) * 4) : 0;
+        ctx.beginPath();
+        ctx.arc(m1.goal.x, m1.goal.y, m1.goal.r + pulse, 0, Math.PI * 2);
+        ctx.fillStyle = allCollected
+          ? (c.isLight ? 'rgba(22,163,74,0.22)' : 'rgba(34,197,94,0.25)')
+          : (c.isLight ? 'rgba(100,116,139,0.16)' : 'rgba(148,163,184,0.16)');
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = allCollected ? c.success : c.muted;
+        ctx.stroke();
+
+        ctx.font = '20px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(allCollected ? '🏰' : '🔒', m1.goal.x, m1.goal.y);
+
+        ctx.fillStyle = allCollected ? c.success : c.muted;
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.fillText(m1.goal.label, m1.goal.x, m1.goal.y + 40);
+
+        // Seals / Charters
+        const bob = Math.sin(performance.now() / 280) * 3;
+        for (const s of m1.seals) {
+          if (s.done) continue;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y + bob, 15, 0, Math.PI * 2);
+          ctx.fillStyle = c.isLight ? 'rgba(245,158,11,0.22)' : 'rgba(245,158,11,0.28)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = c.warning;
+          ctx.stroke();
+          ctx.font = '16px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('📜', s.x, s.y + bob);
+        }
+
+        // Patrols
+        for (const pt of m1.patrols) {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.fillStyle = pt.peaceful
+            ? (c.isLight ? 'rgba(37,99,235,0.16)' : 'rgba(59,130,246,0.22)')
+            : (c.isLight ? 'rgba(220,38,38,0.18)' : 'rgba(239,68,68,0.25)');
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = pt.peaceful ? c.primary : c.error;
+          ctx.stroke();
+          ctx.font = '16px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pt.peaceful ? '🛡️' : '⚔️', pt.x, pt.y);
+          ctx.font = 'bold 9px system-ui, sans-serif';
+          ctx.fillStyle = pt.peaceful ? c.primary : c.error;
+          ctx.fillText(pt.label || '', pt.x, pt.y + pt.r + 10);
+        }
+
+        // Target indicator
+        if (m1.target) {
+          ctx.beginPath();
+          ctx.arc(m1.target.x, m1.target.y, 7, 0, Math.PI * 2);
+          ctx.strokeStyle = c.primary;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+
+        // Player (Royal Messenger)
+        const p = m1.player;
+        const blink = p.invuln > 0 && Math.floor(p.invuln * 12) % 2 === 0;
+        if (!blink) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = c.primary;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          ctx.font = '15px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🐎', p.x, p.y + 1);
+        }
+
+        // Particles
+        for (const pt of m1.particles) {
+          ctx.globalAlpha = Math.max(0, pt.life * 2);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Bottom caption bar inside canvas
+        ctx.fillStyle = c.isLight ? 'rgba(255,255,255,0.86)' : 'rgba(27,31,41,0.86)';
+        ctx.fillRect(0, WORLD_H - 28, WORLD_W, 28);
+        ctx.fillStyle = c.fg;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(st.subtitle, 12, WORLD_H - 14);
+
+        ctx.restore();
+      }
+
+      function m1Loop(now) {
+        if (!m1.running) return;
+        const dt = Math.min(0.05, (now - m1.lastTime) / 1000);
+        m1.lastTime = now;
+        updateM1(dt);
+        drawM1();
+        if (m1.running) m1.rafId = requestAnimationFrame(m1Loop);
+      }
+
+      // Pointer & Touch controls on Canvas
+      let pointerDown = false;
+      function setM1TargetFromEvent(e) {
+        const rect = m1Canvas.getBoundingClientRect();
+        const wx = ((e.clientX - rect.left) / rect.width) * WORLD_W;
+        const wy = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+        m1.target = { x: Math.max(20, Math.min(WORLD_W - 20, wx)), y: Math.max(20, Math.min(WORLD_H - 34, wy)) };
+      }
+      m1Canvas.addEventListener('pointerdown', e => {
+        if (!m1.running) return;
+        pointerDown = true;
+        setM1TargetFromEvent(e);
+      });
+      m1Canvas.addEventListener('pointermove', e => {
+        if (!m1.running || !pointerDown) return;
+        setM1TargetFromEvent(e);
+      });
+      window.addEventListener('pointerup', () => { pointerDown = false; });
+      window.addEventListener('pointercancel', () => { pointerDown = false; });
+
+      // Keyboard WASD + Arrow keys
+      window.addEventListener('keydown', e => {
+        if (activeTab === 'm1' && m1.running) {
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+            e.preventDefault();
+          }
+          m1.keys[e.code] = true;
+        }
+      });
+      window.addEventListener('keyup', e => {
+        m1.keys[e.code] = false;
+      });
+
+      window.addEventListener('resize', () => {
+        if (activeTab === 'm1') { resizeM1Canvas(); drawM1(); }
+      });
+      window.addEventListener('themechange', () => {
+        if (activeTab === 'm1') drawM1();
+      });
+
+      document.getElementById('m1-restart-btn').addEventListener('click', () => {
+        sfx.click();
+        m1InitScreen();
+      });
+
+      // ============================================================
+      // 5. MISSION 2: КТО ЗА МОСКВУ? (6 CHARACTERS + CLASSROOM MODE)
+      // ============================================================
+      const M2_CHARS = [
+        {
+          id: 'ivan3',
+          emoji: '👑',
+          name: 'Великий князь Иван III',
+          role: 'Правитель Москвы (1462–1505)',
+          quote: '«Пора собрать все русские земли под одной рукой, перестать ездить за ярлыком и стать государем всея Руси!»',
+          stance: 'for',
+          correctReason: 'Объединение даёт единую власть, богатство и силы для конца ордынского ига.',
+          wrongReasons: [
+            'Он хочет разделить Русь на мелкие уделы ради удобства управления.',
+            'Ему выгодно сохранить выплату дани Золотой Орде ещё на сто лет.'
+          ],
+          starQuestion: 'Присоединил Новгород (1478) и Тверь (1485), выстоял на реке Угре (1480), издал Судебник (1497) и стал «государем всея Руси».'
+        },
+        {
+          id: 'novgorod',
+          emoji: '🔔',
+          name: 'Новгородский боярин',
+          role: 'Знатный правитель богатой Новгородской республики',
+          quote: '«У нас в Новгороде испокон веков вече решает дела, и торговлю с Европой мы ведём сами — зачем нам московский наместник?»',
+          stance: 'against',
+          correctReason: 'Теряет вече, новгородские вольности и самостоятельные торговые доходы (1478).',
+          wrongReasons: [
+            'Боярин хочет, чтобы вечевой колокол скорее увезли в Москву.',
+            'Новгороду нужна помощь Москвы, чтобы платить больше дани Орде.'
+          ],
+          starQuestion: 'Новгородская знать пыталась сопротивляться и искать союза с Литвой, но в 1478 году Иван III присоединил Новгород и увёз вечевой колокол в Москву.'
+        },
+        {
+          id: 'metropolitan',
+          emoji: '⛪',
+          name: 'Митрополит — глава Русской церкви',
+          role: 'Духовный центр в Москве с 1325 года',
+          quote: '«Единой вере нужна единая и сильная страна, чтобы защитить храмы и людей от набегов!»',
+          stance: 'for',
+          correctReason: 'В единой стране укрепляется порядок, сильная церковь и духовное единство земель.',
+          wrongReasons: [
+            'Церкви выгодно, чтобы русские князья постоянно воевали друг с другом.',
+            'Митрополит хотел перенести центр церкви в Золотую Орду.'
+          ],
+          starQuestion: 'Ещё в 1325 году митрополит переехал в Москву, поддерживал московских князей авторитетом и благословил борьбу против Орды.'
+        },
+        {
+          id: 'akhmat',
+          emoji: '🐎',
+          name: 'Ордынский хан Ахмат',
+          role: 'Правитель Большой Орды',
+          quote: '«Пока русские князья ссорятся и ездят за ярлыком — дань течёт ко мне. Если они объединятся, я потеряю власть!»',
+          stance: 'against',
+          correctReason: 'Единая Русь перестанет платить дань, и Орда потеряет власть (1480, Угра).',
+          wrongReasons: [
+            'Хан мечтал построить в Москве кирпичный Кремль и Успенский собор.',
+            'Орде было выгодно, чтобы у русских появился один сильный государь.'
+          ],
+          starQuestion: 'В 1480 году хан Ахмат пришёл с войском на реку Угру, чтобы вернуть дань, но не решился на битву против объединённого русского войска и ушёл.'
+        },
+        {
+          id: 'tver',
+          emoji: '🛡️',
+          name: 'Тверской князь',
+          role: 'Давний соперник Москвы за первенство',
+          quote: '«Тверь сама боролась за великое княжение! Если победит Москва, я потеряю свой престол и земли...»',
+          stance: 'against',
+          correctReason: 'Теряет независимость и собственное княжество, которое переходит под власть Москвы (1485).',
+          wrongReasons: [
+            'Тверской князь сам просил Ивана III отменить его княжество.',
+            'Твери было выгодно отказаться от своей армии и казны.'
+          ],
+          starQuestion: 'Тверь долго соперничала с Москвой, но в 1485 году войска Ивана III окружили город, тверской князь бежал, и Тверь вошла в состав единого государства.'
+        },
+        {
+          id: 'merchant',
+          emoji: '⚖️',
+          name: 'Купец, который возит товары',
+          role: 'Торговец, ездящий из города в город',
+          quote: '«На каждой границе между княжествами — заставы и поборы, законы везде разные. Вот бы ездить по одной спокойной стране!»',
+          stance: 'for',
+          correctReason: 'Исчезают внутренние границы, княжеские споры и лишние поборы, появляются общие законы.',
+          wrongReasons: [
+            'Купцу нравилось платить пошлину на границе каждого мелкого княжества.',
+            'Купец хотел, чтобы торговля между русскими городами полностью прекратилась.'
+          ],
+          starQuestion: 'Купцы поддерживали единого государя налогами и торговлей — в единой стране с Судебником 1497 года и общими дорогами торговать стало безопаснее и выгоднее.'
+        }
+      ];
+
+      let m2State = {
+        idx: 0,
+        score: 0,
+        results: [], // { id, stanceOk, reasonOk }
+        step: 'stance', // 'stance' | 'reason' | 'done_card' | 'summary'
+        currentStanceOk: false,
+        shuffledReasons: []
+      };
+
+      function resetM2() {
+        m2State = {
+          idx: 0,
+          score: 0,
+          results: [],
+          step: 'stance',
+          currentStanceOk: false,
+          shuffledReasons: []
+        };
+        renderM2();
+      }
+
+      function renderM2Strip() {
+        const strip = document.getElementById('m2-strip');
+        strip.innerHTML = M2_CHARS.map((ch, i) => {
+          const res = m2State.results[i];
+          let cls = 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]';
+          if (res) {
+            cls = (res.stanceOk && res.reasonOk)
+              ? 'bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]'
+              : 'bg-[var(--warning)]/15 border-[var(--warning)] text-[var(--warning)]';
+          } else if (i === m2State.idx && m2State.step !== 'summary') {
+            cls = 'bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold';
+          }
+          return `<span class="px-2 py-1 rounded-md border text-xs flex items-center gap-1 ${cls}">${ch.emoji} <span class="hidden sm:inline">${ch.name.split(' ')[0]}</span></span>`;
+        }).join('');
+      }
+
+      function renderM2() {
+        document.getElementById('m2-index').textContent = Math.min(m2State.idx + 1, M2_CHARS.length);
+        document.getElementById('m2-score').textContent = m2State.score;
+        renderM2Strip();
+
+        const stage = document.getElementById('m2-stage');
+        if (m2State.step === 'summary') {
+          const stars = m2State.score >= 11 ? 3 : (m2State.score >= 8 ? 2 : (m2State.score >= 4 ? 1 : 0));
+          if (stars > progress.m2) {
+            progress.m2 = stars;
+            saveProgress();
+          }
+          stage.innerHTML = `
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+              <div class="text-center space-y-2">
+                <div class="text-3xl">🏛️</div>
+                <h3 class="text-base sm:text-lg font-bold">Совет завершён! Результат: ${m2State.score} из 12 баллов</h3>
+                <div class="text-2xl tracking-widest text-[var(--warning)]">${starsString(stars)}</div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                  <strong>За Москву (3):</strong> Иван III, Митрополит, Купец. <strong>Против Москвы (3):</strong> Новгородский боярин, Хан Ахмат, Тверской князь.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                ${M2_CHARS.map((ch, i) => {
+                  const r = m2State.results[i];
+                  const badge = ch.stance === 'for'
+                    ? '<span class="px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] font-bold">ЗА</span>'
+                    : '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-bold">ПРОТИВ</span>';
+                  return `
+                    <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold">${ch.emoji} ${ch.name}</span>
+                        ${badge}
+                      </div>
+                      <div class="text-[var(--muted-foreground)]">${ch.correctReason}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="flex flex-wrap gap-2 justify-center">
+                <button id="m2-again-btn" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">↺ Пройти ещё раз</button>
+                <button id="m2-next-mission" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Перейти к «Пяти причинам» →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('m2-again-btn').addEventListener('click', () => { sfx.click(); resetM2(); });
+          document.getElementById('m2-next-mission').addEventListener('click', () => switchTab('m3'));
+          return;
+        }
+
+        const ch = M2_CHARS[m2State.idx];
+        const isStanceStep = m2State.step === 'stance';
+        const isReasonStep = m2State.step === 'reason';
+        const isDoneCard = m2State.step === 'done_card';
+
+        stage.innerHTML = `
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-2xl shrink-0">${ch.emoji}</div>
+              <div class="space-y-1">
+                <div class="text-xs font-semibold text-[var(--primary)]">${ch.role}</div>
+                <h3 class="text-base sm:text-lg font-bold">${ch.name}</h3>
+                <p class="text-xs sm:text-sm italic text-[var(--muted-foreground)]">${ch.quote}</p>
+              </div>
+            </div>
+
+            ${isStanceStep ? `
+              <div class="space-y-2 pt-2 border-t border-[var(--card-border)]">
+                <div class="text-xs sm:text-sm font-bold">Шаг 1 из 2: Выгодно ли этому герою объединение русских земель вокруг Москвы?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button data-stance="for" type="button" class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)] text-left transition cursor-pointer">
+                    <div class="font-bold text-sm text-[var(--success)]">👍 Выгодно (ЗА Москву)</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Единое государство в его интересах</div>
+                  </button>
+                  <button data-stance="against" type="button" class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] text-left transition cursor-pointer">
+                    <div class="font-bold text-sm text-[var(--error)]">👎 Невыгодно (ПРОТИВ Москвы)</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Объединение лишит его власти, вольностей или дани</div>
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${isReasonStep ? `
+              <div class="space-y-2.5 pt-2 border-t border-[var(--card-border)]">
+                <div class="p-2.5 rounded-lg border text-xs ${m2State.currentStanceOk ? 'border-[var(--success)] bg-[var(--success)]/10' : 'border-[var(--error)] bg-[var(--error)]/10'}">
+                  ${m2State.currentStanceOk
+                    ? `<strong style="color:var(--success)">✓ Верно!</strong> ${ch.stance === 'for' ? 'Этому герою выгодно объединение вокруг Москвы (ЗА).' : 'Этому герою невыгодно объединение вокруг Москвы (ПРОТИВ).'}`
+                    : `<strong style="color:var(--error)">✗ На самом деле:</strong> ${ch.stance === 'for' ? 'этому герою ВЫГОДНО (ЗА Москву).' : 'этому герою НЕВЫГОДНО (ПРОТИВ Москвы).'}`
+                  }
+                </div>
+                <div class="text-xs sm:text-sm font-bold">Шаг 2 из 2: Почему именно так? Выбери верную историческую причину:</div>
+                <div class="space-y-2">
+                  ${m2State.shuffledReasons.map((r, i) => `
+                    <button data-ridx="${i}" type="button" class="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                      ${r.text}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${isDoneCard ? `
+              <div class="space-y-3 pt-2 border-t border-[var(--card-border)]">
+                <div class="p-3 rounded-xl border text-xs sm:text-sm ${m2State.results[m2State.idx].reasonOk ? 'border-[var(--success)] bg-[var(--success)]/10' : 'border-[var(--warning)] bg-[var(--warning)]/10'}">
+                  <div class="font-bold mb-1" style="color:${m2State.results[m2State.idx].reasonOk ? 'var(--success)' : 'var(--warning)'}">
+                    ${m2State.results[m2State.idx].reasonOk ? '✓ Точное объяснение!' : 'Запомни верную причину:'}
+                  </div>
+                  <div><strong>${ch.stance === 'for' ? 'ЗА Москву:' : 'ПРОТИВ Москвы:'}</strong> ${ch.correctReason}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                  <strong class="text-[var(--foreground)]">★ Что произошло в истории (вопрос со звёздочкой):</strong> ${ch.starQuestion}
+                </div>
+                <button id="m2-next-char" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                  ${m2State.idx < M2_CHARS.length - 1 ? 'Следующий герой →' : 'Подвести итог совета →'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        if (isStanceStep) {
+          stage.querySelectorAll('[data-stance]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const ok = btn.dataset.stance === ch.stance;
+              m2State.currentStanceOk = ok;
+              if (ok) { m2State.score++; sfx.ok(); } else { sfx.bad(); }
+              m2State.shuffledReasons = shuffle([
+                { text: ch.correctReason, ok: true },
+                ...ch.wrongReasons.map(w => ({ text: w, ok: false }))
+              ]);
+              m2State.step = 'reason';
+              renderM2();
+            });
+          });
+        } else if (isReasonStep) {
+          stage.querySelectorAll('[data-ridx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const r = m2State.shuffledReasons[Number(btn.dataset.ridx)];
+              if (r.ok) { m2State.score++; sfx.ok(); } else { sfx.bad(); }
+              m2State.results[m2State.idx] = { id: ch.id, stanceOk: m2State.currentStanceOk, reasonOk: r.ok };
+              m2State.step = 'done_card';
+              renderM2();
+            });
+          });
+        } else if (isDoneCard) {
+          document.getElementById('m2-next-char').addEventListener('click', () => {
+            sfx.click();
+            if (m2State.idx < M2_CHARS.length - 1) {
+              m2State.idx++;
+              m2State.step = 'stance';
+            } else {
+              m2State.step = 'summary';
+              sfx.win();
+            }
+            renderM2();
+          });
+        }
+      }
+
+      document.getElementById('m2-reset-btn').addEventListener('click', () => { sfx.click(); resetM2(); });
+
+      // --- Classroom Mode for M2 (4-min timer + clickable cards + live ЗА/ПРОТИВ board) ---
+      let classTimerSec = 240;
+      let classTimerBase = 240;
+      let classTimerInt = null;
+      const boardState = {}; // id -> 'for' | 'against' | null
+      let inspectedCharId = null;
+
+      function renderClassTimer() {
+        const m = String(Math.floor(classTimerSec / 60)).padStart(2, '0');
+        const s = String(classTimerSec % 60).padStart(2, '0');
+        const disp = document.getElementById('class-timer-display');
+        disp.textContent = `${m}:${s}`;
+        disp.style.color = classTimerSec <= 30 && classTimerSec > 0 ? 'var(--error)' : '';
+      }
+
+      document.getElementById('toggle-class-mode').addEventListener('click', () => {
+        sfx.click();
+        const body = document.getElementById('class-mode-body');
+        const hidden = body.classList.toggle('hidden');
+        document.getElementById('toggle-class-mode').textContent = hidden ? 'Развернуть панель урока' : 'Свернуть панель урока';
+      });
+
+      document.querySelectorAll('.class-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.click();
+          if (classTimerInt) { clearInterval(classTimerInt); classTimerInt = null; }
+          classTimerBase = Number(btn.dataset.preset) || 240;
+          classTimerSec = classTimerBase;
+          document.getElementById('class-timer-stage').textContent = btn.dataset.label;
+          renderClassTimer();
+        });
+      });
+
+      document.getElementById('class-timer-start').addEventListener('click', () => {
+        sfx.click();
+        if (classTimerInt) {
+          clearInterval(classTimerInt);
+          classTimerInt = null;
+          return;
+        }
+        if (classTimerSec <= 0) classTimerSec = classTimerBase;
+        classTimerInt = setInterval(() => {
+          classTimerSec--;
+          renderClassTimer();
+          if (classTimerSec <= 0) {
+            clearInterval(classTimerInt);
+            classTimerInt = null;
+            sfx.bell();
+          }
+        }, 1000);
+      });
+
+      document.getElementById('class-timer-reset').addEventListener('click', () => {
+        sfx.click();
+        if (classTimerInt) { clearInterval(classTimerInt); classTimerInt = null; }
+        classTimerSec = classTimerBase;
+        renderClassTimer();
+      });
+
+      function renderClassBoard() {
+        const grid = document.getElementById('class-cards-grid');
+        grid.innerHTML = M2_CHARS.map((ch, idx) => {
+          const side = boardState[ch.id];
+          const isSel = inspectedCharId === ch.id;
+          let badge = '';
+          if (side === 'for') badge = '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] font-bold">ЗА</span>';
+          if (side === 'against') badge = '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-bold">ПРОТИВ</span>';
+          return `
+            <button data-ccard="${ch.id}" type="button" class="text-left p-2 rounded-lg border text-xs transition cursor-pointer flex items-center justify-between gap-2 ${isSel ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}">
+              <span class="truncate font-medium">${idx + 1}. ${ch.emoji} ${ch.name}</span>
+              ${badge}
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-ccard]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfx.click();
+            inspectedCharId = btn.dataset.ccard;
+            renderClassBoard();
+          });
+        });
+
+        const insp = document.getElementById('class-card-inspector');
+        const activeCh = M2_CHARS.find(c => c.id === inspectedCharId);
+        if (activeCh) {
+          insp.classList.remove('hidden');
+          insp.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-[var(--foreground)]">${activeCh.emoji} ${activeCh.name}</strong>
+              <button id="cc-key-btn" type="button" class="text-[11px] underline text-[var(--primary)] cursor-pointer">Ключ учителя</button>
+            </div>
+            <div class="text-[var(--muted-foreground)]">${activeCh.quote}</div>
+            <div id="cc-key-text" class="hidden p-2 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <strong>${activeCh.stance === 'for' ? 'Выгодно (ЗА):' : 'Невыгодно (ПРОТИВ):'}</strong> ${activeCh.correctReason}
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button id="cc-put-for" type="button" class="px-2.5 py-1 rounded bg-[var(--success)] text-white font-semibold cursor-pointer">👍 В колонку «ЗА»</button>
+              <button id="cc-put-against" type="button" class="px-2.5 py-1 rounded bg-[var(--error)] text-white font-semibold cursor-pointer">👎 В колонку «ПРОТИВ»</button>
+              ${boardState[activeCh.id] ? '<button id="cc-remove" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Убрать</button>' : ''}
+            </div>
+          `;
+          document.getElementById('cc-key-btn').addEventListener('click', () => {
+            document.getElementById('cc-key-text').classList.toggle('hidden');
+          });
+          document.getElementById('cc-put-for').addEventListener('click', () => {
+            sfx.ok(); boardState[activeCh.id] = 'for'; renderClassBoard();
+          });
+          document.getElementById('cc-put-against').addEventListener('click', () => {
+            sfx.ok(); boardState[activeCh.id] = 'against'; renderClassBoard();
+          });
+          const rem = document.getElementById('cc-remove');
+          if (rem) rem.addEventListener('click', () => {
+            sfx.click(); delete boardState[activeCh.id]; renderClassBoard();
+          });
+        } else {
+          insp.classList.add('hidden');
+        }
+
+        const forChars = M2_CHARS.filter(c => boardState[c.id] === 'for');
+        const agChars = M2_CHARS.filter(c => boardState[c.id] === 'against');
+        document.getElementById('board-for-count').textContent = forChars.length;
+        document.getElementById('board-against-count').textContent = agChars.length;
+        document.getElementById('board-for-list').innerHTML = forChars.length
+          ? forChars.map(c => `<div class="p-2 rounded bg-[var(--card)] border border-[var(--border)] flex items-center justify-between gap-1"><span>${c.emoji} ${c.name}</span><button data-brem="${c.id}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">✕</button></div>`).join('')
+          : '<div class="text-[var(--muted-foreground)] italic">Нажми на карточку героя выше, чтобы добавить...</div>';
+        document.getElementById('board-against-list').innerHTML = agChars.length
+          ? agChars.map(c => `<div class="p-2 rounded bg-[var(--card)] border border-[var(--border)] flex items-center justify-between gap-1"><span>${c.emoji} ${c.name}</span><button data-brem="${c.id}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">✕</button></div>`).join('')
+          : '<div class="text-[var(--muted-foreground)] italic">Нажми на карточку героя выше, чтобы добавить...</div>';
+
+        document.querySelectorAll('[data-brem]').forEach(b => {
+          b.addEventListener('click', () => { sfx.click(); delete boardState[b.dataset.brem]; renderClassBoard(); });
+        });
+      }
+
+      document.getElementById('board-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        for (const k of Object.keys(boardState)) delete boardState[k];
+        inspectedCharId = null;
+        renderClassBoard();
+      });
+
+      // ============================================================
+      // 6. MISSION 3: ПЯТЬ ПРИЧИН ВОЗВЫШЕНИЯ МОСКВЫ
+      // ============================================================
+      const M3_CARDS = [
+        {
+          id: 'geo',
+          real: true,
+          short: 'Торговые пути и защита лесов',
+          title: 'Выгодное положение на торговых путях и защита лесов',
+          desc: 'Москва стояла в центре русских земель на перекрёстке дорог, а густые леса прикрывали её от частых набегов.',
+          voteNote: 'География дала Москве стартовое преимущество: торговые доходы и защиту от разорений, которые чаще страдали окраинные княжества.'
+        },
+        {
+          id: 'tribute',
+          real: true,
+          short: 'Сбор дани и богатство',
+          title: 'Сбор дани для Орды и накопление богатства',
+          desc: 'Московские князья собирали дань со всех русских земель и умело накапливали средства в своей казне.',
+          voteNote: 'Богатая казна позволяла Москве покупать земли, строить крепости и содержать сильное войско.'
+        },
+        {
+          id: 'church',
+          real: true,
+          short: 'Переезд митрополита (1325)',
+          title: 'Переезд митрополита в Москву в 1325 году',
+          desc: 'Глава Русской церкви сделал Москву духовным центром страны и поддержал её князей.',
+          voteNote: 'Авторитет церкви объединял людей из разных княжеств вокруг Москвы задолго до окончательного политического объединения.'
+        },
+        {
+          id: 'kulikovo',
+          real: true,
+          short: 'Победа на Куликовом поле (1380)',
+          title: 'Победа Дмитрия Донского на Куликовом поле (1380 г.)',
+          desc: 'Первая крупная победа над войском Мамая показала всей Руси, что Москва способна возглавить борьбу против Орды.',
+          voteNote: 'Куликовская битва доказала, что Орду можно победить — если русские земли выступят вместе под знаменем Москвы!'
+        },
+        {
+          id: 'ivan3',
+          real: true,
+          short: 'Политика Ивана III, Угра и Судебник',
+          title: 'Сильная политика Ивана III, Стояние на Угре (1480) и Судебник (1497)',
+          desc: 'Присоединение Новгорода и Твери, конец ига без кровавой битвы и общий свод законов закрепили единое государство.',
+          voteNote: 'Иван III соединил все прежние успехи Москвы: закрепил единство законами, сверг иго и превратил княжество в сильную державу.'
+        },
+        // 5 Plausible historical distractors
+        {
+          id: 'd_baltic',
+          real: false,
+          title: 'Прямой выход Москвы к берегам Балтийского моря',
+          desc: 'Ловушка: Москва находилась в глубине суши. К Балтийскому морю выходили земли Новгорода, а не Москвы.'
+        },
+        {
+          id: 'd_ally',
+          real: false,
+          title: 'Военный союз хана Ахмата с Иваном III в 1480 году',
+          desc: 'Ловушка: в 1480 году хан Ахмат шёл походом против Москвы на реку Угру, чтобы вернуть дань, а не заключать союз.'
+        },
+        {
+          id: 'd_notax',
+          real: false,
+          title: 'Полная отмена дани Золотой Орде ещё в XIII веке',
+          desc: 'Ловушка: ордынское иго и выплата дани начались в 1240-х годах и окончательно завершились лишь в 1480 году.'
+        },
+        {
+          id: 'd_byz',
+          real: false,
+          title: 'Приказ византийского императора объединить русские земли',
+          desc: 'Ловушка: Византия пала ещё в 1453 году. Иван III женился на византийской царевне Софье Палеолог, но объединял Русь самостоятельно.'
+        },
+        {
+          id: 'd_print',
+          real: false,
+          title: 'Изобретение книгопечатания в Москве в 1380 году',
+          desc: 'Ловушка: книгопечатание в Европе появилось в 1455 году (Гутенберг), а на Руси — лишь в XVI веке.'
+        }
+      ];
+
+      let m3Deck = [];
+      let m3Selected = new Set();
+      let m3Checked = false;
+
+      function resetM3() {
+        m3Deck = shuffle(M3_CARDS);
+        m3Selected = new Set();
+        m3Checked = false;
+        document.getElementById('m3-feedback').classList.add('hidden');
+        document.getElementById('m3-vote-box').classList.add('hidden');
+        document.getElementById('m3-vote-note').classList.add('hidden');
+        renderM3();
+      }
+
+      function renderM3() {
+        document.getElementById('m3-count').textContent = m3Selected.size;
+        const grid = document.getElementById('m3-grid');
+        grid.innerHTML = m3Deck.map(card => {
+          const picked = m3Selected.has(card.id);
+          let style = picked
+            ? 'border-[var(--primary)] bg-[var(--primary)]/10'
+            : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]';
+          let icon = picked ? '☑' : '☐';
+
+          if (m3Checked) {
+            if (picked && card.real) {
+              style = 'border-[var(--success)] bg-[var(--success)]/12';
+              icon = '✅';
+            } else if (picked && !card.real) {
+              style = 'border-[var(--error)] bg-[var(--error)]/12';
+              icon = '❌';
+            } else if (!picked && card.real) {
+              style = 'border-[var(--warning)] bg-[var(--warning)]/10';
+              icon = '💡';
+            } else {
+              style = 'border-[var(--border)] bg-[var(--background)] opacity-60';
+              icon = '·';
+            }
+          }
+
+          return `
+            <button data-m3id="${card.id}" type="button" class="text-left p-3 rounded-xl border transition cursor-pointer flex items-start gap-2.5 ${style}">
+              <span class="text-base leading-none mt-0.5 shrink-0">${icon}</span>
+              <span class="space-y-1">
+                <span class="block text-xs sm:text-sm font-semibold leading-snug">${card.title}</span>
+                ${m3Checked ? `<span class="block text-xs text-[var(--muted-foreground)] leading-relaxed">${card.desc}</span>` : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        if (!m3Checked) {
+          grid.querySelectorAll('[data-m3id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.m3id;
+              if (m3Selected.has(id)) {
+                m3Selected.delete(id);
+                sfx.click();
+              } else {
+                if (m3Selected.size >= 5) {
+                  btn.classList.add('shake');
+                  setTimeout(() => btn.classList.remove('shake'), 320);
+                  sfx.bad();
+                  return;
+                }
+                m3Selected.add(id);
+                sfx.click();
+              }
+              renderM3();
+            });
+          });
+        }
+      }
+
+      document.getElementById('m3-check-btn').addEventListener('click', () => {
+        if (m3Selected.size < 5) {
+          sfx.bad();
+          const fb = document.getElementById('m3-feedback');
+          fb.classList.remove('hidden');
+          fb.style.borderColor = 'var(--warning)';
+          fb.innerHTML = `<strong style="color:var(--warning)">Выбери ровно 5 карточек!</strong> Сейчас выбрано ${m3Selected.size} из 5.`;
+          return;
+        }
+        m3Checked = true;
+        let hits = 0;
+        for (const id of m3Selected) {
+          const c = M3_CARDS.find(x => x.id === id);
+          if (c && c.real) hits++;
+        }
+        const stars = hits === 5 ? 3 : (hits === 4 ? 2 : (hits === 3 ? 1 : 0));
+        if (stars > progress.m3) {
+          progress.m3 = stars;
+          saveProgress();
+        }
+        if (hits === 5) sfx.win();
+        else if (hits >= 3) sfx.ok();
+        else sfx.bad();
+
+        renderM3();
+
+        const fb = document.getElementById('m3-feedback');
+        fb.classList.remove('hidden');
+        fb.style.borderColor = hits === 5 ? 'var(--success)' : (hits >= 3 ? 'var(--warning)' : 'var(--error)');
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong>Верно найдено: ${hits} из 5 причин.</strong>
+              ${hits === 5 ? 'Безупречно! Все 5 причин возвышения Москвы определены верно!' : 'Посмотри пояснения под карточками (💡 — пропущенные причины, ❌ — исторические ловушки) и попробуй улучшить результат!'}
+            </div>
+            <span class="text-base font-bold text-[var(--warning)]">${starsString(stars)}</span>
+          </div>
+        `;
+
+        // Show personal vote
+        const voteBox = document.getElementById('m3-vote-box');
+        const voteOpts = document.getElementById('m3-vote-opts');
+        const voteNote = document.getElementById('m3-vote-note');
+        voteBox.classList.remove('hidden');
+        const realReasons = M3_CARDS.filter(c => c.real);
+        voteOpts.innerHTML = realReasons.map(r => `
+          <button data-vote="${r.id}" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer">
+            ${r.short}
+          </button>
+        `).join('');
+        voteOpts.querySelectorAll('[data-vote]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfx.ok();
+            voteOpts.querySelectorAll('[data-vote]').forEach(b => {
+              b.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+              b.classList.add('bg-[var(--card)]', 'border-[var(--border)]');
+            });
+            btn.classList.remove('bg-[var(--card)]', 'border-[var(--border)]');
+            btn.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+            const chosen = realReasons.find(r => r.id === btn.dataset.vote);
+            voteNote.classList.remove('hidden');
+            voteNote.innerHTML = `<strong class="text-[var(--foreground)]">Отличный аргумент!</strong> ${chosen.voteNote} Историки отмечают, что именно сочетание всех пяти факторов позволило Москве победить.`;
+          });
+        });
+      });
+
+      document.getElementById('m3-reset-btn').addEventListener('click', () => { sfx.click(); resetM3(); });
+
+      // ============================================================
+      // 7. MISSION 4: ЛЕНТА ВРЕМЕНИ (7 DATES) + BONUS «НАЙДИ ЛИШНЕЕ»
+      // ============================================================
+      const M4_DATA = [
+        { date: '1325', text: 'Митрополит переезжает в Москву' },
+        { date: '1380', text: 'Куликовская битва' },
+        { date: '1462–1505', text: 'Правление Ивана III' },
+        { date: '1478', text: 'Присоединение Новгорода' },
+        { date: '1480', text: 'Стояние на Угре, конец ордынского ига' },
+        { date: '1497', text: 'Судебник Ивана III' },
+        { date: '1510–1521', text: 'Василий III присоединяет Псков, Смоленск, Рязань' }
+      ];
+
+      let m4Bank = [];
+      let m4Placed = {}; // date -> item
+      let m4Selected = null; // item.date
+      let m4Checked = false;
+
+      function resetM4() {
+        m4Bank = shuffle(M4_DATA);
+        m4Placed = {};
+        m4Selected = null;
+        m4Checked = false;
+        document.getElementById('m4-feedback').classList.add('hidden');
+        renderM4();
+      }
+
+      function placeIntoSlot(slotDate, itemDate) {
+        // Remove itemDate from bank or any other slot
+        let item = m4Bank.find(x => x.date === itemDate);
+        if (item) {
+          m4Bank = m4Bank.filter(x => x.date !== itemDate);
+        } else {
+          for (const [k, v] of Object.entries(m4Placed)) {
+            if (v && v.date === itemDate) {
+              item = v;
+              delete m4Placed[k];
+              break;
+            }
+          }
+        }
+        if (!item) return;
+        // If target slot already had an item, return it to bank
+        if (m4Placed[slotDate]) {
+          m4Bank.push(m4Placed[slotDate]);
+        }
+        m4Placed[slotDate] = item;
+        m4Selected = null;
+        m4Checked = false;
+        document.getElementById('m4-feedback').classList.add('hidden');
+        sfx.click();
+        renderM4();
+      }
+
+      function renderM4() {
+        const bankEl = document.getElementById('m4-bank');
+        const slotsEl = document.getElementById('m4-slots');
+
+        if (m4Bank.length === 0) {
+          bankEl.innerHTML = '<span class="text-xs text-[var(--muted-foreground)] self-center">Все события расставлены! Нажми «Проверить».</span>';
+        } else {
+          bankEl.innerHTML = m4Bank.map(item => {
+            const isSel = m4Selected === item.date;
+            return `
+              <button draggable="true" data-bank-item="${item.date}" type="button" class="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition cursor-grab active:cursor-grabbing ${isSel ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}">
+                ${item.text}
+              </button>
+            `;
+          }).join('');
+        }
+
+        slotsEl.innerHTML = M4_DATA.map(row => {
+          const placed = m4Placed[row.date];
+          let borderCls = 'border-[var(--border)] bg-[var(--background)]';
+          let badge = '';
+          if (m4Checked && placed) {
+            if (placed.date === row.date) {
+              borderCls = 'border-[var(--success)] bg-[var(--success)]/10';
+              badge = '<span class="text-xs font-bold text-[var(--success)]">✓</span>';
+            } else {
+              borderCls = 'border-[var(--error)] bg-[var(--error)]/10';
+              badge = '<span class="text-xs font-bold text-[var(--error)]">✗</span>';
+            }
+          }
+          return `
+            <div data-slot="${row.date}" class="tl-slot p-2.5 rounded-xl border transition flex flex-wrap sm:flex-nowrap items-center gap-3 ${borderCls}">
+              <div class="w-28 shrink-0 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-center text-xs sm:text-sm font-bold text-[var(--primary)] tabular-nums">
+                ${row.date}
+              </div>
+              <div class="flex-1 min-w-[180px] flex items-center justify-between gap-2">
+                ${placed
+                  ? `<button draggable="true" data-placed-item="${placed.date}" data-from-slot="${row.date}" type="button" class="text-left px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--error)] text-xs sm:text-sm font-medium cursor-pointer flex-1">${placed.text}</button>`
+                  : `<div class="text-xs text-[var(--muted-foreground)] py-1.5">${m4Selected ? 'Нажми сюда, чтобы поставить выбранное событие' : 'Перетащи сюда событие или выбери сверху'}</div>`
+                }
+                ${badge}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Wire bank clicks & drags
+        bankEl.querySelectorAll('[data-bank-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.bankItem;
+            m4Selected = (m4Selected === id) ? null : id;
+            sfx.click();
+            renderM4();
+          });
+          btn.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', btn.dataset.bankItem);
+          });
+        });
+
+        // Wire slot clicks, drop zones, and removing placed chips
+        slotsEl.querySelectorAll('.tl-slot').forEach(slotEl => {
+          const sDate = slotEl.dataset.slot;
+          slotEl.addEventListener('click', e => {
+            const placedBtn = e.target.closest('[data-placed-item]');
+            if (placedBtn && !m4Selected) {
+              // Return to bank
+              const pDate = placedBtn.dataset.fromSlot;
+              if (m4Placed[pDate]) {
+                m4Bank.push(m4Placed[pDate]);
+                delete m4Placed[pDate];
+                m4Checked = false;
+                document.getElementById('m4-feedback').classList.add('hidden');
+                sfx.click();
+                renderM4();
+              }
+              return;
+            }
+            if (m4Selected) {
+              placeIntoSlot(sDate, m4Selected);
+            }
+          });
+          slotEl.addEventListener('dragover', e => {
+            e.preventDefault();
+            slotEl.classList.add('drag-over');
+          });
+          slotEl.addEventListener('dragleave', () => slotEl.classList.remove('drag-over'));
+          slotEl.addEventListener('drop', e => {
+            e.preventDefault();
+            slotEl.classList.remove('drag-over');
+            const itemDate = e.dataTransfer.getData('text/plain');
+            if (itemDate) placeIntoSlot(sDate, itemDate);
+          });
+        });
+
+        slotsEl.querySelectorAll('[data-placed-item]').forEach(btn => {
+          btn.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', btn.dataset.placedItem);
+          });
+        });
+      }
+
+      document.getElementById('m4-check-btn').addEventListener('click', () => {
+        const placedCount = Object.keys(m4Placed).length;
+        if (placedCount === 0) {
+          sfx.bad();
+          const fb = document.getElementById('m4-feedback');
+          fb.classList.remove('hidden');
+          fb.style.borderColor = 'var(--warning)';
+          fb.innerHTML = 'Сначала расставь события по датам!';
+          return;
+        }
+        m4Checked = true;
+        let correct = 0;
+        for (const row of M4_DATA) {
+          if (m4Placed[row.date] && m4Placed[row.date].date === row.date) correct++;
+        }
+        const stars = correct === 7 ? 3 : (correct >= 5 ? 2 : (correct >= 3 ? 1 : 0));
+        if (stars > progress.m4) {
+          progress.m4 = stars;
+          saveProgress();
+        }
+        if (correct === 7) sfx.win();
+        else if (correct >= 5) sfx.ok();
+        else sfx.bad();
+
+        renderM4();
+        const fb = document.getElementById('m4-feedback');
+        fb.classList.remove('hidden');
+        fb.style.borderColor = correct === 7 ? 'var(--success)' : (correct >= 5 ? 'var(--warning)' : 'var(--error)');
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong>Правильно расставлено: ${correct} из 7 дат.</strong>
+              ${correct === 7 ? 'Отлично! Вся лента времени собрана без единой ошибки!' : 'Нажми на неверную карточку, чтобы вернуть её наверх и переставить.'}
+            </div>
+            <span class="font-bold text-[var(--warning)]">${starsString(stars)}</span>
+          </div>
+        `;
+      });
+
+      document.getElementById('m4-reset-btn').addEventListener('click', () => { sfx.click(); resetM4(); });
+
+      // Bonus: Odd One Out (Новгород, Тверь, Псков, Париж)
+      const ODD_CITIES = [
+        { name: 'Новгород', emoji: '🔔', odd: false, info: 'Новгород — крупная русская земля, присоединённая к Москве Иваном III в 1478 году.' },
+        { name: 'Тверь', emoji: '🛡️', odd: false, info: 'Тверь — русское княжество, соперник Москвы, присоединённое Иваном III в 1485 году.' },
+        { name: 'Псков', emoji: '🏰', odd: false, info: 'Псков — русский город, присоединённый к Москве Василием III в 1510 году.' },
+        { name: 'Париж', emoji: '🗼', odd: true, info: 'Верно! Париж — столица Франции (Западная Европа), а Новгород, Тверь и Псков — русские земли, вошедшие в состав единого Русского государства!' }
+      ];
+      let oddPicked = null;
+
+      function resetOddOne() {
+        oddPicked = null;
+        document.getElementById('odd-feedback').classList.add('hidden');
+        renderOddOne();
+      }
+
+      function renderOddOne() {
+        const grid = document.getElementById('odd-grid');
+        grid.innerHTML = ODD_CITIES.map(c => {
+          let cls = 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]';
+          if (oddPicked === c.name) {
+            cls = c.odd
+              ? 'border-[var(--success)] bg-[var(--success)]/15'
+              : 'border-[var(--error)] bg-[var(--error)]/15';
+          }
+          return `
+            <button data-odd="${c.name}" type="button" class="p-3 rounded-xl border text-center transition cursor-pointer ${cls}">
+              <div class="text-xl">${c.emoji}</div>
+              <div class="text-xs sm:text-sm font-bold mt-1">${c.name}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-odd]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const city = ODD_CITIES.find(x => x.name === btn.dataset.odd);
+            oddPicked = city.name;
+            const fb = document.getElementById('odd-feedback');
+            fb.classList.remove('hidden');
+            if (city.odd) {
+              sfx.ok();
+              fb.style.borderColor = 'var(--success)';
+              fb.innerHTML = `<strong style="color:var(--success)">✓ ${city.name} — лишний город!</strong> ${city.info}`;
+            } else {
+              sfx.bad();
+              fb.style.borderColor = 'var(--error)';
+              fb.innerHTML = `<strong style="color:var(--error)">✗ Нет, ${city.name} относится к теме!</strong> ${city.info} Попробуй выбрать другой город.`;
+            }
+            renderOddOne();
+          });
+        });
+      }
+
+      document.getElementById('odd-reset-btn').addEventListener('click', () => { sfx.click(); resetOddOne(); });
+
+      // ============================================================
+      // 8. MISSION 5: BLITZ («ВЕРЮ — НЕ ВЕРЮ») & TERMS (7 ПОНЯТИЙ)
+      // ============================================================
+      const TF_DATA = [
+        {
+          q: 'Иван III правил с 1462 по 1505 год.',
+          ans: true,
+          explain: 'Верю — Иван III правил с 1462 по 1505 год и стал «государем всея Руси».'
+        },
+        {
+          q: 'Куликовская битва была в 1480 году.',
+          ans: false,
+          explain: 'Не верю — Куликовская битва произошла в 1380 году, а в 1480 году было Стояние на Угре.'
+        },
+        {
+          q: 'Новгород присоединили к Москве в 1478 году.',
+          ans: true,
+          explain: 'Верю — в 1478 году Иван III присоединил Новгород, а вечевой колокол увезли в Москву.'
+        },
+        {
+          q: 'Стояние на Угре закончилось большой кровавой битвой.',
+          ans: false,
+          explain: 'Не верю — хан Ахмат не решился на битву и ушёл без сражения, что положило конец игу.'
+        },
+        {
+          q: 'Судебник — это первый общий свод законов.',
+          ans: true,
+          explain: 'Верю — Судебник 1497 года стал первым единым сводом законов для всего Русского государства.'
+        },
+        {
+          q: 'Юрьев день — 26 ноября.',
+          ans: true,
+          explain: 'Верю — неделю до и неделю после 26 ноября крестьянин мог перейти к другому владельцу.'
+        },
+        {
+          q: 'Ярлык — это русский боевой топор.',
+          ans: false,
+          explain: 'Не верю — ярлык это ханская грамота на право княжить.'
+        },
+        {
+          q: 'Псков присоединил Василий III.',
+          ans: true,
+          explain: 'Верю — Василий III присоединил Псков (1510), Смоленск (1514) и Рязань (1521).'
+        }
+      ];
+
+      const TERMS_DATA = [
+        { term: 'Централизованное государство', def: 'Единая страна с одной властью и общими законами' },
+        { term: 'Иго', def: 'Зависимость от завоевателей, обязанность платить им дань' },
+        { term: 'Ярлык', def: 'Ханская грамота на право княжить' },
+        { term: 'Судебник', def: 'Свод законов' },
+        { term: 'Юрьев день', def: '26 ноября — время, когда крестьянин мог уйти к другому владельцу' },
+        { term: 'Поместье', def: 'Земля, которую давали дворянину за службу' },
+        { term: 'Боярская дума', def: 'Совет знати при государе' }
+      ];
+
+      function switchBlitzSub(sub) {
+        sfx.click();
+        const isTf = sub === 'tf';
+        document.getElementById('blitz-tf-panel').classList.toggle('hidden', !isTf);
+        document.getElementById('blitz-terms-panel').classList.toggle('hidden', isTf);
+        const tfBtn = document.getElementById('sub-tf-btn');
+        const tmBtn = document.getElementById('sub-terms-btn');
+        tfBtn.classList.toggle('bg-[var(--primary)]', isTf);
+        tfBtn.classList.toggle('text-[var(--primary-foreground)]', isTf);
+        tmBtn.classList.toggle('bg-[var(--primary)]', !isTf);
+        tmBtn.classList.toggle('text-[var(--primary-foreground)]', !isTf);
+      }
+
+      document.getElementById('sub-tf-btn').addEventListener('click', () => switchBlitzSub('tf'));
+      document.getElementById('sub-terms-btn').addEventListener('click', () => switchBlitzSub('terms'));
+
+      // --- Sub-tab A: Верю — не верю ---
+      let tfIdx = 0;
+      let tfScore = 0;
+      let tfAnswered = false;
+      let tfLastOk = false;
+
+      function resetBlitzTF() {
+        tfIdx = 0;
+        tfScore = 0;
+        tfAnswered = false;
+        renderBlitzTF();
+      }
+
+      function renderBlitzTF() {
+        const panel = document.getElementById('blitz-tf-panel');
+        if (tfIdx >= TF_DATA.length) {
+          const stars = tfScore >= 7 ? 2 : (tfScore >= 5 ? 1 : 0);
+          if (stars > progress.blitzTF) {
+            progress.blitzTF = stars;
+            saveProgress();
+          }
+          panel.innerHTML = `
+            <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3 card-pop">
+              <div class="text-3xl">⚡</div>
+              <h3 class="text-base sm:text-lg font-bold">Блиц пройден! Верно: ${tfScore} из ${TF_DATA.length}</h3>
+              <div class="text-xl text-[var(--warning)]">${'★'.repeat(stars)}${'☆'.repeat(2 - stars)} <span class="text-xs text-[var(--muted-foreground)]">(до 2 ★ за блиц)</span></div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Теперь загляни во вкладку «Словарь (7 понятий)», чтобы получить 3-ю звезду!</p>
+              <div class="flex flex-wrap gap-2 justify-center">
+                <button id="tf-restart" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer">↺ Пройти блиц заново</button>
+                <button id="tf-go-terms" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">К словарю (7 понятий) →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('tf-restart').addEventListener('click', () => { sfx.click(); resetBlitzTF(); });
+          document.getElementById('tf-go-terms').addEventListener('click', () => switchBlitzSub('terms'));
+          return;
+        }
+
+        const item = TF_DATA[tfIdx];
+        panel.innerHTML = `
+          <div class="space-y-3 card-pop">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+              <span>Утверждение <strong class="text-[var(--foreground)]">${tfIdx + 1}</strong> из ${TF_DATA.length}</span>
+              <span>Верных ответов: <strong class="text-[var(--success)]">${tfScore}</strong></span>
+            </div>
+            <div class="p-4 sm:p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-4">
+              <p class="text-base sm:text-lg font-bold leading-snug">«${item.q}»</p>
+              ${!tfAnswered ? `
+                <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+                  <button data-tf="true" type="button" class="py-3 px-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)] font-bold text-sm text-[var(--success)] transition cursor-pointer">
+                    👍 Верю
+                  </button>
+                  <button data-tf="false" type="button" class="py-3 px-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] font-bold text-sm text-[var(--error)] transition cursor-pointer">
+                    👎 Не верю
+                  </button>
+                </div>
+              ` : `
+                <div class="p-3 rounded-xl border text-left text-xs sm:text-sm ${tfLastOk ? 'border-[var(--success)] bg-[var(--success)]/10' : 'border-[var(--error)] bg-[var(--error)]/10'}">
+                  <strong style="color:${tfLastOk ? 'var(--success)' : 'var(--error)'}">${tfLastOk ? '✓ Верно!' : '✗ Ошибка!'}</strong> ${item.explain}
+                </div>
+                <button id="tf-next" type="button" class="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                  ${tfIdx < TF_DATA.length - 1 ? 'Следующее утверждение →' : 'Показать результат →'}
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+
+        if (!tfAnswered) {
+          panel.querySelectorAll('[data-tf]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pick = btn.dataset.tf === 'true';
+              tfAnswered = true;
+              tfLastOk = (pick === item.ans);
+              if (tfLastOk) { tfScore++; sfx.ok(); } else { sfx.bad(); }
+              renderBlitzTF();
+            });
+          });
+        } else {
+          document.getElementById('tf-next').addEventListener('click', () => {
+            sfx.click();
+            tfIdx++;
+            tfAnswered = false;
+            if (tfIdx >= TF_DATA.length && tfScore >= 5) sfx.win();
+            renderBlitzTF();
+          });
+        }
+      }
+
+      // --- Sub-tab B: Словарь (7 понятий) ---
+      let shuffledTerms = [];
+      let shuffledDefs = [];
+      let selectedTerm = null;
+      let matchedTerms = new Set();
+      let termsMistakes = 0;
+
+      function resetBlitzTerms() {
+        shuffledTerms = shuffle(TERMS_DATA);
+        shuffledDefs = shuffle(TERMS_DATA);
+        selectedTerm = null;
+        matchedTerms = new Set();
+        termsMistakes = 0;
+        renderBlitzTerms();
+      }
+
+      function renderBlitzTerms() {
+        const panel = document.getElementById('blitz-terms-panel');
+        const allDone = matchedTerms.size === TERMS_DATA.length;
+        if (allDone && progress.blitzTerms < 1) {
+          progress.blitzTerms = 1;
+          saveProgress();
+        }
+
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">Сначала нажми на <strong>понятие</strong> слева, затем на его <strong>определение</strong> справа.</span>
+            <span class="font-semibold tabular-nums">Собрано: <span class="text-[var(--success)]">${matchedTerms.size}</span> / ${TERMS_DATA.length}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Понятия</div>
+              ${shuffledTerms.map(t => {
+                const done = matchedTerms.has(t.term);
+                const sel = selectedTerm === t.term;
+                return `
+                  <button data-term="${t.term}" type="button" ${done ? 'disabled' : ''} class="term-btn w-full text-left p-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition ${done ? 'border-[var(--success)] bg-[var(--success)]/12 text-[var(--success)] opacity-80 cursor-default' : (sel ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer')}">
+                    ${done ? '✓ ' : ''}${t.term}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Определения</div>
+              ${shuffledDefs.map(d => {
+                const done = matchedTerms.has(d.term);
+                return `
+                  <button data-def-term="${d.term}" type="button" ${done ? 'disabled' : ''} class="def-btn w-full text-left p-2.5 rounded-xl border text-xs sm:text-sm transition ${done ? 'border-[var(--success)] bg-[var(--success)]/12 text-[var(--muted-foreground)] opacity-80 cursor-default' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer'}">
+                    ${done ? '✓ ' : ''}${d.def}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${allDone ? `
+            <div class="p-3.5 rounded-xl border border-[var(--success)] bg-[var(--success)]/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm card-pop">
+              <div><strong style="color:var(--success)">★ Отлично! Все 7 понятий собраны!</strong> Ошибок: ${termsMistakes}.</div>
+              <button id="terms-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer">↺ Перемешать снова</button>
+            </div>
+          ` : ''}
+        `;
+
+        panel.querySelectorAll('.term-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTerm = btn.dataset.term;
+            sfx.click();
+            renderBlitzTerms();
+          });
+        });
+
+        panel.querySelectorAll('.def-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!selectedTerm) {
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+              return;
+            }
+            if (btn.dataset.defTerm === selectedTerm) {
+              matchedTerms.add(selectedTerm);
+              selectedTerm = null;
+              if (matchedTerms.size === TERMS_DATA.length) sfx.win();
+              else sfx.ok();
+              renderBlitzTerms();
+            } else {
+              termsMistakes++;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => {
+                btn.style.borderColor = '';
+                btn.classList.remove('shake');
+              }, 400);
+            }
+          });
+        });
+
+        const resetBtn = document.getElementById('terms-reset');
+        if (resetBtn) resetBtn.addEventListener('click', () => { sfx.click(); resetBlitzTerms(); });
+      }
+
+      // ============================================================
+      // 9. INIT & STANDALONE THEME TOGGLE (hist_theme)
+      // ============================================================
+      loadProgress();
+      renderProgressUI();
+      switchTab('hub');
+      m1InitScreen();
+      resetM2();
+      renderClassTimer();
+      renderClassBoard();
+      resetM3();
+      resetM4();
+      resetOddOne();
+      switchBlitzSub('tf');
+      resetBlitzTF();
+      resetBlitzTerms();
+
+      (function () {
+        const root = document.documentElement;
+        const stored = (() => { try { return localStorage.getItem('hist_theme'); } catch (e) { return null; } })();
+        if (stored === 'dark' || stored === 'light') {
+          root.classList.add(stored);
+        } else if (window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('light');
+        } else {
+          root.classList.add('dark');
+        }
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const isDark = root.classList.contains('dark');
+            root.classList.toggle('dark', !isDark);
+            root.classList.toggle('light', isDark);
+            try { localStorage.setItem('hist_theme', isDark ? 'light' : 'dark'); } catch (e) {}
+            window.dispatchEvent(new Event('themechange'));
+          });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

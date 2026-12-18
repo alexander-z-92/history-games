@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR-коды к играм — Суббота, 19.12.2026</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f6fa;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e6ef;
+      --border: #d5dbe7;
+      --foreground: #171a22;
+      --muted-foreground: #5c6475;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2fb;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --warning: #d97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --background: #111319;
+        --content: #181b23;
+        --card: #1b1f29;
+        --card-border: #2a3040;
+        --border: #2f3647;
+        --foreground: #f1f4f9;
+        --muted-foreground: #9ca5b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #232837;
+        --secondary-foreground: #e5eaf3;
+        --accent: #1e3a5f;
+        --warning: #f59e0b;
+      }
+    }
+    :root.dark {
+      --background: #111319;
+      --content: #181b23;
+      --card: #1b1f29;
+      --card-border: #2a3040;
+      --border: #2f3647;
+      --foreground: #f1f4f9;
+      --muted-foreground: #9ca5b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #232837;
+      --secondary-foreground: #e5eaf3;
+      --accent: #1e3a5f;
+      --warning: #f59e0b;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    * { box-sizing: border-box; }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 14px !important;
+      }
+      .qr-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1.5px solid #cbd5e1 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+      }
+      .qr-card p, .qr-card span, .qr-card a { color: #1e293b !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <header class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xl shrink-0 shadow-sm" aria-hidden="true">📱</div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">QR-коды к играм — 19.12.2026</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Нажми на любой QR-код, чтобы открыть его во весь экран для доски, или распечатай лист A4</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 ml-auto">
+        <a href="./index.html" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-medium transition no-underline text-[var(--foreground)]">← Все игры</a>
+        <button id="print-btn" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">🖨️ Печать (A4)</button>
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-sm font-medium transition cursor-pointer" title="Переключить тему">🌓</button>
+      </div>
+    </header>
+
+    <div class="hidden print:block text-center mb-3">
+      <h1 class="text-lg font-bold">QR-коды к интерактивным играм по истории — Суббота, 19.12.2026</h1>
+    </div>
+
+    <main id="qr-grid" class="print-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></main>
+  </div>
+
+  <!-- Fullscreen QR Modal for Whiteboard / Projector -->
+  <div id="qr-modal" class="no-print hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 max-w-lg w-full text-center space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2 text-left">
+        <div>
+          <div id="modal-badge" class="text-xs font-semibold text-[var(--primary)]"></div>
+          <h2 id="modal-title" class="text-lg sm:text-xl font-bold leading-snug"></h2>
+          <p id="modal-topic" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+        </div>
+        <button id="modal-close" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="bg-white p-5 rounded-xl inline-block border border-slate-200 shadow-inner">
+        <img id="modal-img" src="" alt="QR-код" class="w-72 h-72 sm:w-80 sm:h-80 object-contain block mx-auto" />
+      </div>
+      <div class="space-y-2">
+        <a id="modal-url" href="#" target="_blank" rel="noopener" class="block text-xs sm:text-sm font-mono break-all text-[var(--primary)] hover:underline"></a>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <a id="modal-open" href="#" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold no-underline">Открыть игру →</a>
+          <a id="modal-download" href="#" download class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm font-semibold no-underline hover:border-[var(--primary)]">⬇ Скачать PNG</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const BASE = 'https://alexander-z-92.github.io/history-games/';
+      const LESSONS = [
+        {
+          slug: 'primitive-beliefs',
+          lesson: '1-й урок · 08:00–08:45',
+          grade: '5Б',
+          title: 'Тайны духов и скал',
+          topic: 'Первобытные религиозные верования',
+          icon: '🔥',
+          file: 'primitive-beliefs.html'
+        },
+        {
+          slug: 'arab-culture',
+          lesson: '2-й урок · 08:50–09:35',
+          grade: '7Б (12)',
+          title: 'Караван Дома мудрости',
+          topic: 'Арабско-мусульманская культура',
+          icon: '🕌',
+          file: 'arab-culture.html'
+        },
+        {
+          slug: 'labor-movement',
+          lesson: '3-й урок · 09:40–10:25',
+          grade: '8А',
+          title: 'Голоса XIX века',
+          topic: 'Научный коммунизм и массовое рабочее движение',
+          icon: '⚙️',
+          file: 'labor-movement.html'
+        },
+        {
+          slug: 'russian-state',
+          lesson: '5-й урок · 11:20–12:05',
+          grade: '7Б',
+          title: 'Собирание земель',
+          topic: 'Образование централизованного Русского государства',
+          icon: '🏰',
+          file: 'russian-state.html'
+        },
+        {
+          slug: 'asia-africa',
+          lesson: '6-й урок · 12:10–12:55',
+          grade: '9А',
+          title: 'Путь к экономическому чуду',
+          topic: 'Страны Азии и Африки в современном мире',
+          icon: '🌏',
+          file: 'asia-africa.html'
+        },
+        {
+          slug: 'index',
+          lesson: 'Общий каталог',
+          grade: 'Все классы',
+          title: 'Игры по истории',
+          topic: 'Главная страница со всеми играми и прогрессом',
+          icon: '🏛️',
+          file: ''
+        }
+      ];
+
+      const grid = document.getElementById('qr-grid');
+      const modal = document.getElementById('qr-modal');
+
+      function openModal(item) {
+        const fullUrl = BASE + item.file;
+        document.getElementById('modal-badge').textContent = `${item.grade} · ${item.lesson}`;
+        document.getElementById('modal-title').textContent = `${item.icon} ${item.title}`;
+        document.getElementById('modal-topic').textContent = item.topic;
+        document.getElementById('modal-img').src = `./qr/${item.slug}.svg`;
+        document.getElementById('modal-url').textContent = fullUrl;
+        document.getElementById('modal-url').href = fullUrl;
+        document.getElementById('modal-open').href = item.file ? `./${item.file}` : './index.html';
+        document.getElementById('modal-download').href = `./qr/${item.slug}.png`;
+        document.getElementById('modal-download').download = `qr-${item.slug}.png`;
+        modal.classList.remove('hidden');
+      }
+
+      grid.innerHTML = LESSONS.map((item, idx) => {
+        const fullUrl = BASE + item.file;
+        return `
+          <article class="qr-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 shadow-sm">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-bold">${item.grade}</span>
+                <span class="text-[var(--muted-foreground)] font-medium">${item.lesson}</span>
+              </div>
+              <h2 class="text-base font-bold leading-snug">${item.icon} ${item.title}</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">${item.topic}</p>
+            </div>
+
+            <button data-idx="${idx}" type="button" class="qr-zoom group bg-white p-3 rounded-xl border border-slate-200 hover:border-[var(--primary)] transition cursor-pointer mx-auto w-full flex flex-col items-center">
+              <img src="./qr/${item.slug}.svg" alt="QR-код: ${item.title}" class="w-44 h-44 object-contain" />
+              <span class="no-print text-[11px] text-slate-500 group-hover:text-blue-600 mt-1 font-medium">Нажмите, чтобы увеличить на весь экран</span>
+            </button>
+
+            <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+              <a href="${item.file ? './' + item.file : './index.html'}" class="block text-[11px] font-mono break-all text-[var(--primary)] hover:underline">${fullUrl}</a>
+              <div class="no-print flex items-center justify-between gap-2 text-xs">
+                <a href="./qr/${item.slug}.png" download="qr-${item.slug}.png" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">⬇ PNG</a>
+                <a href="${item.file ? './' + item.file : './index.html'}" class="font-semibold text-[var(--primary)] no-underline hover:underline">Открыть игру →</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.qr-zoom').forEach(btn => {
+        btn.addEventListener('click', () => openModal(LESSONS[Number(btn.dataset.idx)]));
+      });
+
+      document.getElementById('modal-close').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.add('hidden'); });
+      document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+      const root = document.documentElement;
+      const stored = (() => { try { return localStorage.getItem('hist_theme'); } catch (e) { return null; } })();
+      if (stored === 'dark' || stored === 'light') {
+        root.classList.add(stored);
+      } else if (window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.classList.add('light');
+      } else {
+        root.classList.add('dark');
+      }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = root.classList.contains('dark');
+        root.classList.toggle('dark', !isDark);
+        root.classList.toggle('light', isDark);
+        try { localStorage.setItem('hist_theme', isDark ? 'light' : 'dark'); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

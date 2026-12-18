@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Голоса XIX века — Научный коммунизм и рабочее движение (8А)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f6fa;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e6ef;
+      --border: #d5dbe7;
+      --foreground: #171a22;
+      --muted-foreground: #5c6475;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2fb;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --background: #111319;
+        --content: #181b23;
+        --card: #1b1f29;
+        --card-border: #2a3040;
+        --border: #2f3647;
+        --foreground: #f1f4f9;
+        --muted-foreground: #9ca5b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #232837;
+        --secondary-foreground: #e5eaf3;
+        --accent: #1e3a5f;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    :root.dark {
+      --background: #111319;
+      --content: #181b23;
+      --card: #1b1f29;
+      --card-border: #2a3040;
+      --border: #2f3647;
+      --foreground: #f1f4f9;
+      --muted-foreground: #9ca5b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #232837;
+      --secondary-foreground: #e5eaf3;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+
+    * { box-sizing: border-box; }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .card-pop { animation: cardPop 0.22s ease-out; }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .shake { animation: shakeAnim 0.32s ease-in-out; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .pulse-badge { animation: pulseBadge 0.45s ease-out; }
+    @keyframes pulseBadge {
+      0% { transform: scale(0.85); opacity: 0.4; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card)) !important;
+    }
+    .meter-fill {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-4">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <!-- Industrial Gear & Factory SVG -->
+          <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="18" r="5.5"/>
+            <path d="M18 6v3.2M18 26.8V30M6 18h3.2M26.8 18H30M9.5 9.5l2.3 2.3M24.2 24.2l2.3 2.3M26.5 9.5l-2.3 2.3M11.8 24.2l-2.3 2.3"/>
+            <circle cx="18" cy="18" r="10.2" stroke-dasharray="3 3" opacity="0.55"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Голоса XIX века</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">8А · Научный коммунизм и рабочее движение</span>
+          </div>
+          <p id="rank-label" class="text-xs text-[var(--muted-foreground)] truncate">Звание: Подмастерье фабрики</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold tabular-nums" title="Собранные звёзды">
+          <span class="text-[var(--warning)]" aria-hidden="true">★</span>
+          <span id="total-stars">0</span>
+          <span class="text-[var(--muted-foreground)]">/ 15</span>
+        </div>
+        <a href="./index.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition no-underline text-[var(--foreground)]">← Игры</a>
+        <button id="theme-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer" title="Переключить светлую/тёмную тему">🌓</button>
+        <button id="sound-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5" title="Включить или выключить звук">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hidden sm:inline" id="sound-text">Звук</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1" aria-label="Разделы игры">
+      <button data-tab="hub" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🏛️</span><span>Главная</span>
+      </button>
+      <button data-tab="m1" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🏭</span><span>Хроника города</span>
+      </button>
+      <button data-tab="m2" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🗣️</span><span>Собрание 1870</span>
+      </button>
+      <button data-tab="m3" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>🧭</span><span>Компас идеологий</span>
+      </button>
+      <button data-tab="m4" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>📜</span><span>Лента времени</span>
+      </button>
+      <button data-tab="blitz" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 shrink-0">
+        <span>⚡</span><span>Блиц и словарь</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB: HUB ==================== -->
+    <section id="tab-hub" class="tab-panel space-y-4 card-pop">
+      <!-- Problem Question Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Главный вопрос урока</div>
+            <h2 class="text-base sm:text-xl font-bold leading-snug">
+              Почему в XIX веке рабочие начали объединяться и какие пути к лучшей жизни им предлагали?
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Пройди пять испытаний эпохи промышленного переворота — от бунта луддитов до Второго Интернационала, собери 15 звёзд и разберись в главных идеологиях XIX века.
+            </p>
+          </div>
+          <button id="toggle-answer-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+            💡 Подсказка к ответу
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">Общий прогресс исследования</span>
+            <span id="hub-progress-text" class="font-semibold tabular-nums">0% · 0 из 5 испытаний</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div id="hub-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Synthesis Answer -->
+        <div id="problem-answer-box" class="hidden pt-3 border-t border-[var(--card-border)] space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--success)]">Краткий вывод к главному вопросу (проверь себя!):</div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm">
+            <strong class="text-[var(--foreground)]">Почему объединялись:</strong> рабочий день длился 12–16 часов, на фабриках работали даже дети 7–10 лет, жили в тесных бараках, без пособий по болезни. В одиночку рабочий бессилен перед хозяином, а вместе сотни рабочих могли отстаивать свои права.
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">1. Стихийный бунт (луддиты):</strong> ломать станки (1811–1816), но машины всё равно ставили.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">2. Утописты (Оуэн, Сен-Симон, Фурье):</strong> образцовые фабрики и школы, но перестроить всю страну примером не удалось.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">3. Профсоюзы (тред-юнионы):</strong> переговоры и забастовки — шаг за шагом добились сокращения рабочего дня и роста зарплат.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">4. Марксизм (Маркс и Энгельс):</strong> классовая борьба, революция и общество без частной собственности (коммунизм).
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">5. Либералы и консерваторы:</strong> либералы предлагали свободу рынка и права личности; консерваторы — порядок, традиции и постепенные реформы.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">6. Анархисты и национальная идея:</strong> анархисты отрицали государство ради свободных общин; национальная идеология звала к единству нации.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5 Mission Cards + Study Notes Card -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Mission 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🏭</span>
+              <span id="stars-m1" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">1. Хроника фабричного города</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Пройди 5 поворотных моментов (1811–1889): принимай решения, следи за правами рабочих, солидарностью и порядком, и отвечай на аналитические вопросы.
+            </p>
+          </div>
+          <button data-goto="m1" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+            Открыть хронику
+          </button>
+        </div>
+
+        <!-- Mission 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🗣️</span>
+              <span id="stars-m2" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">2. Собрание рабочих, 1870 год</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Выслушай 6 участников спора: определи предложение каждого и слабое место его пути. Внутри — режим для урока с таймером, карточками и голосованием!
+            </p>
+          </div>
+          <button data-goto="m2" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Зайти на собрание
+          </button>
+        </div>
+
+        <!-- Mission 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🧭</span>
+              <span id="stars-m3" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">3. Компас идеологий XIX века</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Распредели 12 цитат, идей и мыслителей (Смит, Милль, Бёрк, Оуэн, Маркс, Бакунин и др.) по 5 главным идеологиям эпохи.
+            </p>
+          </div>
+          <button data-goto="m3" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Настроить компас
+          </button>
+        </div>
+
+        <!-- Mission 4 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📜</span>
+              <span id="stars-m4" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">4. Лента времени</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Расставь 6 главных дат урока (1811–1816, 1848, 1864, 1867, 1871, 1889) и реши бонусную задачу «Найди лишнее».
+            </p>
+          </div>
+          <button data-goto="m4" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Собрать даты
+          </button>
+        </div>
+
+        <!-- Mission 5 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">⚡</span>
+              <span id="stars-blitz" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">☆☆☆</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">5. Блиц и словарь</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              10 вопросов «Верю — не верю» по уроку + два раунда словаря на все 12 ключевых понятий (рабочее движение и идеологии).
+            </p>
+          </div>
+          <button data-goto="blitz" type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Пройти блиц
+          </button>
+        </div>
+
+        <!-- Study Notes Card -->
+        <div class="bg-[var(--card)] border border-dashed border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📖</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Памятка</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">Краткий конспект урока</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Все 6 дат, 12 ключевых понятий, мыслители и главные идеологии XIX века — удобно повторить перед проверкой.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="open-notes-btn" type="button" class="flex-1 py-2 px-3 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition cursor-pointer">
+              Открыть памятку
+            </button>
+            <button id="reset-progress-btn" type="button" class="py-2 px-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--error)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] transition cursor-pointer" title="Сбросить весь прогресс">
+              ↺
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Study Notes -->
+      <div id="study-notes-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 card-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">📖 Краткий конспект урока: Научный коммунизм и рабочее движение</h3>
+          <button id="close-notes-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Скрыть</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <!-- 6 Dates -->
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Ключевые даты (6)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">1811–1816</strong> — Движение луддитов в Англии (ломка станков)</li>
+              <li><strong class="text-[var(--foreground)]">1848</strong> — «Манифест Коммунистической партии» (К. Маркс и Ф. Энгельс)</li>
+              <li><strong class="text-[var(--foreground)]">1864</strong> — Первый Интернационал (Лондон)</li>
+              <li><strong class="text-[var(--foreground)]">1867</strong> — Первый том «Капитала» К. Маркса</li>
+              <li><strong class="text-[var(--foreground)]">1871</strong> — Парижская коммуна (72 дня власти рабочих в Париже)</li>
+              <li><strong class="text-[var(--foreground)]">1889</strong> — Второй Интернационал, 1 Мая — день солидарности трудящихся</li>
+            </ul>
+          </div>
+
+          <!-- Key Thinkers & Ideologies -->
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Мыслители и идеологии XIX века</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Либерализм:</strong> Адам Смит (свободный рынок), Джон Стюарт Милль (свобода без вреда другим).</li>
+              <li><strong class="text-[var(--foreground)]">Консерватизм:</strong> Эдмунд Бёрк («реформировать, сохраняя» — порядок, традиции, религия, семья).</li>
+              <li><strong class="text-[var(--foreground)]">Социалисты-утописты:</strong> Роберт Оуэн (образцовая фабрика и школа), Анри Сен-Симон, Шарль Фурье.</li>
+              <li><strong class="text-[var(--foreground)]">Научный коммунизм:</strong> Карл Маркс и Фридрих Энгельс («Пролетарии всех стран, соединяйтесь!»).</li>
+              <li><strong class="text-[var(--foreground)]">Анархизм:</strong> Пьер Жозеф Прудон, Михаил Бакунин, Пётр Кропоткин (свободные общины без государства).</li>
+              <li><strong class="text-[var(--foreground)]">Национальная идея:</strong> помогла объединить Италию и Германию, но могла вести к вражде с «чужими».</li>
+              <li><strong class="text-[var(--foreground)]">«Левые» и «правые»:</strong> деление пошло с 1789 г. по рассадке депутатов во французском Учредительном собрании.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 12 Key Terms -->
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs sm:text-sm">
+          <div class="font-bold text-[var(--primary)]">Ключевые понятия (12)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[var(--muted-foreground)]">
+            <div><strong class="text-[var(--foreground)]">Пролетариат</strong> — наёмные рабочие, у которых нет своих средств производства.</div>
+            <div><strong class="text-[var(--foreground)]">Буржуазия</strong> — владельцы фабрик, заводов, банков.</div>
+            <div><strong class="text-[var(--foreground)]">Профсоюз (тред-юнион)</strong> — объединение рабочих для защиты своих прав.</div>
+            <div><strong class="text-[var(--foreground)]">Забастовка</strong> — коллективный отказ от работы, чтобы добиться требований.</div>
+            <div><strong class="text-[var(--foreground)]">Социализм</strong> — учение об обществе без эксплуатации, где богатство распределяется справедливо.</div>
+            <div><strong class="text-[var(--foreground)]">Коммунизм</strong> — по Марксу — общество без частной собственности и классов.</div>
+            <div><strong class="text-[var(--foreground)]">Интернационал</strong> — международное объединение рабочих.</div>
+            <div><strong class="text-[var(--foreground)]">Идеология</strong> — система идей о том, каким должно быть общество и как к этому прийти.</div>
+            <div><strong class="text-[var(--foreground)]">Либерализм</strong> — идеология, в центре которой свобода личности, рынок и парламент.</div>
+            <div><strong class="text-[var(--foreground)]">Консерватизм</strong> — идеология порядка, традиций и постепенных перемен.</div>
+            <div><strong class="text-[var(--foreground)]">Анархизм</strong> — учение об обществе без государственной власти.</div>
+            <div><strong class="text-[var(--foreground)]">Национальная идеология</strong> — идея единства нации поверх сословий и религий.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: M1 CHRONICLE SIMULATOR ==================== -->
+    <section id="tab-m1" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🏭 Хроника фабричного города (1811–1889)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Пять исторических развилок XIX века: выбери стратегию, оцени последствия и ответь на аналитический вопрос этапа.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Глава <span id="m1-step-num">1</span> / 5
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Анализ: <span id="m1-quiz-score" class="text-[var(--success)]">0</span> / 5
+            </span>
+            <button id="m1-restart-btn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer font-medium">
+              ↺ Заново
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Animated Visual Indicators -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold flex items-center gap-1.5"><span>⚖️</span>Права рабочих</span>
+              <span class="flex items-center gap-1.5 tabular-nums font-bold">
+                <span id="m1-delta-rights" class="text-[11px] font-bold"></span>
+                <span id="m1-val-rights">25%</span>
+              </span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div id="m1-bar-rights" class="meter-fill h-full rounded-full" style="width: 25%; background: var(--chart-1);"></div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold flex items-center gap-1.5"><span>🤝</span>Солидарность</span>
+              <span class="flex items-center gap-1.5 tabular-nums font-bold">
+                <span id="m1-delta-solidarity" class="text-[11px] font-bold"></span>
+                <span id="m1-val-solidarity">20%</span>
+              </span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div id="m1-bar-solidarity" class="meter-fill h-full rounded-full" style="width: 20%; background: var(--chart-2);"></div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold flex items-center gap-1.5"><span>🏛️</span>Общественный порядок</span>
+              <span class="flex items-center gap-1.5 tabular-nums font-bold">
+                <span id="m1-delta-order" class="text-[11px] font-bold"></span>
+                <span id="m1-val-order">65%</span>
+              </span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div id="m1-bar-order" class="meter-fill h-full rounded-full" style="width: 65%; background: var(--chart-3);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Container -->
+        <div id="m1-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: M2 WORKERS ASSEMBLY 1870 ==================== -->
+    <section id="tab-m2" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🗣️ Собрание рабочих, 1870 год</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              На собрании выступают 6 человек с разными взглядами. Для каждого определи главное предложение и историческое слабое место его пути.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Разобрано: <span id="m2-solved-count" class="text-[var(--primary)]">0</span> / 6
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Точно с 1-й попытки: <span id="m2-first-try" class="text-[var(--success)]">0</span> / 12
+            </span>
+            <button id="m2-reset-btn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer font-medium">
+              ↺ Заново
+            </button>
+          </div>
+        </div>
+
+        <!-- Speaker Tabs -->
+        <div id="m2-speaker-pills" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Speaker Debate Stage -->
+        <div id="m2-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Classroom Pair Work Panel -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">🎓 Режим для урока: «Собрание рабочих, 1870 год» (8 мин)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              4 мин — пары готовят выступление по карточке героя (вопрос 1 базовый, вопрос 2* сложнее); 4 мин — выступления и голосование класса.
+            </p>
+          </div>
+          <button id="toggle-class-mode" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+            Развернуть панель класса
+          </button>
+        </div>
+
+        <div id="class-mode-body" class="hidden pt-3 border-t border-[var(--card-border)] space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- 4-Min Timer -->
+            <div class="lg:col-span-5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Таймер этапа</span>
+                <span id="class-timer-stage" class="text-xs font-semibold text-[var(--primary)]">Подготовка в парах (4 мин)</span>
+              </div>
+              <div id="class-timer-display" class="text-3xl font-bold font-mono tabular-nums text-center py-1">04:00</div>
+              <div class="flex flex-wrap gap-1.5 justify-center">
+                <button data-preset="240" data-label="Подготовка в парах (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · Подготовка</button>
+                <button data-preset="240" data-label="Выступления и итог (4 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">4 мин · Выступления</button>
+                <button data-preset="480" data-label="Весь этап (8 мин)" type="button" class="class-preset px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">8 мин · Весь этап</button>
+              </div>
+              <div class="flex gap-2">
+                <button id="class-timer-start" type="button" class="flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Старт / Пауза</button>
+                <button id="class-timer-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">Сброс</button>
+              </div>
+            </div>
+
+            <!-- Live Class Vote -->
+            <div class="lg:col-span-7 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Голосование класса: какой путь кажется вам самым действенным?</span>
+                <button id="cv-reset" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer shrink-0">Обнулить</button>
+              </div>
+              <div id="cv-list" class="space-y-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Role Cards & Teacher Key -->
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Карточки для работы в парах (6 ролей)</div>
+              <button id="toggle-teacher-key" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">
+                🔑 Показать ключ учителя
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div><strong class="text-[var(--foreground)]">Вопрос 1 (базовый, для всех):</strong> Что предлагает ваш герой, чтобы жизнь рабочих стала лучше? Назовите 2 мысли.</div>
+              <div><strong class="text-[var(--foreground)]">Вопрос 2* (сложнее):</strong> Почему путь вашего героя может не сработать? Приведите пример из урока.</div>
+            </div>
+            <div id="class-role-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: M3 IDEOLOGY COMPASS ==================== -->
+    <section id="tab-m3" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🧭 Компас идеологий XIX века</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Определи, к какой идеологии относится каждая цитата, идея или мыслитель. Можно нажимать клавиши 1–5.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Карточка <span id="m3-index">1</span> / 12
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Верно: <span id="m3-score" class="text-[var(--success)]">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              Серия: <span id="m3-streak" class="text-[var(--warning)]">0</span>🔥
+            </span>
+          </div>
+        </div>
+
+        <div id="m3-stage" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: M4 TIMELINE + BONUS ==================== -->
+    <section id="tab-m4" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📜 Лента времени (1811–1889)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Перетащи события в нужные годы — или нажми на карточку события, а затем на дату. Верная лента даёт до 2★, а бонус ниже — ещё 1★!
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="tl-check-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+              Проверить
+            </button>
+            <button id="tl-reset-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+              ↺ Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Карточки событий (выбери или перетащи):</div>
+          <div id="tl-bank" class="flex flex-wrap gap-2 min-h-[48px] p-2.5 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="tl-slots" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="tl-feedback" class="hidden p-3 rounded-xl border text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- Bonus: Odd One Out -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">Бонусное задание (+1★)</div>
+            <h3 class="text-sm sm:text-base font-bold">🧩 «Найди лишнее»: Оуэн, Сен-Симон, Фурье, Маркс</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Выбери, кто из этих четырёх мыслителей лишний в ряду, и объясни почему.</p>
+          </div>
+          <span id="bonus-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">Не решено</span>
+        </div>
+
+        <div id="bonus-stage" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: BLITZ & TERMS ==================== -->
+    <section id="tab-blitz" class="tab-panel hidden space-y-4 card-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">⚡ Блиц и словарь урока</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Пройди оба режима: «Верю — не верю» (до 2★) и «Словарь» из 2 раундов (1★).</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+            <button id="sub-tf-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Верю — не верю (10)
+            </button>
+            <button id="sub-terms-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+              Словарь (12 понятий)
+            </button>
+          </div>
+        </div>
+
+        <div id="blitz-tf-panel" class="space-y-4"></div>
+        <div id="blitz-terms-panel" class="hidden space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. AUDIO SYNTH
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.08, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        ok: () => { playTone(523.25, 0.1, 'triangle', 0.08, 0); playTone(659.25, 0.15, 'triangle', 0.08, 0.08); },
+        bad: () => { playTone(220, 0.14, 'sawtooth', 0.05, 0); playTone(185, 0.18, 'sawtooth', 0.05, 0.1); },
+        pickup: () => { playTone(660, 0.08, 'sine', 0.07, 0); playTone(880, 0.12, 'sine', 0.07, 0.06); },
+        win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.08, i * 0.09)); },
+        click: () => playTone(420, 0.05, 'sine', 0.04, 0)
+      };
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+      }
+
+      // ============================================================
+      // 2. PROGRESS & RANKS
+      // ============================================================
+      const STORAGE_KEY = 'labor_movement_8a_v1';
+      let progress = {
+        m1: 0,
+        m2: 0,
+        m3: 0,
+        m4: 0,
+        blitzTF: 0,
+        blitzTerms: 0
+      };
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            for (const key of ['m1', 'm2', 'm3', 'm4', 'blitzTF', 'blitzTerms']) {
+              if (typeof parsed[key] === 'number' && !Number.isNaN(parsed[key])) {
+                progress[key] = parsed[key];
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+        renderProgressUI();
+      }
+
+      function getBlitzStars() {
+        return Math.min(3, (progress.blitzTF || 0) + (progress.blitzTerms || 0));
+      }
+
+      function starsString(n) {
+        return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+      }
+
+      function getRank(total) {
+        if (total >= 13) return 'Историк XIX века';
+        if (total >= 10) return 'Исследователь эпохи';
+        if (total >= 7) return 'Делегат собрания';
+        if (total >= 4) return 'Член тред-юниона';
+        return 'Подмастерье фабрики';
+      }
+
+      function renderProgressUI() {
+        const bStars = getBlitzStars();
+        const total = progress.m1 + progress.m2 + progress.m3 + progress.m4 + bStars;
+        const completed = [progress.m1, progress.m2, progress.m3, progress.m4, bStars].filter(x => x > 0).length;
+
+        document.getElementById('total-stars').textContent = total;
+        document.getElementById('rank-label').textContent = 'Звание: ' + getRank(total);
+
+        const pct = Math.round((total / 15) * 100);
+        document.getElementById('hub-progress-bar').style.width = pct + '%';
+        document.getElementById('hub-progress-text').textContent = `${pct}% · ${completed} из 5 испытаний`;
+
+        const map = {
+          'stars-m1': progress.m1,
+          'stars-m2': progress.m2,
+          'stars-m3': progress.m3,
+          'stars-m4': progress.m4,
+          'stars-blitz': bStars
+        };
+        for (const [id, val] of Object.entries(map)) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = starsString(val);
+            el.style.color = val > 0 ? 'var(--warning)' : 'var(--muted-foreground)';
+          }
+        }
+      }
+
+      // ============================================================
+      // 3. TAB NAVIGATION & GLOBAL CONTROLS
+      // ============================================================
+      let activeTab = 'hub';
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        sfx.click();
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isAct = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-[var(--primary)]', isAct);
+          btn.classList.toggle('text-[var(--primary-foreground)]', isAct);
+          btn.classList.toggle('border-[var(--primary)]', isAct);
+          btn.classList.toggle('bg-[var(--card)]', !isAct);
+          btn.classList.toggle('text-[var(--foreground)]', !isAct);
+          btn.classList.toggle('border-[var(--border)]', !isAct);
+        });
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? 'Звук' : 'Без звука';
+        if (soundEnabled) sfx.click();
+      });
+
+      document.getElementById('toggle-answer-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('problem-answer-box').classList.toggle('hidden');
+      });
+      document.getElementById('open-notes-btn').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('study-notes-panel').classList.toggle('hidden');
+      });
+      document.getElementById('close-notes-btn').addEventListener('click', () => {
+        document.getElementById('study-notes-panel').classList.add('hidden');
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        if (!confirm('Сбросить все звёзды и пройти испытания заново?')) return;
+        progress = { m1: 0, m2: 0, m3: 0, m4: 0, blitzTF: 0, blitzTerms: 0 };
+        tlStarsEarned = 0;
+        saveProgress();
+        resetM1();
+        resetM2();
+        resetM3();
+        resetTimeline();
+        resetBonus();
+        resetBlitzTF();
+        resetBlitzTerms();
+      });
+
+      // ============================================================
+      // 4. MISSION 1: ХРОНИКА ФАБРИЧНОГО ГОРОДА (1811–1889)
+      // ============================================================
+      const M1_SCENARIOS = [
+        {
+          id: 1,
+          year: '1812 год',
+          place: 'Англия · Фабричный район',
+          icon: '⚙️',
+          title: 'Луддиты и новые станки',
+          context: 'Промышленный переворот меняет города. Рабочие трудятся по 12–16 часов, на фабриках работают дети 7–10 лет, семьи живут в тесных бараках. Новые механические станки вытесняют ручных ткачей. Ночью в цех зовут ломать машины.',
+          choices: [
+            {
+              label: 'Присоединиться к луддитам и разбить новые станки',
+              effects: { rights: -5, solidarity: 10, order: -25 },
+              consequence: 'Станки разбиты, но уже через неделю фабрикант привозит новые машины, а власти вводят войска и суровые наказания за порчу оборудования. Стихийный бунт не улучшил жизнь рабочих.'
+            },
+            {
+              label: 'Создать тайную кассу взаимопомощи и собирать подписи против детского труда',
+              effects: { rights: 10, solidarity: 15, order: 5 },
+              consequence: 'Денег в кассе немного и хозяин угрожает увольнением, но рабочие впервые понимают: взаимопомощь и совместные требования действуют разумнее, чем бессильная злость на машины.'
+            },
+            {
+              label: 'Смириться и просить хозяина о прибавке в одиночку',
+              effects: { rights: -10, solidarity: -10, order: 10 },
+              consequence: 'Фабрикант легко отказывает: за воротами стоит очередь безработных, готовых трудиться за ту же плату. В одиночку рабочий оказывается беззащитен.'
+            }
+          ],
+          check: {
+            question: 'Аналитический вопрос: почему движение луддитов (1811–1816) не смогло улучшить положение рабочих?',
+            options: [
+              'Машины всё равно устанавливали снова, а причина тяжёлой жизни была не в станках, а в условиях труда и бесправии рабочих.',
+              'Потому что на английских фабриках в начале XIX века ещё не существовало никаких машин.',
+              'Потому что фабриканты сами сразу отдали станки в собственность рабочим.'
+            ],
+            correct: 0,
+            explain: 'Верно! Технический прогресс было невозможно остановить ломкой станков — рабочим нужны были законы о труде и сильные организации.'
+          }
+        },
+        {
+          id: 2,
+          year: '1820-е годы',
+          place: 'Нью-Ланарк · Шотландия',
+          icon: '🏫',
+          title: 'Образцовая фабрика Роберта Оуэна',
+          context: 'Фабрикант и социалист-утопист Роберт Оуэн решает доказать на деле, что можно работать без жестокости: он сокращает рабочий день, улучшает жильё, запрещает труд маленьких детей и открывает школу. Как отнестись к этому опыту?',
+          choices: [
+            {
+              label: 'Поддержать реформы Оуэна и распространять его опыт в газетах и среди рабочих',
+              effects: { rights: 15, solidarity: 10, order: 10 },
+              consequence: 'В Нью-Ланарке действительно становится лучше жить и работать, а фабрика даже приносит прибыль! Однако большинство других фабрикантов не спешат отказываться от дешёвого труда и сверхприбылей.'
+            },
+            {
+              label: 'Надеяться, что все богачи Европы добровольно последуют примеру Оуэна',
+              effects: { rights: 5, solidarity: 0, order: 10 },
+              consequence: 'Проходят годы, но добровольных «добрых фабрикантов» единицы. Когда Оуэн пытается построить коммуну в Америке, эксперимент терпит неудачу.'
+            },
+            {
+              label: 'Отвергнуть опыт Оуэна и требовать закрыть все фабрики ради возврата к деревне',
+              effects: { rights: -5, solidarity: -5, order: -10 },
+              consequence: 'Вернуть промышленный мир в прошлое невозможно: миллионы людей уже зависят от фабричного производства.'
+            }
+          ],
+          check: {
+            question: 'Аналитический вопрос: почему идеи Роберта Оуэна, Сен-Симона и Фурье называли «утопическими» (мечтой)?',
+            options: [
+              'Они верили, что можно перестроить всё общество мирным примером отдельных образцовых фабрик и общин, не меняя общих законов и отношений.',
+              'Они предлагали захватить власть во всём мире путём вооружённого восстания.',
+              'Они выступали за сохранение 16-часового рабочего дня и отмену школ для детей рабочих.'
+            ],
+            correct: 0,
+            explain: 'Точно! Социалисты-утописты искренне мечтали о справедливости, но перестроить целую страну одним примером не удалось.'
+          }
+        },
+        {
+          id: 3,
+          year: '1848 год',
+          place: 'Европа · Накануне революций',
+          icon: '📕',
+          title: '«Манифест Коммунистической партии»',
+          context: 'Карл Маркс и Фридрих Энгельс публикуют «Манифест Коммунистической партии» с призывом «Пролетарии всех стран, соединяйтесь!». Они объявляют, что история — это борьба классов, а позже (1867) выходит «Капитал». Какую позицию занять городскому кружку рабочих?',
+          choices: [
+            {
+              label: 'Обсуждать «Манифест», объединяться с рабочими других городов и формировать политические требования',
+              effects: { rights: 15, solidarity: 20, order: -10 },
+              consequence: 'Рабочие осознают себя единым классом — пролетариатом. Власти насторожены, но голос рабочих впервые становится заметной политической силой.'
+            },
+            {
+              label: 'Прислушаться к либералам: требовать избирательного права и законов в парламенте',
+              effects: { rights: 10, solidarity: 5, order: 10 },
+              consequence: 'Парламентские реформы идут медленно, а фабриканты-либералы часто против вмешательства государства в зарплаты, зато удаётся избежать жёстких репрессий.'
+            },
+            {
+              label: 'Согласиться с консерваторами и отказаться от любых выступлений ради спокойствия',
+              effects: { rights: -10, solidarity: -10, order: 15 },
+              consequence: 'На улицах тихо, но тяжёлые условия на фабриках и 14-часовые смены сами собой не исчезают.'
+            }
+          ],
+          check: {
+            question: 'Аналитический вопрос: в чём главное отличие учения Маркса и Энгельса от социалистов-утопистов?',
+            options: [
+              'Маркс и Энгельс считали главной силой перемен борьбу классов и революцию пролетариата, а не добрую волю отдельных фабрикантов.',
+              'Маркс и Энгельс предлагали строить общество на основе частной собственности и свободного рынка.',
+              'Утописты были за революцию, а Маркс и Энгельс выступали только за церковную благотворительность.'
+            ],
+            correct: 0,
+            explain: 'Верно! Своё учение они назвали научным коммунизмом, противопоставляя классовую борьбу мирным мечтам утопистов.'
+          }
+        },
+        {
+          id: 4,
+          year: '1864 год',
+          place: 'Лондон · Рабочие союзы',
+          icon: '🤝',
+          title: 'Тред-юнионы и Первый Интернационал',
+          context: 'В Англии набирают силу профсоюзы — тред-юнионы. В 1864 году в Лондоне представители рабочих разных стран создают Первый Интернационал. На местной фабрике хозяин снова урезает расценки.',
+          choices: [
+            {
+              label: 'Организовать профсоюз, выставить чёткие требования и при отказе объявить мирную забастовку',
+              effects: { rights: 20, solidarity: 20, order: 0 },
+              consequence: 'Забастовка останавливает цеха. Фабрикант несёт убытки и вынужден сесть за стол переговоров: зарплата восстановлена, а рабочий день сокращён на 2 часа!'
+            },
+            {
+              label: 'Поддержать анархистов: отказаться от переговоров и требовать немедленной отмены любого государства',
+              effects: { rights: -5, solidarity: 5, order: -20 },
+              consequence: 'Внутри Первого Интернационала разгораются острые споры между марксистами и анархистами; полиция использует радикальные лозунги для разгона собраний.'
+            },
+            {
+              label: 'Не вступать в тред-юнион, чтобы сэкономить на членских взносах',
+              effects: { rights: -10, solidarity: -15, order: 5 },
+              consequence: 'Без общей кассы и единства рабочие не могут выдержать даже нескольких дней спора с владельцем.'
+            }
+          ],
+          check: {
+            question: 'Аналитический вопрос: как тред-юнионы и Первый Интернационал помогали рабочим?',
+            options: [
+              'Объединяли рабочих для защиты прав через переговоры, забастовки и международную солидарность.',
+              'Выдавали кредиты владельцам банков и заводов на строительство новых фабрик.',
+              'Запрещали рабочим любых стран общаться друг с другом.'
+            ],
+            correct: 0,
+            explain: 'Верно! Вместе рабочие могли добиваться повышения зарплат и сокращения рабочего дня, а Первый Интернационал связал движение разных стран.'
+          }
+        },
+        {
+          id: 5,
+          year: '1871 и 1889 годы',
+          place: 'Париж · Коммуна и 1 Мая',
+          icon: '🚩',
+          title: 'Уроки Парижской коммуны и Второй Интернационал',
+          context: 'В 1871 году в Париже рабочие 72 дня удерживали власть — Парижская коммуна стала первым опытом рабочего правительства, но была жестоко подавлена. В 1889 году создаётся Второй Интернационал, и 1 Мая становится днём солидарности трудящихся.',
+          choices: [
+            {
+              label: 'Сделать ставку на массовые рабочие партии, профсоюзы, законы о 8-часовом дне и мирную солидарность 1 Мая',
+              effects: { rights: 25, solidarity: 20, order: 15 },
+              consequence: 'К концу XIX века организованное рабочее движение добивается реальных перемен: появляются трудовые законы, ограничения детского труда, профсоюзы становятся легальными.'
+            },
+            {
+              label: 'Призвать к новому вооружённому восстанию в одном городе без поддержки остальной страны',
+              effects: { rights: -5, solidarity: 5, order: -25 },
+              consequence: 'Опыт 1871 года показал, какой высокой ценой обходится изолированное восстание — силы государства легко подавляют разрозненные выступления.'
+            },
+            {
+              label: 'Объявить, что борьба за права бесполезна, и распустить рабочие союзы',
+              effects: { rights: -15, solidarity: -20, order: 10 },
+              consequence: 'Без постоянного давления со стороны профсоюзов и общества реформы быстро останавливаются.'
+            }
+          ],
+          check: {
+            question: 'Аналитический вопрос: что объединяет события 1871 и 1889 годов в истории рабочего движения?',
+            options: [
+              'Парижская коммуна (72 дня в 1871 г.) показала и силу, и трагическую цену вооружённой борьбы, а Второй Интернационал (1889 г.) закрепил массовую солидарность трудящихся и традицию 1 Мая.',
+              'В 1871 году рабочие победили во всей Европе, а в 1889 году запретили профсоюзы.',
+              'Оба события произошли в Лондоне и были связаны с движением луддитов.'
+            ],
+            correct: 0,
+            explain: 'Отлично! К концу XIX века рабочее движение прошло путь от стихийных бунтов до массовых профсоюзов, партий и международной солидарности.'
+          }
+        }
+      ];
+
+      let m1State = {
+        step: 0,
+        rights: 25,
+        solidarity: 20,
+        order: 65,
+        chosenIdx: null,
+        quizAnswered: false,
+        quizCorrectCount: 0,
+        finished: false
+      };
+
+      function resetM1() {
+        m1State = {
+          step: 0,
+          rights: 25,
+          solidarity: 20,
+          order: 65,
+          chosenIdx: null,
+          quizAnswered: false,
+          quizCorrectCount: 0,
+          finished: false
+        };
+        updateM1Meters(null);
+        renderM1();
+      }
+
+      function formatDelta(val) {
+        if (!val) return '';
+        return val > 0 ? `+${val}` : `${val}`;
+      }
+
+      function updateM1Meters(deltas) {
+        const metrics = [
+          { key: 'rights', val: m1State.rights },
+          { key: 'solidarity', val: m1State.solidarity },
+          { key: 'order', val: m1State.order }
+        ];
+        for (const m of metrics) {
+          document.getElementById('m1-val-' + m.key).textContent = m.val + '%';
+          document.getElementById('m1-bar-' + m.key).style.width = m.val + '%';
+          const deltaEl = document.getElementById('m1-delta-' + m.key);
+          if (deltas && deltas[m.key]) {
+            const d = deltas[m.key];
+            deltaEl.textContent = formatDelta(d);
+            deltaEl.style.color = d > 0 ? 'var(--success)' : 'var(--error)';
+            deltaEl.classList.remove('pulse-badge');
+            void deltaEl.offsetWidth;
+            deltaEl.classList.add('pulse-badge');
+          } else {
+            deltaEl.textContent = '';
+          }
+        }
+      }
+
+      function renderM1() {
+        document.getElementById('m1-step-num').textContent = Math.min(m1State.step + 1, M1_SCENARIOS.length);
+        document.getElementById('m1-quiz-score').textContent = m1State.quizCorrectCount;
+        const stage = document.getElementById('m1-stage');
+
+        if (m1State.finished) {
+          const stars = m1State.quizCorrectCount >= 5 ? 3 : m1State.quizCorrectCount >= 4 ? 2 : m1State.quizCorrectCount >= 2 ? 1 : 0;
+          if (stars > progress.m1) {
+            progress.m1 = stars;
+            saveProgress();
+          }
+
+          let verdict = '';
+          if (m1State.rights >= 65 && m1State.solidarity >= 60 && m1State.order >= 55) {
+            verdict = 'Сбалансированный путь реформ и солидарности: рабочие сумели объединиться, улучшить условия труда и избежать разрушительных потрясений.';
+          } else if (m1State.solidarity >= 60 && m1State.order < 45) {
+            verdict = 'Бурный революционный путь: рабочая солидарность выросла, но острые конфликты и столкновения потрясли общественный порядок.';
+          } else if (m1State.rights < 45) {
+            verdict = 'Осторожная тактика сохранила внешний порядок, но без сильных союзов рабочие так и не добились серьёзного улучшения жизни.';
+          } else {
+            verdict = 'Сложный путь проб и ошибок: именно так в реальном XIX веке рабочее движение искало баланс между борьбой, переговорами и реформами.';
+          }
+
+          stage.innerHTML = `
+            <div class="p-4 sm:p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[var(--success)]">Хроника завершена (1811–1889)</div>
+                  <h3 class="text-base sm:text-lg font-bold">Итог развития фабричного города</h3>
+                </div>
+                <div class="text-lg font-bold text-[var(--warning)]">${starsString(stars)}</div>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">${verdict}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <strong>Аналитические проверки:</strong> ${m1State.quizCorrectCount} из 5 верных с первой попытки.
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <strong>Главный урок:</strong> организованные союзы, солидарность и законы оказались сильнее стихийного разрушения станков.
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="m1-play-again" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                  ↺ Пройти хронику заново
+                </button>
+                <button id="m1-next-mission" type="button" class="px-4 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold cursor-pointer">
+                  Перейти к «Собранию 1870» →
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('m1-play-again').addEventListener('click', () => { sfx.click(); resetM1(); });
+          document.getElementById('m1-next-mission').addEventListener('click', () => switchTab('m2'));
+          return;
+        }
+
+        const sc = M1_SCENARIOS[m1State.step];
+        const chosen = m1State.chosenIdx !== null ? sc.choices[m1State.chosenIdx] : null;
+
+        let html = `
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 card-pop">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xl">${sc.icon}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">${sc.year}</span>
+              <span class="text-xs text-[var(--muted-foreground)] font-medium">${sc.place}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold">${sc.title}</h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">${sc.context}</p>
+          </div>
+        `;
+
+        if (!chosen) {
+          html += `
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Шаг 1. Выбери действие для жителей города:</div>
+              <div class="grid grid-cols-1 gap-2">
+                ${sc.choices.map((c, idx) => `
+                  <button data-m1-choice="${idx}" type="button" class="m1-choice-btn text-left p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span class="text-xs sm:text-sm font-medium leading-snug">${c.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1.5 card-pop">
+              <div class="text-xs font-bold text-[var(--primary)]">Последствие вашего выбора:</div>
+              <div class="text-xs sm:text-sm leading-relaxed">${chosen.consequence}</div>
+            </div>
+          `;
+
+          if (!m1State.quizAnswered) {
+            html += `
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 card-pop">
+                <div class="text-xs font-bold text-[var(--warning)]">Шаг 2. Исторический анализ (для звёзд):</div>
+                <div class="text-xs sm:text-sm font-semibold">${sc.check.question}</div>
+                <div class="space-y-2">
+                  ${sc.check.options.map((opt, idx) => `
+                    <button data-m1-quiz="${idx}" type="button" class="m1-quiz-btn w-full text-left p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="m1-quiz-err" class="hidden text-xs text-[var(--error)] font-medium"></div>
+              </div>
+            `;
+          } else {
+            html += `
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--success)] space-y-3 card-pop">
+                <div class="text-xs sm:text-sm text-[var(--success)] font-bold">✓ ${sc.check.explain}</div>
+                <button id="m1-next-step" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                  ${m1State.step < M1_SCENARIOS.length - 1 ? 'Следующая глава →' : 'Посмотреть итоги хроники →'}
+                </button>
+              </div>
+            `;
+          }
+        }
+
+        stage.innerHTML = html;
+
+        stage.querySelectorAll('.m1-choice-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.m1Choice);
+            const eff = sc.choices[idx].effects;
+            m1State.chosenIdx = idx;
+            m1State.rights = clamp(m1State.rights + eff.rights, 0, 100);
+            m1State.solidarity = clamp(m1State.solidarity + eff.solidarity, 0, 100);
+            m1State.order = clamp(m1State.order + eff.order, 0, 100);
+            sfx.pickup();
+            updateM1Meters(eff);
+            renderM1();
+          });
+        });
+
+        let wrongAttemptThisStep = false;
+        stage.querySelectorAll('.m1-quiz-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.m1Quiz);
+            if (idx === sc.check.correct) {
+              if (!wrongAttemptThisStep) m1State.quizCorrectCount++;
+              m1State.quizAnswered = true;
+              sfx.ok();
+              renderM1();
+            } else {
+              wrongAttemptThisStep = true;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+              const errEl = document.getElementById('m1-quiz-err');
+              if (errEl) {
+                errEl.textContent = 'Не совсем так — подумай, что происходило на самом деле в XIX веке, и попробуй ещё раз.';
+                errEl.classList.remove('hidden');
+              }
+            }
+          });
+        });
+
+        const nextBtn = document.getElementById('m1-next-step');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            sfx.click();
+            if (m1State.step < M1_SCENARIOS.length - 1) {
+              m1State.step++;
+              m1State.chosenIdx = null;
+              m1State.quizAnswered = false;
+              updateM1Meters(null);
+              renderM1();
+            } else {
+              m1State.finished = true;
+              sfx.win();
+              renderM1();
+            }
+          });
+        }
+      }
+
+      document.getElementById('m1-restart-btn').addEventListener('click', () => {
+        sfx.click();
+        resetM1();
+      });
+
+      // ============================================================
+      // 5. MISSION 2: СОБРАНИЕ РАБОЧИХ, 1870 ГОД + CLASS MODE
+      // ============================================================
+      const M2_SPEAKERS = [
+        {
+          id: 'luddite',
+          num: 1,
+          icon: '🧵',
+          name: 'Ткач-луддит',
+          shortName: 'Луддит',
+          speech: '«Раньше я кормил семью ручным ткачеством, а теперь хозяин поставил паровую машину и выгнал нас на улицу! Чтобы вернуть кусок хлеба, нужно разбить эти проклятые станки!»',
+          q1Options: [
+            'Ломать фабричные станки и машины, чтобы вернуть рабочим ручной труд и заработок',
+            'Создать международный парламент и принять конституцию',
+            'Открыть школу при фабрике вместе с хозяином'
+          ],
+          q1Correct: 0,
+          q2Options: [
+            'Это не помогало: машины всё равно ставили снова, а за их поломку рабочих жёстко наказывали',
+            'Станки в XIX веке вообще не использовались на фабриках',
+            'После ломки станков фабриканты сразу отдавали фабрики рабочим'
+          ],
+          q2Correct: 0,
+          teacherKey: 'Ломать машины (не помогло, машины всё равно ставили).'
+        },
+        {
+          id: 'owen',
+          num: 2,
+          icon: '🏫',
+          name: 'Последователь Роберта Оуэна',
+          shortName: 'Утопист (Оуэн)',
+          speech: '«Не нужна ни кровь, ни злоба! Посмотрите на фабрику Оуэна в Нью-Ланарке: короче рабочий день, школа для детей, чистое жильё — и всем лучше. Нужно создавать образцовые фабрики и справедливые общины!»',
+          q1Options: [
+            'Создавать образцовые фабрики с коротким рабочим днём, школами и заботой о рабочих',
+            'Уничтожить любую государственную власть и распустить все города',
+            'Сохранить 16-часовой рабочий день ради порядка и традиций'
+          ],
+          q1Correct: 0,
+          q2Options: [
+            'Хорошо для одной фабрики, но большинство владельцев не хотят терять прибыль, и всю страну примером не перестроить',
+            'Оуэн выступал против образования детей рабочих',
+            'На образцовой фабрике Оуэна рабочие отказались от сокращения рабочего дня'
+          ],
+          q2Correct: 0,
+          teacherKey: 'Образцовые фабрики и школы (хорошо, но не для всей страны).'
+        },
+        {
+          id: 'marx',
+          num: 3,
+          icon: '📕',
+          name: 'Сторонник Маркса',
+          shortName: 'Марксист',
+          speech: '«Уговаривать фабрикантов бесполезно — у буржуазии и пролетариата разные интересы! Рабочие всех стран должны объединиться, в революции взять власть и построить общество без частной собственности!»',
+          q1Options: [
+            'Объединение пролетариата, революция и построение общества без частной собственности (коммунизма)',
+            'Отказ от любых союзов и индивидуальный договор рабочего с фабрикантом',
+            'Опора на церковь, помещиков и сохранение старого порядка'
+          ],
+          q1Correct: 0,
+          q2Options: [
+            'Революция ведёт к жёсткому сопротивлению власти и кровопролитию — например, Парижская коммуна (1871) была подавлена за 72 дня',
+            'Маркс считал, что рабочие не должны объединяться между странами',
+            'Учение Маркса запрещало рабочим обсуждать условия труда'
+          ],
+          q2Correct: 0,
+          teacherKey: 'Революция и общая собственность (Парижская коммуна подавлена).'
+        },
+        {
+          id: 'union',
+          num: 4,
+          icon: '🤝',
+          name: 'Член английского профсоюза',
+          shortName: 'Профсоюз',
+          speech: '«Мы в тред-юнионе действуем организованно: собираем общую кассу, ведём переговоры с владельцами, а если нас не слышат — объявляем дружную забастовку. Шаг за шагом добьёмся и зарплаты, и короткого дня!»',
+          q1Options: [
+            'Объединяться в профсоюзы (тред-юнионы) и добиваться прав через переговоры и забастовки',
+            'Разрушать все фабрики и вернуться к ручному ремеслу',
+            'Доверить всё свободной конкуренции без участия рабочих организаций'
+          ],
+          q1Correct: 0,
+          q2Options: [
+            'Перемены идут медленно, забастовки требуют больших жертв и поначалу часто запрещаются властями (хотя именно этот путь принёс реальное сокращение рабочего дня)',
+            'Профсоюзы никогда не могли добиться ни одного улучшения для рабочих',
+            'Тред-юнионы принимали в свои ряды только владельцев банков'
+          ],
+          q2Correct: 0,
+          teacherKey: 'Забастовки и переговоры (медленно, но добились короче рабочего дня).'
+        },
+        {
+          id: 'liberal',
+          num: 5,
+          icon: '⚖️',
+          name: 'Либерал-фабрикант',
+          shortName: 'Либерал',
+          speech: '«Главное — свобода личности и свобода предпринимательства! Государство не должно вмешиваться в экономику: пусть каждый рабочий свободно договаривается с хозяином, а честный рынок сам всё расставит по местам!»',
+          q1Options: [
+            'Свобода предпринимательства, невмешательство государства в рынок, личный договор рабочего с хозяином',
+            'Полная отмена частной собственности на фабрики и заводы',
+            'Запрет парламента и возвращение сословных привилегий'
+          ],
+          q1Correct: 0,
+          q2Options: [
+            'В «свободном» договоре один на один рабочий гораздо слабее богатого хозяина и вынужден соглашаться на тяжёлые условия',
+            'Либералы выступали против свободы личности и парламента',
+            'Рынок в XIX веке автоматически гарантировал всем 8-часовой рабочий день'
+          ],
+          q2Correct: 0,
+          teacherKey: 'Свобода предпринимательства, государство не вмешивается, рабочий договаривается с хозяином сам (но рабочий слабее хозяина).'
+        },
+        {
+          id: 'conservative',
+          num: 6,
+          icon: '🏛️',
+          name: 'Консерватор (священник или помещик)',
+          shortName: 'Консерватор',
+          speech: '«Революции приносят лишь хаос и беду! Нужно беречь порядок, веру, семью и традиции, «реформировать, сохраняя». Благотворительность и постепенные законы лучше любых потрясений!»',
+          q1Options: [
+            'Сохранять порядок, традиции, религию и семью, проводить перемены только постепенно и без революций',
+            'Немедленно отменить государство и создать анархистские общины',
+            'Захватить власть в городе и устроить революцию по примеру Парижа'
+          ],
+          q1Correct: 0,
+          q2Options: [
+            'Одной надеждой на традиции и благотворительность бедность и бесправие рабочих сами не исчезнут',
+            'Консерваторы призывали рабочих к немедленному вооружённому восстанию',
+            'Консерваторы требовали запретить семью и религию'
+          ],
+          q2Correct: 0,
+          teacherKey: 'Порядок, религия и семья, перемены только постепенно и без революций (но бедность рабочих сама не исчезнет).'
+        }
+      ];
+
+      let m2State = {
+        activeIdx: 0,
+        status: M2_SPEAKERS.map(() => ({ q1Done: false, q2Done: false, q1Wrong: false, q2Wrong: false })),
+        shuffledOpts: []
+      };
+
+      function buildM2Shuffled() {
+        m2State.shuffledOpts = M2_SPEAKERS.map(sp => ({
+          q1: shuffle(sp.q1Options.map((text, idx) => ({ text, isCorrect: idx === sp.q1Correct }))),
+          q2: shuffle(sp.q2Options.map((text, idx) => ({ text, isCorrect: idx === sp.q2Correct })))
+        }));
+      }
+
+      function resetM2() {
+        m2State.activeIdx = 0;
+        m2State.status = M2_SPEAKERS.map(() => ({ q1Done: false, q2Done: false, q1Wrong: false, q2Wrong: false }));
+        buildM2Shuffled();
+        renderM2();
+      }
+
+      function getM2Stats() {
+        let solvedSpeakers = 0;
+        let firstTryCount = 0;
+        for (const st of m2State.status) {
+          if (st.q1Done && st.q2Done) solvedSpeakers++;
+          if (st.q1Done && !st.q1Wrong) firstTryCount++;
+          if (st.q2Done && !st.q2Wrong) firstTryCount++;
+        }
+        return { solvedSpeakers, firstTryCount };
+      }
+
+      function renderM2() {
+        const { solvedSpeakers, firstTryCount } = getM2Stats();
+        document.getElementById('m2-solved-count').textContent = solvedSpeakers;
+        document.getElementById('m2-first-try').textContent = firstTryCount;
+
+        if (solvedSpeakers === M2_SPEAKERS.length) {
+          const stars = firstTryCount >= 10 ? 3 : firstTryCount >= 7 ? 2 : 1;
+          if (stars > progress.m2) {
+            progress.m2 = stars;
+            saveProgress();
+          }
+        }
+
+        // Speaker Pills
+        const pillsEl = document.getElementById('m2-speaker-pills');
+        pillsEl.innerHTML = M2_SPEAKERS.map((sp, i) => {
+          const st = m2State.status[i];
+          const done = st.q1Done && st.q2Done;
+          const active = i === m2State.activeIdx;
+          return `
+            <button data-sp-idx="${i}" type="button" class="m2-pill px-2.5 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer flex items-center justify-between gap-1.5 ${
+              active
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                : done
+                  ? 'bg-[var(--background)] border-[var(--success)] text-[var(--foreground)]'
+                  : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'
+            }">
+              <span class="truncate">${sp.icon} ${sp.shortName}</span>
+              <span class="shrink-0">${done ? '✓' : sp.num}</span>
+            </button>
+          `;
+        }).join('');
+
+        pillsEl.querySelectorAll('.m2-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            m2State.activeIdx = Number(btn.dataset.spIdx);
+            sfx.click();
+            renderM2();
+          });
+        });
+
+        // Active Speaker Stage
+        const sp = M2_SPEAKERS[m2State.activeIdx];
+        const st = m2State.status[m2State.activeIdx];
+        const opts = m2State.shuffledOpts[m2State.activeIdx];
+        const stage = document.getElementById('m2-stage');
+
+        let html = `
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5 card-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${sp.icon}</span>
+                <div>
+                  <div class="text-xs text-[var(--muted-foreground)] font-medium">Выступающий №${sp.num} из 6</div>
+                  <h3 class="text-sm sm:text-base font-bold">${sp.name}</h3>
+                </div>
+              </div>
+              <span class="text-xs px-2.5 py-0.5 rounded-full border ${
+                st.q1Done && st.q2Done
+                  ? 'border-[var(--success)] text-[var(--success)]'
+                  : 'border-[var(--border)] text-[var(--muted-foreground)]'
+              }">
+                ${st.q1Done && st.q2Done ? 'Разобран ✓' : st.q1Done ? 'Шаг 2 из 2' : 'Шаг 1 из 2'}
+              </span>
+            </div>
+            <blockquote class="p-3 rounded-lg bg-[var(--card)] border-l-4 border-[var(--primary)] text-xs sm:text-sm italic leading-relaxed">
+              ${sp.speech}
+            </blockquote>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Step 1: Main proposal -->
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border ${st.q1Done ? 'border-[var(--success)]' : 'border-[var(--border)]'} space-y-2.5">
+              <div class="text-xs font-bold text-[var(--primary)]">1. Что предлагает этот герой? (Вопрос 1)</div>
+              ${st.q1Done
+                ? `<div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--success)] text-xs sm:text-sm text-[var(--success)] font-medium">✓ ${sp.q1Options[sp.q1Correct]}</div>`
+                : `<div class="space-y-1.5">
+                    ${opts.q1.map((o, idx) => `
+                      <button data-q1="${idx}" type="button" class="m2-q1-btn w-full text-left p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                        ${o.text}
+                      </button>
+                    `).join('')}
+                  </div>`
+              }
+            </div>
+
+            <!-- Step 2: Historical weakness -->
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border ${st.q2Done ? 'border-[var(--success)]' : 'border-[var(--border)]'} space-y-2.5 ${!st.q1Done ? 'opacity-60' : ''}">
+              <div class="text-xs font-bold text-[var(--warning)]">2. Почему его путь может не сработать? (Вопрос 2*)</div>
+              ${!st.q1Done
+                ? `<div class="text-xs text-[var(--muted-foreground)] py-3">Сначала определи главное предложение героя слева.</div>`
+                : st.q2Done
+                  ? `<div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--success)] text-xs sm:text-sm text-[var(--success)] font-medium">✓ ${sp.q2Options[sp.q2Correct]}</div>`
+                  : `<div class="space-y-1.5">
+                      ${opts.q2.map((o, idx) => `
+                        <button data-q2="${idx}" type="button" class="m2-q2-btn w-full text-left p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                          ${o.text}
+                        </button>
+                      `).join('')}
+                    </div>`
+              }
+            </div>
+          </div>
+        `;
+
+        if (st.q1Done && st.q2Done) {
+          const nextUnsolved = m2State.status.findIndex((s, i) => !(s.q1Done && s.q2Done) && i !== m2State.activeIdx);
+          if (solvedSpeakers === M2_SPEAKERS.length) {
+            const stars = firstTryCount >= 10 ? 3 : firstTryCount >= 7 ? 2 : 1;
+            html += `
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--success)] flex flex-wrap items-center justify-between gap-3 card-pop">
+                <div class="space-y-0.5">
+                  <div class="text-xs sm:text-sm font-bold text-[var(--success)]">Все 6 позиций собрания 1870 года разобраны! ${starsString(stars)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">У каждого пути XIX века были свои сильные стороны и свои ограничения. Верных ответов с 1-й попытки: ${firstTryCount} из 12.</div>
+                </div>
+                <button id="m2-goto-m3" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+                  К Компасу идеологий →
+                </button>
+              </div>
+            `;
+          } else if (nextUnsolved !== -1) {
+            html += `
+              <div class="flex justify-end">
+                <button id="m2-next-speaker" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                  Следующий участник (${M2_SPEAKERS[nextUnsolved].shortName}) →
+                </button>
+              </div>
+            `;
+          }
+        }
+
+        stage.innerHTML = html;
+
+        stage.querySelectorAll('.m2-q1-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const o = opts.q1[Number(btn.dataset.q1)];
+            if (o.isCorrect) {
+              st.q1Done = true;
+              sfx.ok();
+              renderM2();
+            } else {
+              st.q1Wrong = true;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+            }
+          });
+        });
+
+        stage.querySelectorAll('.m2-q2-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const o = opts.q2[Number(btn.dataset.q2)];
+            if (o.isCorrect) {
+              st.q2Done = true;
+              const stats = getM2Stats();
+              if (stats.solvedSpeakers === M2_SPEAKERS.length) sfx.win();
+              else sfx.ok();
+              renderM2();
+            } else {
+              st.q2Wrong = true;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+            }
+          });
+        });
+
+        const nextSpBtn = document.getElementById('m2-next-speaker');
+        if (nextSpBtn) {
+          nextSpBtn.addEventListener('click', () => {
+            const nextUnsolved = m2State.status.findIndex((s, i) => !(s.q1Done && s.q2Done) && i !== m2State.activeIdx);
+            if (nextUnsolved !== -1) {
+              m2State.activeIdx = nextUnsolved;
+              sfx.click();
+              renderM2();
+            }
+          });
+        }
+
+        const gotoM3 = document.getElementById('m2-goto-m3');
+        if (gotoM3) gotoM3.addEventListener('click', () => switchTab('m3'));
+      }
+
+      document.getElementById('m2-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetM2();
+      });
+
+      // Classroom Mode Panel (Timer, Role Cards + Teacher Key, Live Class Vote)
+      let classTimerSec = 240;
+      let classTimerInitial = 240;
+      let classTimerInterval = null;
+      let showTeacherKey = false;
+      const classVotes = M2_SPEAKERS.map(() => 0);
+
+      function renderClassTimer() {
+        const m = String(Math.floor(classTimerSec / 60)).padStart(2, '0');
+        const s = String(classTimerSec % 60).padStart(2, '0');
+        document.getElementById('class-timer-display').textContent = `${m}:${s}`;
+      }
+
+      function stopClassTimer() {
+        if (classTimerInterval) {
+          clearInterval(classTimerInterval);
+          classTimerInterval = null;
+        }
+      }
+
+      document.getElementById('toggle-class-mode').addEventListener('click', () => {
+        sfx.click();
+        const body = document.getElementById('class-mode-body');
+        const hidden = body.classList.toggle('hidden');
+        document.getElementById('toggle-class-mode').textContent = hidden ? 'Развернуть панель класса' : 'Свернуть панель класса';
+      });
+
+      document.querySelectorAll('.class-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopClassTimer();
+          classTimerInitial = Number(btn.dataset.preset);
+          classTimerSec = classTimerInitial;
+          document.getElementById('class-timer-stage').textContent = btn.dataset.label;
+          sfx.click();
+          renderClassTimer();
+        });
+      });
+
+      document.getElementById('class-timer-start').addEventListener('click', () => {
+        sfx.click();
+        if (classTimerInterval) {
+          stopClassTimer();
+          return;
+        }
+        if (classTimerSec <= 0) classTimerSec = classTimerInitial;
+        classTimerInterval = setInterval(() => {
+          classTimerSec--;
+          renderClassTimer();
+          if (classTimerSec <= 0) {
+            stopClassTimer();
+            sfx.win();
+          }
+        }, 1000);
+      });
+
+      document.getElementById('class-timer-reset').addEventListener('click', () => {
+        stopClassTimer();
+        classTimerSec = classTimerInitial;
+        sfx.click();
+        renderClassTimer();
+      });
+
+      function renderClassVotes() {
+        const total = classVotes.reduce((a, b) => a + b, 0);
+        const list = document.getElementById('cv-list');
+        list.innerHTML = M2_SPEAKERS.map((sp, i) => {
+          const v = classVotes[i];
+          const pct = total > 0 ? Math.round((v / total) * 100) : 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-medium truncate">${sp.icon} ${sp.name}</span>
+                <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
+                  <span class="text-[var(--muted-foreground)]">${v} (${pct}%)</span>
+                  <button data-cv-dec="${i}" type="button" class="cv-dec w-6 h-6 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer font-bold">−</button>
+                  <button data-cv-inc="${i}" type="button" class="cv-inc w-6 h-6 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer font-bold">+</button>
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <div class="h-full bg-[var(--primary)] transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.cv-inc').forEach(btn => {
+          btn.addEventListener('click', () => {
+            classVotes[Number(btn.dataset.cvInc)]++;
+            sfx.click();
+            renderClassVotes();
+          });
+        });
+        list.querySelectorAll('.cv-dec').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.cvDec);
+            if (classVotes[idx] > 0) classVotes[idx]--;
+            sfx.click();
+            renderClassVotes();
+          });
+        });
+      }
+
+      document.getElementById('cv-reset').addEventListener('click', () => {
+        for (let i = 0; i < classVotes.length; i++) classVotes[i] = 0;
+        sfx.click();
+        renderClassVotes();
+      });
+
+      function renderClassRoleCards() {
+        const container = document.getElementById('class-role-cards');
+        container.innerHTML = M2_SPEAKERS.map(sp => `
+          <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+              <span>${sp.icon}</span>
+              <span>Карточка ${sp.num}. ${sp.name}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] italic">${sp.speech}</div>
+            ${showTeacherKey
+              ? `<div class="pt-1.5 mt-1 border-t border-[var(--card-border)] text-xs text-[var(--success)]"><strong>Ключ:</strong> ${sp.teacherKey}</div>`
+              : ''
+            }
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('toggle-teacher-key').addEventListener('click', () => {
+        showTeacherKey = !showTeacherKey;
+        sfx.click();
+        document.getElementById('toggle-teacher-key').textContent = showTeacherKey ? '🙈 Скрыть ключ учителя' : '🔑 Показать ключ учителя';
+        renderClassRoleCards();
+      });
+
+      // ============================================================
+      // 6. MISSION 3: КОМПАС ИДЕОЛОГИЙ XIX ВЕКА
+      // ============================================================
+      const IDEOLOGIES = [
+        { id: 'liberal', label: 'Либерализм', icon: '⚖️', key: '1' },
+        { id: 'conservative', label: 'Консерватизм', icon: '🏛️', key: '2' },
+        { id: 'socialism', label: 'Социализм и марксизм', icon: '🚩', key: '3' },
+        { id: 'anarchism', label: 'Анархизм', icon: '🏴', key: '4' },
+        { id: 'national', label: 'Национальная идеология', icon: '🗺️', key: '5' }
+      ];
+
+      const M3_CARDS = [
+        {
+          tag: 'Адам Смит · Экономика',
+          text: '«Главное в экономике — свобода предпринимательства и свободный рынок без лишнего вмешательства государства».',
+          answer: 'liberal',
+          explain: 'Адам Смит заложил основы экономического либерализма.'
+        },
+        {
+          tag: 'Джон Стюарт Милль · Свобода',
+          text: '«Свободу человека можно ограничить лишь для того, чтобы он не причинил вреда другим людям».',
+          answer: 'liberal',
+          explain: 'Английский мыслитель Дж. С. Милль — один из главных теоретиков либерализма.'
+        },
+        {
+          tag: 'Политическое устройство',
+          text: '«В центре общества — права личности, конституция, выборный парламент и разделение властей».',
+          answer: 'liberal',
+          explain: 'Права личности, парламент и разделение властей — политическая программа либерализма.'
+        },
+        {
+          tag: 'Эдмунд Бёрк · О переменах',
+          text: '«Нужно «реформировать, сохраняя»: революции разрушают общество, допустимы только постепенные перемены».',
+          answer: 'conservative',
+          explain: 'Англичанин Эдмунд Бёрк — основоположник консерватизма.'
+        },
+        {
+          tag: 'Ценности общества',
+          text: '«Порядок важнее неограниченной свободы, а традиции, религия и крепкая семья выше резких опытов ради прогресса».',
+          answer: 'conservative',
+          explain: 'Консерватизм ставит порядок, традиции, религию и семью выше революционных перемен.'
+        },
+        {
+          tag: '1789 год · Правые депутаты',
+          text: '«Во французском Учредительном собрании 1789 года справа от председателя садились защитники короля и старого порядка — отсюда пошло понятие «правые»».',
+          answer: 'conservative',
+          explain: 'Традиционно «правые» — сторонники сохранения сложившегося порядка и традиций (консерваторы).'
+        },
+        {
+          tag: 'Роберт Оуэн, Анри Сен-Симон и Шарль Фурье',
+          text: '«Мы мечтаем об обществе без бедных и богатых, где на образцовых фабриках и в общинах царит справедливый труд и забота о детях».',
+          answer: 'socialism',
+          explain: 'Оуэн, Сен-Симон и Фурье — социалисты-утописты.'
+        },
+        {
+          tag: 'Карл Маркс и Фридрих Энгельс · 1848',
+          text: '«История — это борьба классов! «Пролетарии всех стран, соединяйтесь!» — к обществу без частной собственности и эксплуатации».',
+          answer: 'socialism',
+          explain: 'Учение Маркса и Энгельса (научный коммунизм) — важнейшее направление социалистической мысли XIX века.'
+        },
+        {
+          tag: '1789 год и XIX век · Левые идеи',
+          text: '«С 1789 года «левыми» называли сторонников решительных перемен и равенства; в XIX веке левые партии защищали права наёмных рабочих».',
+          answer: 'socialism',
+          explain: 'В XIX веке левый фланг политики прежде всего представляли социалисты и марксисты.'
+        },
+        {
+          tag: 'Прудон, Бакунин и Кропоткин',
+          text: '«Мы отрицаем любую государственную власть! Люди должны жить в свободных самоуправляемых общинах без принуждения».',
+          answer: 'anarchism',
+          explain: 'Француз Прудон и русские мыслители Бакунин и Кропоткин развивали идеи анархизма («безвластия»).'
+        },
+        {
+          tag: 'Италия и Германия XIX века',
+          text: '«Общие язык, культура и история объединяют людей одной нации поверх сословий и религий — это помогло объединить Италию и Германию».',
+          answer: 'national',
+          explain: 'Национальная идеология сыграла ключевую роль в объединении Италии и Германии.'
+        },
+        {
+          tag: 'Обратная сторона идеи',
+          text: '«Стремление сплотить свой народ поверх сословий может укреплять единство, но в крайних формах способно вести к вражде с «чужими»».',
+          answer: 'national',
+          explain: 'Национальная идеология имела две стороны: она помогала объединению народов, но могла порождать вражду к другим нациям.'
+        }
+      ];
+
+      let m3Deck = [];
+      let m3Idx = 0;
+      let m3Score = 0;
+      let m3Streak = 0;
+      let m3BestStreak = 0;
+      let m3Feedback = null;
+
+      function resetM3() {
+        m3Deck = shuffle(M3_CARDS);
+        m3Idx = 0;
+        m3Score = 0;
+        m3Streak = 0;
+        m3BestStreak = 0;
+        m3Feedback = null;
+        renderM3();
+      }
+
+      function answerM3(ideologyId) {
+        if (m3Idx >= m3Deck.length || m3Feedback) return;
+        const card = m3Deck[m3Idx];
+        const isCorrect = card.answer === ideologyId;
+        if (isCorrect) {
+          m3Score++;
+          m3Streak++;
+          m3BestStreak = Math.max(m3BestStreak, m3Streak);
+          sfx.ok();
+        } else {
+          m3Streak = 0;
+          sfx.bad();
+        }
+        const correctObj = IDEOLOGIES.find(x => x.id === card.answer);
+        m3Feedback = {
+          isCorrect,
+          picked: ideologyId,
+          correctLabel: `${correctObj.icon} ${correctObj.label}`,
+          explain: card.explain
+        };
+        renderM3();
+      }
+
+      function nextM3() {
+        if (!m3Feedback) return;
+        m3Feedback = null;
+        m3Idx++;
+        if (m3Idx >= m3Deck.length) {
+          const stars = m3Score >= 10 ? 3 : m3Score >= 7 ? 2 : m3Score >= 4 ? 1 : 0;
+          if (stars > progress.m3) {
+            progress.m3 = stars;
+            saveProgress();
+          }
+          sfx.win();
+        } else {
+          sfx.click();
+        }
+        renderM3();
+      }
+
+      function renderM3() {
+        document.getElementById('m3-index').textContent = Math.min(m3Idx + 1, m3Deck.length);
+        document.getElementById('m3-score').textContent = m3Score;
+        document.getElementById('m3-streak').textContent = m3Streak;
+        const stage = document.getElementById('m3-stage');
+
+        if (m3Idx >= m3Deck.length) {
+          const stars = m3Score >= 10 ? 3 : m3Score >= 7 ? 2 : m3Score >= 4 ? 1 : 0;
+          stage.innerHTML = `
+            <div class="p-4 sm:p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-4 card-pop">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[var(--success)]">Сортировка завершена</div>
+                  <h3 class="text-base sm:text-lg font-bold">Результат: ${m3Score} из ${m3Deck.length} · Лучшая серия: ${m3BestStreak}🔥</h3>
+                </div>
+                <div class="text-lg font-bold text-[var(--warning)]">${starsString(stars)}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>⚖️ Либерализм:</strong> свобода личности, рынок, парламент (Смит, Милль).</div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>🏛️ Консерватизм:</strong> порядок, традиции, постепенные реформы (Бёрк).</div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>🚩 Социализм и марксизм:</strong> равенство и борьба за права труда (Оуэн, Маркс, Энгельс).</div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>🏴 Анархизм:</strong> свободные общины без государства (Прудон, Бакунин, Кропоткин).</div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] sm:col-span-2"><strong>🗺️ Национальная идеология:</strong> единство нации поверх сословий (объединение Италии и Германии).</div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="m3-restart" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">↺ Сыграть ещё раз</button>
+                <button id="m3-goto-m4" type="button" class="px-4 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-semibold cursor-pointer">К Ленте времени →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('m3-restart').addEventListener('click', () => { sfx.click(); resetM3(); });
+          document.getElementById('m3-goto-m4').addEventListener('click', () => switchTab('m4'));
+          return;
+        }
+
+        const card = m3Deck[m3Idx];
+        stage.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 card-pop">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${card.tag}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Клавиши 1–5</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold leading-relaxed">${card.text}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+            ${IDEOLOGIES.map(idg => {
+              let cls = 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]';
+              if (m3Feedback) {
+                if (idg.id === card.answer) cls = 'bg-[var(--background)] border-[var(--success)] text-[var(--success)] font-bold';
+                else if (idg.id === m3Feedback.picked && !m3Feedback.isCorrect) cls = 'bg-[var(--background)] border-[var(--error)] text-[var(--error)]';
+                else cls = 'bg-[var(--background)] border-[var(--border)] opacity-55';
+              }
+              return `
+                <button data-idg="${idg.id}" ${m3Feedback ? 'disabled' : ''} type="button" class="m3-opt-btn p-3 rounded-xl border text-left sm:text-center transition cursor-pointer flex sm:flex-col items-center gap-2 ${cls}">
+                  <span class="text-lg">${idg.icon}</span>
+                  <span class="text-xs font-semibold leading-tight flex-1 sm:flex-none">${idg.label}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${idg.key}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${m3Feedback ? `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border ${m3Feedback.isCorrect ? 'border-[var(--success)]' : 'border-[var(--error)]'} flex flex-wrap items-center justify-between gap-3 card-pop">
+              <div class="text-xs sm:text-sm space-y-0.5">
+                <div class="font-bold ${m3Feedback.isCorrect ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+                  ${m3Feedback.isCorrect ? '✓ Верно!' : `✗ Это ${m3Feedback.correctLabel}`}
+                </div>
+                <div class="text-[var(--muted-foreground)]">${m3Feedback.explain}</div>
+              </div>
+              <button id="m3-next-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer shrink-0">
+                ${m3Idx < m3Deck.length - 1 ? 'Дальше →' : 'К итогам →'}
+              </button>
+            </div>
+          ` : ''}
+        `;
+
+        stage.querySelectorAll('.m3-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => answerM3(btn.dataset.idg));
+        });
+        const nextBtn = document.getElementById('m3-next-btn');
+        if (nextBtn) nextBtn.addEventListener('click', nextM3);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (activeTab !== 'm3') return;
+        if (m3Feedback && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          nextM3();
+          return;
+        }
+        const match = IDEOLOGIES.find(x => x.key === e.key);
+        if (match && !m3Feedback) {
+          answerM3(match.id);
+        }
+      });
+
+      // ============================================================
+      // 7. MISSION 4: ЛЕНТА ВРЕМЕНИ + БОНУС «НАЙДИ ЛИШНЕЕ»
+      // ============================================================
+      const TIMELINE_DATA = [
+        { id: 't1', year: '1811–1816', event: 'Движение луддитов в Англии' },
+        { id: 't2', year: '1848', event: '«Манифест Коммунистической партии»' },
+        { id: 't3', year: '1864', event: 'Первый Интернационал' },
+        { id: 't4', year: '1867', event: 'Первый том «Капитала»' },
+        { id: 't5', year: '1871', event: 'Парижская коммуна' },
+        { id: 't6', year: '1889', event: 'Второй Интернационал, 1 Мая' }
+      ];
+
+      let tlBank = [];
+      let tlPlaced = {};
+      let tlSelectedId = null;
+      let tlChecked = false;
+      let tlStarsEarned = 0;
+      let bonusSolved = false;
+      let bonusStep = 'pick'; // 'pick' | 'reason' | 'done'
+
+      function updateM4Progress() {
+        const totalM4 = Math.min(3, tlStarsEarned + (bonusSolved ? 1 : 0));
+        if (totalM4 > progress.m4) {
+          progress.m4 = totalM4;
+          saveProgress();
+        }
+      }
+
+      function resetTimeline() {
+        tlBank = shuffle(TIMELINE_DATA.map(d => d.id));
+        tlPlaced = {};
+        tlSelectedId = null;
+        tlChecked = false;
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.add('hidden');
+        renderTimeline();
+      }
+
+      function placeTimelineItem(slotYear, itemId) {
+        if (!itemId) return;
+        for (const [y, id] of Object.entries(tlPlaced)) {
+          if (id === itemId) delete tlPlaced[y];
+        }
+        tlBank = tlBank.filter(id => id !== itemId);
+        if (tlPlaced[slotYear]) {
+          tlBank.push(tlPlaced[slotYear]);
+        }
+        tlPlaced[slotYear] = itemId;
+        tlSelectedId = null;
+        tlChecked = false;
+        sfx.pickup();
+        renderTimeline();
+      }
+
+      function removeFromSlot(slotYear) {
+        const id = tlPlaced[slotYear];
+        if (!id) return;
+        delete tlPlaced[slotYear];
+        tlBank.push(id);
+        tlChecked = false;
+        sfx.click();
+        renderTimeline();
+      }
+
+      function renderTimeline() {
+        const bankEl = document.getElementById('tl-bank');
+        if (tlBank.length === 0) {
+          bankEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)] py-1">Все карточки расставлены — нажми «Проверить»!</span>`;
+        } else {
+          bankEl.innerHTML = tlBank.map(id => {
+            const item = TIMELINE_DATA.find(d => d.id === id);
+            const selected = tlSelectedId === id;
+            return `
+              <button draggable="true" data-bank-id="${id}" type="button"
+                class="tl-bank-item px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-grab active:cursor-grabbing ${
+                  selected
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                    : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'
+                }">
+                ${item.event}
+              </button>
+            `;
+          }).join('');
+        }
+
+        const slotsEl = document.getElementById('tl-slots');
+        slotsEl.innerHTML = TIMELINE_DATA.map(d => {
+          const placedId = tlPlaced[d.year];
+          const placedItem = placedId ? TIMELINE_DATA.find(x => x.id === placedId) : null;
+          let statusBorder = 'border-[var(--border)]';
+          let badge = '';
+          if (tlChecked && placedItem) {
+            if (placedItem.id === d.id) {
+              statusBorder = 'border-[var(--success)]';
+              badge = '<span class="text-[var(--success)] font-bold text-xs">✓</span>';
+            } else {
+              statusBorder = 'border-[var(--error)]';
+              badge = '<span class="text-[var(--error)] font-bold text-xs">✗</span>';
+            }
+          }
+          return `
+            <div data-slot-year="${d.year}" class="tl-slot flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-[var(--background)] border ${statusBorder} transition">
+              <div class="sm:w-28 shrink-0 font-bold text-xs sm:text-sm text-[var(--primary)] tabular-nums">${d.year}</div>
+              <div class="flex-1 min-h-[36px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-dashed border-[var(--border)] cursor-pointer hover:border-[var(--primary)]">
+                ${placedItem
+                  ? `<span class="text-xs sm:text-sm font-medium">${placedItem.event}</span>
+                     <div class="flex items-center gap-2 shrink-0">
+                       ${badge}
+                       <span class="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--error)]" title="Убрать">✕</span>
+                     </div>`
+                  : `<span class="text-xs text-[var(--muted-foreground)]">${tlSelectedId ? 'Нажми, чтобы поставить сюда' : 'Перетащи сюда событие или выбери карточку выше'}</span>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bankEl.querySelectorAll('.tl-bank-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.bankId;
+            tlSelectedId = tlSelectedId === id ? null : id;
+            sfx.click();
+            renderTimeline();
+          });
+          btn.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', btn.dataset.bankId);
+          });
+        });
+
+        slotsEl.querySelectorAll('.tl-slot').forEach(slot => {
+          const year = slot.dataset.slotYear;
+          slot.addEventListener('click', () => {
+            if (tlSelectedId) {
+              placeTimelineItem(year, tlSelectedId);
+            } else if (tlPlaced[year]) {
+              removeFromSlot(year);
+            }
+          });
+          slot.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slot.classList.add('drag-over');
+          });
+          slot.addEventListener('dragleave', () => {
+            slot.classList.remove('drag-over');
+          });
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('drag-over');
+            const id = e.dataTransfer.getData('text/plain');
+            if (id) placeTimelineItem(year, id);
+          });
+        });
+      }
+
+      document.getElementById('tl-check-btn').addEventListener('click', () => {
+        tlChecked = true;
+        let correct = 0;
+        for (const d of TIMELINE_DATA) {
+          if (tlPlaced[d.year] === d.id) correct++;
+        }
+        renderTimeline();
+        const fb = document.getElementById('tl-feedback');
+        fb.classList.remove('hidden');
+
+        if (correct === TIMELINE_DATA.length) {
+          tlStarsEarned = 2;
+          updateM4Progress();
+          sfx.win();
+          fb.style.borderColor = 'var(--success)';
+          fb.innerHTML = `<strong class="text-[var(--success)]">Идеально! Все 6 дат на своих местах (+2★).</strong> ${bonusSolved ? 'Вместе с бонусом собраны все 3★!' : 'Реши бонус «Найди лишнее» ниже, чтобы получить 3-ю звезду!'}`;
+        } else if (correct >= 4) {
+          tlStarsEarned = Math.max(tlStarsEarned, 1);
+          updateM4Progress();
+          sfx.ok();
+          fb.style.borderColor = 'var(--warning)';
+          fb.innerHTML = `<strong class="text-[var(--warning)]">Верно ${correct} из 6 (+1★).</strong> Нажми на ошибочные карточки, чтобы вернуть их в банк и переставить.`;
+        } else {
+          sfx.bad();
+          fb.style.borderColor = 'var(--error)';
+          fb.innerHTML = `<strong class="text-[var(--error)]">Пока верно ${correct} из 6.</strong> Подсказка: начни с луддитов (1811–1816) и «Манифеста» (1848), а заверши Вторым Интернационалом (1889).`;
+        }
+      });
+
+      document.getElementById('tl-reset-btn').addEventListener('click', () => {
+        sfx.click();
+        resetTimeline();
+      });
+
+      // Bonus: Odd One Out
+      const BONUS_NAMES = [
+        { id: 'owen', name: 'Роберт Оуэн', role: 'Англия' },
+        { id: 'saint-simon', name: 'Анри Сен-Симон', role: 'Франция' },
+        { id: 'fourier', name: 'Шарль Фурье', role: 'Франция' },
+        { id: 'marx', name: 'Карл Маркс', role: 'Германия' }
+      ];
+
+      const BONUS_REASONS = [
+        { text: 'Оуэн, Сен-Симон и Фурье — социалисты-утописты, а Карл Маркс создал учение научного коммунизма и классовой борьбы.', ok: true },
+        { text: 'Карл Маркс был консерватором и защищал старый порядок, а остальные — либералами.', ok: false },
+        { text: 'Карл Маркс жил в XVIII веке, а остальные — в XX веке.', ok: false }
+      ];
+
+      function resetBonus() {
+        bonusSolved = false;
+        bonusStep = 'pick';
+        renderBonus();
+      }
+
+      function renderBonus() {
+        const badge = document.getElementById('bonus-status-badge');
+        const stage = document.getElementById('bonus-stage');
+
+        if (bonusSolved) {
+          badge.textContent = 'Решено ✓ (+1★)';
+          badge.style.borderColor = 'var(--success)';
+          badge.style.color = 'var(--success)';
+          stage.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--success)] text-xs sm:text-sm space-y-1 card-pop">
+              <div class="font-bold text-[var(--success)]">✓ Верно! Лишний — Карл Маркс.</div>
+              <div class="text-[var(--muted-foreground)]">Роберт Оуэн, Анри Сен-Симон и Шарль Фурье — <strong>социалисты-утописты</strong>, которые верили в мирный пример образцовых общин. Карл Маркс (вместе с Энгельсом) создал <strong>научный коммунизм</strong>, сделав ставку на борьбу классов и революцию пролетариата.</div>
+            </div>
+          `;
+          return;
+        }
+
+        badge.textContent = bonusStep === 'reason' ? 'Шаг 2: объясни почему' : 'Не решено';
+        badge.style.borderColor = 'var(--border)';
+        badge.style.color = 'var(--muted-foreground)';
+
+        if (bonusStep === 'pick') {
+          stage.innerHTML = `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${BONUS_NAMES.map(n => `
+                <button data-bonus-id="${n.id}" type="button" class="bonus-name-btn p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-left transition cursor-pointer">
+                  <div class="text-xs sm:text-sm font-bold">${n.name}</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">${n.role}</div>
+                </button>
+              `).join('')}
+            </div>
+            <div id="bonus-err" class="hidden text-xs text-[var(--error)] font-medium"></div>
+          `;
+          stage.querySelectorAll('.bonus-name-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (btn.dataset.bonusId === 'marx') {
+                bonusStep = 'reason';
+                sfx.ok();
+                renderBonus();
+              } else {
+                sfx.bad();
+                btn.style.borderColor = 'var(--error)';
+                btn.classList.add('shake');
+                setTimeout(() => btn.classList.remove('shake'), 320);
+                const err = document.getElementById('bonus-err');
+                err.textContent = 'Подумай ещё: кто из этих троих относится к социалистам-утопистам, а кто — нет?';
+                err.classList.remove('hidden');
+              }
+            });
+          });
+        } else {
+          const opts = shuffle(BONUS_REASONS);
+          stage.innerHTML = `
+            <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm font-medium">
+              Верно, лишний — <strong>Карл Маркс</strong>! Выбери точное объяснение, почему:
+            </div>
+            <div class="space-y-2">
+              ${opts.map((o, idx) => `
+                <button data-reason-ok="${o.ok ? '1' : '0'}" type="button" class="bonus-reason-btn w-full text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+                  ${o.text}
+                </button>
+              `).join('')}
+            </div>
+            <div id="bonus-reason-err" class="hidden text-xs text-[var(--error)] font-medium"></div>
+          `;
+          stage.querySelectorAll('.bonus-reason-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (btn.dataset.reasonOk === '1') {
+                bonusSolved = true;
+                updateM4Progress();
+                sfx.win();
+                renderBonus();
+              } else {
+                sfx.bad();
+                btn.style.borderColor = 'var(--error)';
+                btn.classList.add('shake');
+                setTimeout(() => btn.classList.remove('shake'), 320);
+                const err = document.getElementById('bonus-reason-err');
+                err.textContent = 'Не совсем — вспомни, как называли Оуэна, Сен-Симона и Фурье.';
+                err.classList.remove('hidden');
+              }
+            });
+          });
+        }
+      }
+
+      // ============================================================
+      // 8. MISSION 5: БЛИЦ («ВЕРЮ — НЕ ВЕРЮ») И СЛОВАРЬ (12 ПОНЯТИЙ)
+      // ============================================================
+      const TF_DATA = [
+        { q: 'Луддиты ломали станки.', ans: true, exp: 'Верно! В 1811–1816 гг. в Англии луддиты ломали станки, считая, что машины отнимают у них работу.' },
+        { q: '«Манифест Коммунистической партии» написал Роберт Оуэн.', ans: false, exp: 'Неверно! «Манифест» написали Карл Маркс и Фридрих Энгельс в 1848 году. Оуэн был социалистом-утопистом.' },
+        { q: 'Первый Интернационал возник в Лондоне в 1864 году.', ans: true, exp: 'Верно! В 1864 году в Лондоне было создано международное объединение рабочих — Первый Интернационал.' },
+        { q: 'Парижская коммуна правила 10 лет.', ans: false, exp: 'Неверно! Парижская коммуна в 1871 году удерживала власть 72 дня, после чего была жестоко подавлена.' },
+        { q: 'Тред-юнион — это английский профсоюз.', ans: true, exp: 'Верно! В Англии объединения рабочих для защиты своих прав называли тред-юнионами.' },
+        { q: '1 Мая стало днём солидарности трудящихся.', ans: true, exp: 'Верно! Это решение закрепил Второй Интернационал, созданный в 1889 году.' },
+        { q: 'Маркс считал, что рабочие должны договариваться с фабрикантами без борьбы.', ans: false, exp: 'Неверно! Маркс и Энгельс считали, что история — это борьба классов, и пролетариат должен взять власть путём революции.' },
+        { q: 'В XIX веке на фабриках работали дети.', ans: true, exp: 'Верно! На фабриках трудились даже дети 7–10 лет по 12–16 часов в день.' },
+        { q: 'Консерваторы ставили порядок и традиции выше свободы.', ans: true, exp: 'Верно! Консерваторы ценили порядок, традиции, религию и семью и допускали только постепенные реформы.' },
+        { q: 'Анархисты хотели сильного государства.', ans: false, exp: 'Неверно! Анархизм («безвластие») отрицал любую государственную власть и мечтал о свободных общинах.' }
+      ];
+
+      const TERMS_ROUNDS = [
+        {
+          title: 'Раунд 1: Рабочее движение (6 понятий)',
+          items: [
+            { term: 'Пролетариат', def: 'Наёмные рабочие, у которых нет своих средств производства' },
+            { term: 'Буржуазия', def: 'Владельцы фабрик, заводов, банков' },
+            { term: 'Профсоюз (тред-юнион)', def: 'Объединение рабочих для защиты своих прав' },
+            { term: 'Забастовка', def: 'Коллективный отказ от работы, чтобы добиться требований' },
+            { term: 'Коммунизм', def: 'По Марксу — общество без частной собственности и классов' },
+            { term: 'Интернационал', def: 'Международное объединение рабочих' }
+          ]
+        },
+        {
+          title: 'Раунд 2: Идеологии XIX века (6 понятий)',
+          items: [
+            { term: 'Идеология', def: 'Система идей о том, каким должно быть общество и как к этому прийти' },
+            { term: 'Либерализм', def: 'Идеология, в центре которой свобода личности, рынок и парламент' },
+            { term: 'Консерватизм', def: 'Идеология порядка, традиций и постепенных перемен' },
+            { term: 'Социализм', def: 'Учение об обществе без эксплуатации, где богатство распределяется справедливо' },
+            { term: 'Анархизм', def: 'Учение об обществе без государственной власти' },
+            { term: 'Национальная идеология', def: 'Идея единства нации поверх сословий и религий' }
+          ]
+        }
+      ];
+
+      let blitzSub = 'tf';
+      let tfIdx = 0;
+      let tfScore = 0;
+      let tfFeedback = null;
+
+      let termsRoundIdx = 0;
+      let termsRoundsCompleted = [false, false];
+      let termCards = [];
+      let termDefs = [];
+      let selectedTerm = null;
+      let matchedTerms = new Set();
+      let termsMistakes = 0;
+
+      function switchBlitzSub(sub) {
+        blitzSub = sub;
+        const isTF = sub === 'tf';
+        document.getElementById('blitz-tf-panel').classList.toggle('hidden', !isTF);
+        document.getElementById('blitz-terms-panel').classList.toggle('hidden', isTF);
+
+        const tfBtn = document.getElementById('sub-tf-btn');
+        const tmBtn = document.getElementById('sub-terms-btn');
+        tfBtn.className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ' + (isTF ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+        tmBtn.className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ' + (!isTF ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      }
+
+      document.getElementById('sub-tf-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('tf'); });
+      document.getElementById('sub-terms-btn').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+
+      function resetBlitzTF() {
+        tfIdx = 0;
+        tfScore = 0;
+        tfFeedback = null;
+        renderBlitzTF();
+      }
+
+      function renderBlitzTF() {
+        const panel = document.getElementById('blitz-tf-panel');
+        if (tfIdx >= TF_DATA.length) {
+          const earned = tfScore >= 9 ? 2 : tfScore >= 6 ? 1 : 0;
+          if (earned > progress.blitzTF) {
+            progress.blitzTF = earned;
+            saveProgress();
+          }
+          panel.innerHTML = `
+            <div class="p-4 sm:p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 card-pop">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-bold">Блиц завершён: ${tfScore} из ${TF_DATA.length}</h3>
+                <span class="text-sm font-bold text-[var(--warning)]">${'★'.repeat(earned)}${'☆'.repeat(2 - earned)} (до 2★)</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                ${tfScore >= 9 ? 'Превосходное знание фактов урока!' : tfScore >= 6 ? 'Хороший результат! Можно закрепить ошибки и повторить.' : 'Загляни в памятку на Главной и попробуй ещё раз.'}
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button id="tf-again" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">↺ Пройти блиц снова</button>
+                <button id="tf-to-terms" type="button" class="px-4 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-semibold cursor-pointer">Перейти к словарю (12 понятий) →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('tf-again').addEventListener('click', () => { sfx.click(); resetBlitzTF(); });
+          document.getElementById('tf-to-terms').addEventListener('click', () => { sfx.click(); switchBlitzSub('terms'); });
+          return;
+        }
+
+        const item = TF_DATA[tfIdx];
+        panel.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+            <span>Утверждение ${tfIdx + 1} из ${TF_DATA.length}</span>
+            <span>Верно: <strong class="text-[var(--success)]">${tfScore}</strong></span>
+          </div>
+          <div class="p-4 sm:p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-4 card-pop">
+            <div class="text-sm sm:text-lg font-bold leading-snug">${item.q}</div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button id="tf-yes" ${tfFeedback ? 'disabled' : ''} type="button" class="px-6 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition cursor-pointer ${
+                tfFeedback && item.ans === true ? 'bg-[var(--success)] text-white border-[var(--success)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--success)]'
+              }">👍 Верю</button>
+              <button id="tf-no" ${tfFeedback ? 'disabled' : ''} type="button" class="px-6 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition cursor-pointer ${
+                tfFeedback && item.ans === false ? 'bg-[var(--error)] text-white border-[var(--error)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--error)]'
+              }">👎 Не верю</button>
+            </div>
+          </div>
+          ${tfFeedback ? `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border ${tfFeedback.ok ? 'border-[var(--success)]' : 'border-[var(--error)]'} flex flex-wrap items-center justify-between gap-3 card-pop">
+              <div class="text-xs sm:text-sm">
+                <strong class="${tfFeedback.ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${tfFeedback.ok ? '✓ Верно!' : '✗ Ошибка.'}</strong>
+                <span class="text-[var(--muted-foreground)]"> ${item.exp}</span>
+              </div>
+              <button id="tf-next" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer shrink-0">
+                ${tfIdx < TF_DATA.length - 1 ? 'Дальше →' : 'Итог →'}
+              </button>
+            </div>
+          ` : ''}
+        `;
+
+        const handleTF = (choice) => {
+          if (tfFeedback) return;
+          const ok = choice === item.ans;
+          if (ok) { tfScore++; sfx.ok(); } else { sfx.bad(); }
+          tfFeedback = { ok };
+          renderBlitzTF();
+        };
+
+        document.getElementById('tf-yes').addEventListener('click', () => handleTF(true));
+        document.getElementById('tf-no').addEventListener('click', () => handleTF(false));
+        const nextBtn = document.getElementById('tf-next');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            tfFeedback = null;
+            tfIdx++;
+            if (tfIdx >= TF_DATA.length) sfx.win(); else sfx.click();
+            renderBlitzTF();
+          });
+        }
+      }
+
+      // Terms Matching (2 Rounds of 6 Terms)
+      function loadTermsRound(rIdx) {
+        termsRoundIdx = rIdx;
+        const items = TERMS_ROUNDS[rIdx].items;
+        termCards = shuffle(items);
+        termDefs = shuffle(items);
+        selectedTerm = null;
+        matchedTerms = new Set();
+        termsMistakes = 0;
+        renderBlitzTerms();
+      }
+
+      function resetBlitzTerms() {
+        termsRoundsCompleted = [false, false];
+        loadTermsRound(0);
+      }
+
+      function renderBlitzTerms() {
+        const panel = document.getElementById('blitz-terms-panel');
+        const round = TERMS_ROUNDS[termsRoundIdx];
+        const roundDone = matchedTerms.size === round.items.length;
+
+        if (roundDone && !termsRoundsCompleted[termsRoundIdx]) {
+          termsRoundsCompleted[termsRoundIdx] = true;
+          if (termsRoundsCompleted[0] && termsRoundsCompleted[1] && progress.blitzTerms < 1) {
+            progress.blitzTerms = 1;
+            saveProgress();
+          }
+        }
+
+        const bothDone = termsRoundsCompleted[0] && termsRoundsCompleted[1];
+
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${TERMS_ROUNDS.map((r, i) => `
+                <button data-round-idx="${i}" type="button" class="terms-round-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                  i === termsRoundIdx
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                    : termsRoundsCompleted[i]
+                      ? 'bg-[var(--background)] border-[var(--success)] text-[var(--success)]'
+                      : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'
+                }">
+                  ${termsRoundsCompleted[i] ? '✓ ' : ''}${r.title}
+                </button>
+              `).join('')}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] tabular-nums">
+              Собрано: <strong class="text-[var(--foreground)]">${matchedTerms.size} / 6</strong> · Ошибок: <strong>${termsMistakes}</strong>
+            </div>
+          </div>
+
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Выбери термин слева, а затем нажми на подходящее определение справа. Пройди оба раунда, чтобы получить звезду словаря!
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Понятия</div>
+              ${termCards.map(t => {
+                const done = matchedTerms.has(t.term);
+                const sel = selectedTerm === t.term;
+                return `
+                  <button data-term="${t.term}" ${done ? 'disabled' : ''} type="button"
+                    class="term-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                      done ? 'bg-[var(--background)] border-[var(--success)] text-[var(--success)] opacity-75 cursor-default'
+                      : sel ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                      : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'
+                    }">
+                    ${done ? '✓ ' : ''}${t.term}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">Определения</div>
+              ${termDefs.map(d => {
+                const done = matchedTerms.has(d.term);
+                return `
+                  <button data-def-term="${d.term}" ${done ? 'disabled' : ''} type="button"
+                    class="def-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${
+                      done ? 'bg-[var(--background)] border-[var(--success)] text-[var(--muted-foreground)] opacity-75 cursor-default'
+                      : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'
+                    }">
+                    ${done ? `<strong class="text-[var(--success)]">${d.term}:</strong> ` : ''}${d.def}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${roundDone ? `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--success)] flex flex-wrap items-center justify-between gap-2 card-pop">
+              <div class="text-xs sm:text-sm">
+                <strong class="text-[var(--success)]">${bothDone ? 'Все 12 понятий урока собраны! (+1★)' : `${round.title} — пройден!`}</strong>
+                ${bothDone ? ' Отличное владение терминологией XIX века!' : ' Переходи ко второму раунду, чтобы получить звезду словаря.'}
+              </div>
+              <div class="flex gap-2">
+                ${!bothDone ? `<button id="terms-next-round" type="button" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Ко 2-му раунду →</button>` : ''}
+                <button id="terms-reshuffle" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer">↺ Перемешать раунд</button>
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        panel.querySelectorAll('.terms-round-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfx.click();
+            loadTermsRound(Number(btn.dataset.roundIdx));
+          });
+        });
+
+        panel.querySelectorAll('.term-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTerm = btn.dataset.term;
+            sfx.click();
+            renderBlitzTerms();
+          });
+        });
+
+        panel.querySelectorAll('.def-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!selectedTerm) {
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 320);
+              return;
+            }
+            if (btn.dataset.defTerm === selectedTerm) {
+              matchedTerms.add(selectedTerm);
+              selectedTerm = null;
+              if (matchedTerms.size === round.items.length) sfx.win();
+              else sfx.ok();
+              renderBlitzTerms();
+            } else {
+              termsMistakes++;
+              sfx.bad();
+              btn.style.borderColor = 'var(--error)';
+              btn.classList.add('shake');
+              setTimeout(() => {
+                btn.style.borderColor = '';
+                btn.classList.remove('shake');
+              }, 400);
+            }
+          });
+        });
+
+        const nextRoundBtn = document.getElementById('terms-next-round');
+        if (nextRoundBtn) {
+          nextRoundBtn.addEventListener('click', () => {
+            sfx.click();
+            loadTermsRound(termsRoundIdx === 0 ? 1 : 0);
+          });
+        }
+        const reshuffleBtn = document.getElementById('terms-reshuffle');
+        if (reshuffleBtn) {
+          reshuffleBtn.addEventListener('click', () => {
+            sfx.click();
+            loadTermsRound(termsRoundIdx);
+          });
+        }
+      }
+
+      // ============================================================
+      // 9. INIT & STANDALONE THEME TOGGLE
+      // ============================================================
+      loadProgress();
+      renderProgressUI();
+      switchTab('hub');
+      resetM1();
+      resetM2();
+      renderClassTimer();
+      renderClassVotes();
+      renderClassRoleCards();
+      resetM3();
+      resetTimeline();
+      resetBonus();
+      switchBlitzSub('tf');
+      resetBlitzTF();
+      resetBlitzTerms();
+
+      (function () {
+        const root = document.documentElement;
+        const stored = (() => { try { return localStorage.getItem('hist_theme'); } catch (e) { return null; } })();
+        if (stored === 'dark' || stored === 'light') {
+          root.classList.add(stored);
+        } else if (window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('light');
+        } else {
+          root.classList.add('dark');
+        }
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const isDark = root.classList.contains('dark');
+            root.classList.toggle('dark', !isDark);
+            root.classList.toggle('light', isDark);
+            try { localStorage.setItem('hist_theme', isDark ? 'light' : 'dark'); } catch (e) {}
+            window.dispatchEvent(new Event('themechange'));
+          });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
